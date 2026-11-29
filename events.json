@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27 18:57",
+ "generated": "2026-11-29 10:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3963,18 +3963,6 @@
    "notes": ""
   },
   {
-   "id": "evt_0d1078aae287",
-   "date": "2026-12-31",
-   "start": "",
-   "end": "",
-   "aid": "five-guys-and-a-flute-nye-party",
-   "artist": "Five Guys and a Flute - NYE Party",
-   "vid": "hood-canale",
-   "venue": "Hood Canalé",
-   "city": "Union",
-   "notes": "TBD"
-  },
-  {
    "id": "evt_a795a0da4835",
    "date": "2026-12-31",
    "start": "06:00",
@@ -4968,23 +4956,6 @@
    "spotify": "",
    "other": "",
    "conf": "UNRESEARCHED",
-   "photo": "",
-   "isEvent": false
-  },
-  {
-   "id": "five-guys-and-a-flute-nye-party",
-   "name": "Five Guys and a Flute - NYE Party",
-   "genre": "",
-   "home": "",
-   "desc": "",
-   "website": "",
-   "facebook": "",
-   "instagram": "",
-   "tiktok": "",
-   "youtube": "",
-   "spotify": "",
-   "other": "",
-   "conf": "Unverified",
    "photo": "",
    "isEvent": false
   },

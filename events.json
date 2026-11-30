@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 18:06",
+ "generated": "2026-11-29 18:08",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3965,22 +3965,10 @@
   {
    "id": "evt_a795a0da4835",
    "date": "2026-12-31",
-   "start": "06:00",
+   "start": "18:00",
    "end": "00:00",
    "aid": "special-open-mic",
    "artist": "Special Open Mic",
-   "vid": "hood-canale",
-   "venue": "Hood Canalé",
-   "city": "Union",
-   "notes": ""
-  },
-  {
-   "id": "evt_ce2a7952adee",
-   "date": "2026-12-31",
-   "start": "18:00",
-   "end": "21:00",
-   "aid": "open-mic",
-   "artist": "Open Mic",
    "vid": "hood-canale",
    "venue": "Hood Canalé",
    "city": "Union",

@@ -1013,6 +1013,11 @@ html body #weekendBody .weekend-row{border-bottom-color:var(--line)!important}
 html body #weekendBody .weekend-act{color:var(--ink)!important;font-family:var(--serif)!important}
 html body #weekendBody .weekend-meta,html body #weekendBody .weekend-meta button{color:#3f4842!important}
 html body #weekendBody .weekend-time{color:var(--holly)!important}
+/* HOLIDAY: mouse-over on listings. Older dark-theme rules turned cards and rows dark
+   green on hover, leaving dark text on a dark background. Use a light cream tint instead. */
+html body .card:hover,html body .row:hover,
+html body #tonightBody .card:hover,html body #weekendBody .card:hover,html body #upcomingBody .row:hover{
+  background:#f6f1e8!important;color:var(--ink)!important}
 </style>
 </head>
 <body>

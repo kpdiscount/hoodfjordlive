@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 10:29",
+ "generated": "2026-11-29 18:04",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -6919,15 +6919,15 @@
    "name": "Mike Frazier - Album Release Party",
    "genre": "",
    "home": "",
-   "desc": "",
+   "desc": "Mike Frazier hails from the Shenandoah Valley in Virginia but relocated to Seattle, Washington in 2022. Frazier is carrying on the tradition of record craft with a focus on authentic songwriting and high quality production.",
    "website": "",
-   "facebook": "",
-   "instagram": "",
+   "facebook": "https://www.facebook.com/MikeFrazierVA/",
+   "instagram": "https://www.instagram.com/mikefrazierva",
    "tiktok": "",
-   "youtube": "",
+   "youtube": "https://www.youtube.com/@mikefrazierva",
    "spotify": "",
-   "other": "",
-   "conf": "Unverified",
+   "other": "https://mikefrazierva.bandcamp.com/",
+   "conf": "Provided by scheduler",
    "photo": "",
    "isEvent": false
   },

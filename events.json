@@ -3771,6 +3771,18 @@
    "notes": "Union"
   },
   {
+   "id": "evt_0bcdd164f309",
+   "date": "2026-12-16",
+   "start": "16:00",
+   "end": "17:00",
+   "aid": "bri-holiday-sale-tim-and-shannon",
+   "artist": "Bri Holiday Sale - Tim and Shannon",
+   "vid": "hood-canale",
+   "venue": "Hood Canalé",
+   "city": "Union",
+   "notes": "Suped Up Fjord Duo"
+  },
+  {
    "id": "evt_d199601a95a6",
    "date": "2026-12-16",
    "start": "17:00",
@@ -6958,6 +6970,23 @@
    "other": "",
    "conf": "Provided by scheduler",
    "photo": "/img/artist/bryan-evans.jpg",
+   "isEvent": false
+  },
+  {
+   "id": "bri-holiday-sale-tim-and-shannon",
+   "name": "Bri Holiday Sale - Tim and Shannon",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
    "isEvent": false
   },
   {

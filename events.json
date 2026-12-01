@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 18:08",
+ "generated": "2026-11-30 17:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3771,12 +3771,12 @@
    "notes": "Union"
   },
   {
-   "id": "evt_c7b6eab08d4c",
+   "id": "evt_d199601a95a6",
    "date": "2026-12-16",
-   "start": "16:00",
-   "end": "20:00",
-   "aid": "scott-lesman-brianne-holiday-art-sale",
-   "artist": "Scott Lesman - Brianne Holiday Art Sale",
+   "start": "17:00",
+   "end": "18:00",
+   "aid": "bri-holiday-sale-zach-hyneman",
+   "artist": "Bri Holiday Sale - Zach Hyneman",
    "vid": "hood-canale",
    "venue": "Hood Canalé",
    "city": "Union",
@@ -3792,6 +3792,30 @@
    "vid": "taylor-station-restaurant-and-lounge",
    "venue": "Taylor Station Restaurant & Lounge",
    "city": "Shelton",
+   "notes": ""
+  },
+  {
+   "id": "evt_ddb2b5459d7d",
+   "date": "2026-12-16",
+   "start": "18:00",
+   "end": "19:00",
+   "aid": "bri-holiday-sale-scott-lesman",
+   "artist": "Bri Holiday Sale - Scott Lesman",
+   "vid": "hood-canale",
+   "venue": "Hood Canalé",
+   "city": "Union",
+   "notes": ""
+  },
+  {
+   "id": "evt_8d05571270f4",
+   "date": "2026-12-16",
+   "start": "19:00",
+   "end": "20:00",
+   "aid": "bri-holiday-sale-anna-robinson",
+   "artist": "Bri Holiday Sale - Anna Robinson",
+   "vid": "hood-canale",
+   "venue": "Hood Canalé",
+   "city": "Union",
    "notes": ""
   },
   {
@@ -3965,7 +3989,7 @@
   {
    "id": "evt_a795a0da4835",
    "date": "2026-12-31",
-   "start": "18:00",
+   "start": "06:00",
    "end": "00:00",
    "aid": "special-open-mic",
    "artist": "Special Open Mic",
@@ -6920,8 +6944,25 @@
    "isEvent": false
   },
   {
-   "id": "scott-lesman-brianne-holiday-art-sale",
-   "name": "Scott Lesman - Brianne Holiday Art Sale",
+   "id": "bryan-evans",
+   "name": "Bryan Evans",
+   "genre": "",
+   "home": "",
+   "desc": "Bryson Evans A roots, country, and Americana singer-songwriter originally from Aberdeen, Washington. He has recorded sessions in Port Orchard, WA, and released albums including One Sided Coin (2019), Part-Time Vigilante (2023), and Trouble With The Wheel (2026).",
+   "website": "https://www.google.com/search?kgmid=%2Fg%2F11mlvgm5qs&q=bryan+evans+musician+mason+county+washington+state+bryson+evans",
+   "facebook": "",
+   "instagram": "https://www.instagram.com/brysonelliottevans/",
+   "tiktok": "",
+   "youtube": "https://www.youtube.com/@bustersrocky",
+   "spotify": "https://open.spotify.com/artist/2cMvY5Z0sTb3HdQajCpnwH",
+   "other": "",
+   "conf": "Provided by scheduler",
+   "photo": "/img/artist/bryan-evans.jpg",
+   "isEvent": false
+  },
+  {
+   "id": "bri-holiday-sale-zach-hyneman",
+   "name": "Bri Holiday Sale - Zach Hyneman",
    "genre": "",
    "home": "",
    "desc": "",
@@ -6937,20 +6978,37 @@
    "isEvent": false
   },
   {
-   "id": "bryan-evans",
-   "name": "Bryan Evans",
+   "id": "bri-holiday-sale-scott-lesman",
+   "name": "Bri Holiday Sale - Scott Lesman",
    "genre": "",
    "home": "",
-   "desc": "Bryson Evans A roots, country, and Americana singer-songwriter originally from Aberdeen, Washington. He has recorded sessions in Port Orchard, WA, and released albums including One Sided Coin (2019), Part-Time Vigilante (2023), and Trouble With The Wheel (2026).",
-   "website": "https://www.google.com/search?kgmid=%2Fg%2F11mlvgm5qs&q=bryan+evans+musician+mason+county+washington+state+bryson+evans",
+   "desc": "",
+   "website": "",
    "facebook": "",
-   "instagram": "https://www.instagram.com/brysonelliottevans/",
+   "instagram": "",
    "tiktok": "",
-   "youtube": "https://www.youtube.com/@bustersrocky",
-   "spotify": "https://open.spotify.com/artist/2cMvY5Z0sTb3HdQajCpnwH",
+   "youtube": "",
+   "spotify": "",
    "other": "",
-   "conf": "Provided by scheduler",
-   "photo": "/img/artist/bryan-evans.jpg",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "bri-holiday-sale-anna-robinson",
+   "name": "Bri Holiday Sale - Anna Robinson",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
    "isEvent": false
   }
  ],

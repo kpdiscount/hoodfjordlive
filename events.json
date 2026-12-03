@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 10:59",
+ "generated": "2026-12-02 18:30",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3303,6 +3303,18 @@
    "notes": "Shelton"
   },
   {
+   "id": "evt_09d21f3c59e7",
+   "date": "2026-12-04",
+   "start": "20:00",
+   "end": "23:00",
+   "aid": "allison-hanlon",
+   "artist": "Allison Hanlon",
+   "vid": "taylor-station-restaurant-and-lounge",
+   "venue": "Taylor Station Restaurant & Lounge",
+   "city": "Shelton",
+   "notes": ""
+  },
+  {
    "id": "evt_3ea4e13cd9ff",
    "date": "2026-12-05",
    "start": "11:00",
@@ -3456,6 +3468,18 @@
    "vid": "www-youtube-com-chriseakesmusic",
    "venue": "www.youtube.com/@ChrisEakesMusic",
    "city": "",
+   "notes": ""
+  },
+  {
+   "id": "evt_4953832da708",
+   "date": "2026-12-05",
+   "start": "20:00",
+   "end": "23:00",
+   "aid": "amber-pizl",
+   "artist": "Amber Pizl",
+   "vid": "taylor-station-restaurant-and-lounge",
+   "venue": "Taylor Station Restaurant & Lounge",
+   "city": "Shelton",
    "notes": ""
   },
   {
@@ -3747,6 +3771,18 @@
    "notes": ""
   },
   {
+   "id": "evt_f3c264a2731f",
+   "date": "2026-12-11",
+   "start": "20:00",
+   "end": "23:00",
+   "aid": "curtis-roy-moore",
+   "artist": "Curtis Roy Moore",
+   "vid": "taylor-station-restaurant-and-lounge",
+   "venue": "Taylor Station Restaurant & Lounge",
+   "city": "Shelton",
+   "notes": ""
+  },
+  {
    "id": "evt_8c0ab8e9d633",
    "date": "2026-12-12",
    "start": "19:00",
@@ -3756,6 +3792,18 @@
    "vid": "hood-canale",
    "venue": "Hood Canalé",
    "city": "Union",
+   "notes": ""
+  },
+  {
+   "id": "evt_f3cbe19e8ac8",
+   "date": "2026-12-12",
+   "start": "20:00",
+   "end": "23:00",
+   "aid": "wayne-and-gary",
+   "artist": "Wayne & Gary",
+   "vid": "taylor-station-restaurant-and-lounge",
+   "venue": "Taylor Station Restaurant & Lounge",
+   "city": "Shelton",
    "notes": ""
   },
   {
@@ -3891,6 +3939,18 @@
    "notes": ""
   },
   {
+   "id": "evt_aa4c1e26cbd2",
+   "date": "2026-12-18",
+   "start": "20:00",
+   "end": "23:00",
+   "aid": "the-brothers-rowe",
+   "artist": "The Brothers Rowe",
+   "vid": "taylor-station-restaurant-and-lounge",
+   "venue": "Taylor Station Restaurant & Lounge",
+   "city": "Shelton",
+   "notes": ""
+  },
+  {
    "id": "evt_4428cf24fcab",
    "date": "2026-12-19",
    "start": "19:00",
@@ -3900,6 +3960,18 @@
    "vid": "hood-canale",
    "venue": "Hood Canalé",
    "city": "Union",
+   "notes": ""
+  },
+  {
+   "id": "evt_08f32ffb7cc5",
+   "date": "2026-12-19",
+   "start": "20:00",
+   "end": "23:00",
+   "aid": "justin-tulloss",
+   "artist": "Justin Tulloss",
+   "vid": "taylor-station-restaurant-and-lounge",
+   "venue": "Taylor Station Restaurant & Lounge",
+   "city": "Shelton",
    "notes": ""
   },
   {
@@ -3963,6 +4035,18 @@
    "notes": ""
   },
   {
+   "id": "evt_94034276069b",
+   "date": "2026-12-25",
+   "start": "05:00",
+   "end": "00:00",
+   "aid": "christmas-karoke",
+   "artist": "Christmas Karoke",
+   "vid": "taylor-station-restaurant-and-lounge",
+   "venue": "Taylor Station Restaurant & Lounge",
+   "city": "Shelton",
+   "notes": ""
+  },
+  {
    "id": "evt_19e3b280e1e2",
    "date": "2026-12-26",
    "start": "19:00",
@@ -3972,6 +4056,18 @@
    "vid": "hood-canale",
    "venue": "Hood Canalé",
    "city": "Union",
+   "notes": ""
+  },
+  {
+   "id": "evt_8c75385361ba",
+   "date": "2026-12-26",
+   "start": "20:00",
+   "end": "23:00",
+   "aid": "tbd",
+   "artist": "TBD",
+   "vid": "taylor-station-restaurant-and-lounge",
+   "venue": "Taylor Station Restaurant & Lounge",
+   "city": "Shelton",
    "notes": ""
   },
   {
@@ -6174,6 +6270,23 @@
    "isEvent": false
   },
   {
+   "id": "tbd",
+   "name": "TBD",
+   "genre": "",
+   "home": "",
+   "desc": "Booking confirmed but the act was not announced when the schedule was published.",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Placeholder",
+   "photo": "",
+   "isEvent": true
+  },
+  {
    "id": "the-action-figures",
    "name": "The Action Figures",
    "genre": "",
@@ -7026,6 +7139,57 @@
   {
    "id": "bri-holiday-sale-anna-robinson",
    "name": "Bri Holiday Sale - Anna Robinson",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "wayne-and-gary",
+   "name": "Wayne & Gary",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "justin-tulloss",
+   "name": "Justin Tulloss",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "christmas-karoke",
+   "name": "Christmas Karoke",
    "genre": "",
    "home": "",
    "desc": "",

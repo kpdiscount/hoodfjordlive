@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 08:13",
+ "generated": "2026-12-03 11:30",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3351,6 +3351,18 @@
    "notes": ""
   },
   {
+   "id": "evt_cbe4a37c245f",
+   "date": "2026-12-05",
+   "start": "13:00",
+   "end": "15:00",
+   "aid": "matt-will-and-katie-jean",
+   "artist": "Matt Will & Katie Jean",
+   "vid": "hamma-hamma-holiday-market",
+   "venue": "Hamma Hamma Holiday Market",
+   "city": "",
+   "notes": ""
+  },
+  {
    "id": "evt_faac1d29c652",
    "date": "2026-12-05",
    "start": "14:00",
@@ -3639,6 +3651,18 @@
    "notes": ""
   },
   {
+   "id": "evt_a66898a9b04e",
+   "date": "2026-12-06",
+   "start": "13:00",
+   "end": "15:00",
+   "aid": "sweater-weather-string-band",
+   "artist": "Sweater Weather String Band",
+   "vid": "hamma-hamma-holiday-market",
+   "venue": "Hamma Hamma Holiday Market",
+   "city": "",
+   "notes": ""
+  },
+  {
    "id": "evt_fa90a28b8144",
    "date": "2026-12-06",
    "start": "14:00",
@@ -3783,6 +3807,18 @@
    "notes": ""
   },
   {
+   "id": "evt_aa513a690095",
+   "date": "2026-12-12",
+   "start": "13:00",
+   "end": "15:00",
+   "aid": "tbd",
+   "artist": "TBD",
+   "vid": "hamma-hamma-holiday-market",
+   "venue": "Hamma Hamma Holiday Market",
+   "city": "",
+   "notes": ""
+  },
+  {
    "id": "evt_8c0ab8e9d633",
    "date": "2026-12-12",
    "start": "19:00",
@@ -3804,6 +3840,18 @@
    "vid": "taylor-station-restaurant-and-lounge",
    "venue": "Taylor Station Restaurant & Lounge",
    "city": "Shelton",
+   "notes": ""
+  },
+  {
+   "id": "evt_0d612e863e99",
+   "date": "2026-12-13",
+   "start": "13:00",
+   "end": "15:00",
+   "aid": "future-ancestors-folk-choir",
+   "artist": "Future Ancestors Folk Choir",
+   "vid": "hamma-hamma-holiday-market",
+   "venue": "Hamma Hamma Holiday Market",
+   "city": "",
    "notes": ""
   },
   {
@@ -7203,6 +7251,57 @@
    "conf": "Unverified",
    "photo": "",
    "isEvent": false
+  },
+  {
+   "id": "future-ancestors-folk-choir",
+   "name": "Future Ancestors Folk Choir",
+   "genre": "",
+   "home": "",
+   "desc": "An experimental, non-auditioned choir from Olympia, WA, born out of exploring traditional singing styles among friends. Human communities have sung together since time immemorial- only in recent history has this vital practice has been stripped from day to day life through displacement, colonization and other forms of violence. Future Ancestors is driven by a desire for cultural practice that is ancient and enduring, yet alive in the present, seeking to re-learn shared musicality that brings us closer to the earth and one another.",
+   "website": "https://www.ellrieke.com/song",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Provided by scheduler",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "sweater-weather-string-band",
+   "name": "Sweater Weather String Band",
+   "genre": "",
+   "home": "",
+   "desc": "Sweater Weather String Band With members drawn together from all across the Salish Sea by a mutual love of traditional music and knitwear, Sweater Weather String Band blends old-time, honky-tonk, Celtic, and indie rock influences into a style that has been likened to “the frolicking of sheep before a thunderstorm.” Formed from a series of jams and impromptu gigs, the band quickly developed a wildly danceable sound that’s been heard at festivals, folk dances, and bars throughout the Northwest.",
+   "website": "https://sweaterweatherstringband.com/",
+   "facebook": "https://www.facebook.com/sweaterweatherstringband",
+   "instagram": "https://www.instagram.com/sweaterweatherstring",
+   "tiktok": "",
+   "youtube": "https://www.youtube.com/@sweaterweatherstringband7145",
+   "spotify": "",
+   "other": "",
+   "conf": "Provided by scheduler",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "matt-will-and-katie-jean",
+   "name": "Matt Will & Katie Jean",
+   "genre": "",
+   "home": "",
+   "desc": "Matt Will & Katie Jean A folk music duo from Port Townsend, WA (featuring Matt Sircely Will and Katie Jean Lichtenstein).",
+   "website": "",
+   "facebook": "https://www.facebook.com/matt.sircely",
+   "instagram": "https://www.instagram.com/mattsircely/",
+   "tiktok": "",
+   "youtube": "https://www.youtube.com/@mattsircely8886",
+   "spotify": "",
+   "other": "",
+   "conf": "Provided by scheduler",
+   "photo": "",
+   "isEvent": false
   }
  ],
  "venues": [
@@ -7685,6 +7784,23 @@
   {
    "id": "robinhood-revival",
    "name": "RobinHood Revival",
+   "address": "",
+   "city": "",
+   "state": "",
+   "zip": "",
+   "phone": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "type": "",
+   "lat": "",
+   "lng": "",
+   "about": "",
+   "conf": "Unverified"
+  },
+  {
+   "id": "hamma-hamma-holiday-market",
+   "name": "Hamma Hamma Holiday Market",
    "address": "",
    "city": "",
    "state": "",

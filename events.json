@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 21:29",
+ "generated": "2026-12-03 22:30",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3303,6 +3303,18 @@
    "notes": "Shelton"
   },
   {
+   "id": "evt_10b9e953f34e",
+   "date": "2026-12-04",
+   "start": "18:00",
+   "end": "20:00",
+   "aid": "jack-hughes",
+   "artist": "Jack Hughes",
+   "vid": "union-square-deli",
+   "venue": "Union Square Deli",
+   "city": "Union",
+   "notes": ""
+  },
+  {
    "id": "evt_09d21f3c59e7",
    "date": "2026-12-04",
    "start": "20:00",
@@ -3315,12 +3327,12 @@
    "notes": ""
   },
   {
-   "id": "evt_712cddb40cb8",
+   "id": "evt_4e650d818fdc",
    "date": "2026-12-05",
    "start": "12:00",
    "end": "13:00",
-   "aid": "operation-scrooge-intro-chris-eakes",
-   "artist": "Operation Scrooge Intro - Chris Eakes",
+   "aid": "dina-baker-operation-scrooge",
+   "artist": "Dina Baker - Operation Scrooge",
    "vid": "www-youtube-com-chriseakesmusic",
    "venue": "www.youtube.com/@ChrisEakesMusic",
    "city": "",
@@ -3501,18 +3513,6 @@
    "end": "23:00",
    "aid": "aurashine-operation-scrooge",
    "artist": "AuraShine - Operation Scrooge",
-   "vid": "www-youtube-com-chriseakesmusic",
-   "venue": "www.youtube.com/@ChrisEakesMusic",
-   "city": "",
-   "notes": ""
-  },
-  {
-   "id": "evt_3ea4e13cd9ff",
-   "date": "2026-12-05",
-   "start": "23:00",
-   "end": "23:55",
-   "aid": "fallen-robin-operation-scrooge",
-   "artist": "Fallen Robin - Operation Scrooge",
    "vid": "www-youtube-com-chriseakesmusic",
    "venue": "www.youtube.com/@ChrisEakesMusic",
    "city": "",
@@ -3783,6 +3783,18 @@
    "notes": "Shelton"
   },
   {
+   "id": "evt_cc3cf1d8e041",
+   "date": "2026-12-11",
+   "start": "18:00",
+   "end": "20:00",
+   "aid": "the-rehearsals",
+   "artist": "The Rehearsals",
+   "vid": "union-square-deli",
+   "venue": "Union Square Deli",
+   "city": "Union",
+   "notes": ""
+  },
+  {
    "id": "evt_f3c264a2731f",
    "date": "2026-12-11",
    "start": "20:00",
@@ -3963,12 +3975,12 @@
    "notes": "Shelton"
   },
   {
-   "id": "evt_3c2f292a8137",
+   "id": "evt_6a34e5d49bc1",
    "date": "2026-12-18",
    "start": "18:00",
    "end": "20:00",
-   "aid": "oma-wilcox-and-greg-linder",
-   "artist": "Oma Wilcox & Greg Linder",
+   "aid": "greg-oma-and-corrine-ugly-sweater-xmas-party",
+   "artist": "Greg, Oma and Corrine - Ugly Sweater Xmas Party",
    "vid": "union-square-deli",
    "venue": "Union Square Deli",
    "city": "Union",
@@ -6612,23 +6624,6 @@
    "isEvent": false
   },
   {
-   "id": "operation-scrooge-intro-chris-eakes",
-   "name": "Operation Scrooge Intro - Chris Eakes",
-   "genre": "",
-   "home": "",
-   "desc": "",
-   "website": "",
-   "facebook": "",
-   "instagram": "",
-   "tiktok": "",
-   "youtube": "",
-   "spotify": "",
-   "other": "",
-   "conf": "Unverified",
-   "photo": "",
-   "isEvent": false
-  },
-  {
    "id": "rob-hill-operation-scrooge",
    "name": "Rob Hill - Operation Scrooge",
    "genre": "",
@@ -6801,23 +6796,6 @@
   {
    "id": "aurashine-operation-scrooge",
    "name": "AuraShine - Operation Scrooge",
-   "genre": "",
-   "home": "",
-   "desc": "",
-   "website": "",
-   "facebook": "",
-   "instagram": "",
-   "tiktok": "",
-   "youtube": "",
-   "spotify": "",
-   "other": "",
-   "conf": "Unverified",
-   "photo": "",
-   "isEvent": false
-  },
-  {
-   "id": "fallen-robin-operation-scrooge",
-   "name": "Fallen Robin - Operation Scrooge",
    "genre": "",
    "home": "",
    "desc": "",
@@ -7271,6 +7249,40 @@
    "spotify": "",
    "other": "",
    "conf": "Provided by scheduler",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "dina-baker-operation-scrooge",
+   "name": "Dina Baker - Operation Scrooge",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "greg-oma-and-corrine-ugly-sweater-xmas-party",
+   "name": "Greg, Oma and Corrine - Ugly Sweater Xmas Party",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
    "photo": "",
    "isEvent": false
   }

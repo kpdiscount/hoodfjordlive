@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 11:30",
+ "generated": "2026-12-03 16:30",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3759,30 +3759,6 @@
    "notes": ""
   },
   {
-   "id": "evt_06e15d3bb7ab",
-   "date": "2026-12-11",
-   "start": "",
-   "end": "",
-   "aid": "allie-hanlon",
-   "artist": "Allie Hanlon",
-   "vid": "el-sarape-shelton",
-   "venue": "El Sarape (Shelton)",
-   "city": "Shelton",
-   "notes": "Shelton"
-  },
-  {
-   "id": "evt_c4f5df9f608e",
-   "date": "2026-12-11",
-   "start": "",
-   "end": "",
-   "aid": "allison-hanlon",
-   "artist": "Allison Hanlon",
-   "vid": "el-sarape-shelton",
-   "venue": "El Sarape (Shelton)",
-   "city": "Shelton",
-   "notes": "Shelton"
-  },
-  {
    "id": "evt_6ca673f3bc8a",
    "date": "2026-12-11",
    "start": "17:00",
@@ -3793,6 +3769,18 @@
    "venue": "Hood Canalé",
    "city": "Union",
    "notes": ""
+  },
+  {
+   "id": "evt_c4f5df9f608e",
+   "date": "2026-12-11",
+   "start": "18:00",
+   "end": "21:00",
+   "aid": "allison-hanlon",
+   "artist": "Allison Hanlon",
+   "vid": "el-sarape-shelton",
+   "venue": "El Sarape (Shelton)",
+   "city": "Shelton",
+   "notes": "Shelton"
   },
   {
    "id": "evt_f3c264a2731f",
@@ -4411,23 +4399,6 @@
    "other": "",
    "conf": "Provided by scheduler",
    "photo": "/img/artist/aaron-mcfaddon.jpg",
-   "isEvent": false
-  },
-  {
-   "id": "allie-hanlon",
-   "name": "Allie Hanlon",
-   "genre": "",
-   "home": "",
-   "desc": "",
-   "website": "",
-   "facebook": "",
-   "instagram": "",
-   "tiktok": "",
-   "youtube": "",
-   "spotify": "",
-   "other": "",
-   "conf": "Unverified",
-   "photo": "",
    "isEvent": false
   },
   {

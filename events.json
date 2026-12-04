@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 17:12",
+ "generated": "2026-12-03 21:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3315,18 +3315,6 @@
    "notes": ""
   },
   {
-   "id": "evt_3ea4e13cd9ff",
-   "date": "2026-12-05",
-   "start": "11:00",
-   "end": "00:00",
-   "aid": "fallen-robin-operation-scrooge",
-   "artist": "Fallen Robin - Operation Scrooge",
-   "vid": "www-youtube-com-chriseakesmusic",
-   "venue": "www.youtube.com/@ChrisEakesMusic",
-   "city": "",
-   "notes": ""
-  },
-  {
    "id": "evt_712cddb40cb8",
    "date": "2026-12-05",
    "start": "12:00",
@@ -3513,6 +3501,18 @@
    "end": "23:00",
    "aid": "aurashine-operation-scrooge",
    "artist": "AuraShine - Operation Scrooge",
+   "vid": "www-youtube-com-chriseakesmusic",
+   "venue": "www.youtube.com/@ChrisEakesMusic",
+   "city": "",
+   "notes": ""
+  },
+  {
+   "id": "evt_3ea4e13cd9ff",
+   "date": "2026-12-05",
+   "start": "23:00",
+   "end": "23:55",
+   "aid": "fallen-robin-operation-scrooge",
+   "artist": "Fallen Robin - Operation Scrooge",
    "vid": "www-youtube-com-chriseakesmusic",
    "venue": "www.youtube.com/@ChrisEakesMusic",
    "city": "",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 21:29",
+ "generated": "2026-12-05 08:30",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3651,6 +3651,18 @@
    "notes": ""
   },
   {
+   "id": "evt_f91fc4d81a87",
+   "date": "2026-12-06",
+   "start": "11:00",
+   "end": "11:55",
+   "aid": "seth-unger-operation-scrooge",
+   "artist": "Seth Unger - Operation Scrooge",
+   "vid": "www-youtube-com-chriseakesmusic",
+   "venue": "www.youtube.com/@ChrisEakesMusic",
+   "city": "",
+   "notes": ""
+  },
+  {
    "id": "evt_62b7f7844d48",
    "date": "2026-12-06",
    "start": "12:00",
@@ -3696,18 +3708,6 @@
    "vid": "hood-canale",
    "venue": "Hood Canalé",
    "city": "Union",
-   "notes": ""
-  },
-  {
-   "id": "evt_f91fc4d81a87",
-   "date": "2026-12-06",
-   "start": "23:00",
-   "end": "12:00",
-   "aid": "seth-unger-operation-scrooge",
-   "artist": "Seth Unger - Operation Scrooge",
-   "vid": "www-youtube-com-chriseakesmusic",
-   "venue": "www.youtube.com/@ChrisEakesMusic",
-   "city": "",
    "notes": ""
   },
   {

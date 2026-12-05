@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 20:28",
+ "generated": "2026-12-04 21:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3579,12 +3579,12 @@
    "notes": ""
   },
   {
-   "id": "evt_57c6b9cd83fb",
+   "id": "evt_fc3cab63dd06",
    "date": "2026-12-06",
    "start": "05:00",
    "end": "06:00",
-   "aid": "tba-operation-scrooge",
-   "artist": "TBA - Operation Scrooge",
+   "aid": "daniel-walker-operation-scrooge",
+   "artist": "Daniel Walker -Operation Scrooge",
    "vid": "www-youtube-com-chriseakesmusic",
    "venue": "www.youtube.com/@ChrisEakesMusic",
    "city": "",
@@ -6908,23 +6908,6 @@
    "isEvent": false
   },
   {
-   "id": "tba-operation-scrooge",
-   "name": "TBA - Operation Scrooge",
-   "genre": "",
-   "home": "",
-   "desc": "",
-   "website": "",
-   "facebook": "",
-   "instagram": "",
-   "tiktok": "",
-   "youtube": "",
-   "spotify": "",
-   "other": "",
-   "conf": "Unverified",
-   "photo": "",
-   "isEvent": false
-  },
-  {
    "id": "justin-page-operation-scrooge",
    "name": "Justin Page - Operation Scrooge",
    "genre": "",
@@ -7301,6 +7284,23 @@
   {
    "id": "greg-oma-and-corrine-ugly-sweater-xmas-party",
    "name": "Greg, Oma and Corrine - Ugly Sweater Xmas Party",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "daniel-walker-operation-scrooge",
+   "name": "Daniel Walker -Operation Scrooge",
    "genre": "",
    "home": "",
    "desc": "",

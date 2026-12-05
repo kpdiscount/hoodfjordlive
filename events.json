@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 22:30",
+ "generated": "2026-12-04 20:28",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3519,12 +3519,12 @@
    "notes": ""
   },
   {
-   "id": "evt_62b7f7844d48",
-   "date": "2026-12-06",
-   "start": "",
-   "end": "",
-   "aid": "operation-scrooge-xmas-chorus",
-   "artist": "Operation Scrooge Xmas Chorus",
+   "id": "evt_3ea4e13cd9ff",
+   "date": "2026-12-05",
+   "start": "23:00",
+   "end": "23:55",
+   "aid": "fallen-robin-operation-scrooge",
+   "artist": "Fallen Robin - Operation Scrooge",
    "vid": "www-youtube-com-chriseakesmusic",
    "venue": "www.youtube.com/@ChrisEakesMusic",
    "city": "",
@@ -3645,6 +3645,18 @@
    "end": "11:00",
    "aid": "josh-meeks-operation-scrooge",
    "artist": "Josh Meeks - Operation Scrooge",
+   "vid": "www-youtube-com-chriseakesmusic",
+   "venue": "www.youtube.com/@ChrisEakesMusic",
+   "city": "",
+   "notes": ""
+  },
+  {
+   "id": "evt_62b7f7844d48",
+   "date": "2026-12-06",
+   "start": "12:00",
+   "end": "12:30",
+   "aid": "operation-scrooge-xmas-chorus",
+   "artist": "Operation Scrooge Xmas Chorus",
    "vid": "www-youtube-com-chriseakesmusic",
    "venue": "www.youtube.com/@ChrisEakesMusic",
    "city": "",
@@ -6796,6 +6808,23 @@
   {
    "id": "aurashine-operation-scrooge",
    "name": "AuraShine - Operation Scrooge",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "fallen-robin-operation-scrooge",
+   "name": "Fallen Robin - Operation Scrooge",
    "genre": "",
    "home": "",
    "desc": "",

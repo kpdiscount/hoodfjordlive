@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09 13:13",
+ "generated": "2026-12-10 12:33",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3819,12 +3819,12 @@
    "notes": ""
   },
   {
-   "id": "evt_aa513a690095",
+   "id": "evt_e08e6246cf6f",
    "date": "2026-12-12",
    "start": "13:00",
    "end": "15:00",
-   "aid": "tbd",
-   "artist": "TBD",
+   "aid": "arca-jazz",
+   "artist": "Arca Jazz",
    "vid": "hamma-hamma-holiday-market",
    "venue": "Hamma Hamma Holiday Market",
    "city": "",
@@ -3939,16 +3939,16 @@
    "notes": ""
   },
   {
-   "id": "evt_10bb7fc6ecba",
+   "id": "evt_86ef3164ecf3",
    "date": "2026-12-16",
    "start": "18:00",
    "end": "22:00",
-   "aid": "open-mic-and-paint-and-sip-with-brianne-7-9pm",
-   "artist": "Open Mic and Paint & Sip with Brianne",
-   "vid": "robinhood-revival",
-   "venue": "RobinHood Revival",
+   "aid": "open-mic",
+   "artist": "Open Mic",
+   "vid": "www-robinhoodrevival-com",
+   "venue": "www.robinhoodrevival.com",
    "city": "",
-   "notes": "Paint & Sip 7–9pm"
+   "notes": ""
   },
   {
    "id": "evt_761b50a877f5",
@@ -4176,6 +4176,30 @@
    "vid": "hood-canale",
    "venue": "Hood Canalé",
    "city": "Union",
+   "notes": ""
+  },
+  {
+   "id": "evt_d89588f74511",
+   "date": "2027-01-02",
+   "start": "19:00",
+   "end": "19:30",
+   "aid": "scott-lesman-duo-opening-act",
+   "artist": "Scott Lesman Duo - opening act",
+   "vid": "www-robinhoodrevival-com",
+   "venue": "www.robinhoodrevival.com",
+   "city": "",
+   "notes": ""
+  },
+  {
+   "id": "evt_6b5dec92425d",
+   "date": "2027-01-02",
+   "start": "20:00",
+   "end": "21:30",
+   "aid": "lovely-colours-ticketed-event",
+   "artist": "Lovely Colours - ticketed Event",
+   "vid": "www-robinhoodrevival-com",
+   "venue": "www.robinhoodrevival.com",
+   "city": "",
    "notes": ""
   },
   {
@@ -7328,8 +7352,42 @@
    "isEvent": false
   },
   {
-   "id": "open-mic-and-paint-and-sip-with-brianne-7-9pm",
-   "name": "Open Mic and Paint & Sip with Brianne",
+   "id": "scott-lesman-duo-opening-act",
+   "name": "Scott Lesman Duo - opening act",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "arca-jazz",
+   "name": "Arca Jazz",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "lovely-colours-ticketed-event",
+   "name": "Lovely Colours - ticketed Event",
    "genre": "",
    "home": "",
    "desc": "",
@@ -7842,6 +7900,23 @@
   {
    "id": "hamma-hamma-holiday-market",
    "name": "Hamma Hamma Holiday Market",
+   "address": "",
+   "city": "",
+   "state": "",
+   "zip": "",
+   "phone": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "type": "",
+   "lat": "",
+   "lng": "",
+   "about": "",
+   "conf": "Unverified"
+  },
+  {
+   "id": "www-robinhoodrevival-com",
+   "name": "www.robinhoodrevival.com",
    "address": "",
    "city": "",
    "state": "",

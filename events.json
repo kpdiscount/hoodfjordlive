@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10 12:33",
+ "generated": "2026-12-10 13:12",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -7373,15 +7373,15 @@
    "name": "Arca Jazz",
    "genre": "",
    "home": "",
-   "desc": "",
+   "desc": "A jazz-and-such musician active in the Pacific Northwest",
    "website": "",
    "facebook": "",
    "instagram": "",
    "tiktok": "",
-   "youtube": "",
+   "youtube": "https://www.youtube.com/@arcajazz",
    "spotify": "",
    "other": "",
-   "conf": "Unverified",
+   "conf": "Provided by scheduler",
    "photo": "",
    "isEvent": false
   },

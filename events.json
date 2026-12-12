@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 22:29",
+ "generated": "2026-12-12 13:33",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3743,7 +3743,7 @@
    "artist": "Open Mic",
    "vid": "robinhood-revival",
    "venue": "RobinHood Revival",
-   "city": "",
+   "city": "Union",
    "notes": ""
   },
   {
@@ -3946,8 +3946,8 @@
    "aid": "open-mic",
    "artist": "Open Mic",
    "vid": "www-robinhoodrevival-com",
-   "venue": "www.robinhoodrevival.com",
-   "city": "",
+   "venue": "RobinHood Revival",
+   "city": "Union",
    "notes": ""
   },
   {
@@ -4179,28 +4179,16 @@
    "notes": ""
   },
   {
-   "id": "evt_d89588f74511",
+   "id": "evt_3a275009d7de",
    "date": "2027-01-02",
-   "start": "19:00",
-   "end": "19:30",
-   "aid": "scott-lesman-duo-opening-act",
-   "artist": "Scott Lesman Duo - opening act",
-   "vid": "www-robinhoodrevival-com",
-   "venue": "www.robinhoodrevival.com",
-   "city": "",
-   "notes": ""
-  },
-  {
-   "id": "evt_6b5dec92425d",
-   "date": "2027-01-02",
-   "start": "20:00",
-   "end": "21:30",
-   "aid": "lovely-colours-ticketed-event",
-   "artist": "Lovely Colours - ticketed Event",
-   "vid": "www-robinhoodrevival-com",
-   "venue": "www.robinhoodrevival.com",
-   "city": "",
-   "notes": ""
+   "start": "18:00",
+   "end": "22:00",
+   "aid": "lovely-colours-w-scott-lessman-duo",
+   "artist": "Lovely Colours w/Scott Lessman Duo",
+   "vid": "robinhood-revival",
+   "venue": "RobinHood Revival",
+   "city": "Union",
+   "notes": "$20-50"
   },
   {
    "id": "evt_b95c135aa8d8",
@@ -4251,6 +4239,18 @@
    "notes": ""
   },
   {
+   "id": "evt_e57f910582d8",
+   "date": "2027-01-06",
+   "start": "18:00",
+   "end": "22:00",
+   "aid": "open-mic",
+   "artist": "Open Mic",
+   "vid": "robinhood-revival",
+   "venue": "RobinHood Revival",
+   "city": "Union",
+   "notes": "$5 ticket online"
+  },
+  {
    "id": "evt_97469d8da15f",
    "date": "2027-01-07",
    "start": "18:00",
@@ -4275,6 +4275,18 @@
    "notes": "Union"
   },
   {
+   "id": "evt_27165b232281",
+   "date": "2027-01-12",
+   "start": "18:00",
+   "end": "22:00",
+   "aid": "robinhood-pub-open",
+   "artist": "Robinhood Pub Open",
+   "vid": "robinhood-revival",
+   "venue": "RobinHood Revival",
+   "city": "Union",
+   "notes": "No Live Music"
+  },
+  {
    "id": "evt_38d96952adb7",
    "date": "2027-01-13",
    "start": "18:00",
@@ -4285,6 +4297,18 @@
    "venue": "Taylor Station Restaurant & Lounge",
    "city": "Shelton",
    "notes": ""
+  },
+  {
+   "id": "evt_fd6f76b675aa",
+   "date": "2027-01-13",
+   "start": "18:00",
+   "end": "22:00",
+   "aid": "open-mic",
+   "artist": "Open Mic",
+   "vid": "robinhood-revival",
+   "venue": "RobinHood Revival",
+   "city": "Union",
+   "notes": "$5 ticket online"
   },
   {
    "id": "evt_01ef7d46bca9",
@@ -4311,6 +4335,18 @@
    "notes": "Shelton"
   },
   {
+   "id": "evt_ded51bb9aed5",
+   "date": "2027-01-16",
+   "start": "",
+   "end": "",
+   "aid": "aaron-mcfaddon",
+   "artist": "Aaron McFaddon",
+   "vid": "",
+   "venue": "Venue not listed",
+   "city": "",
+   "notes": "Venue not listed in source"
+  },
+  {
    "id": "evt_64bc004fd4fc",
    "date": "2027-01-18",
    "start": "18:00",
@@ -4321,6 +4357,18 @@
    "venue": "2 Margaritas Restaurant (Union)",
    "city": "Union",
    "notes": "Union"
+  },
+  {
+   "id": "evt_692c672b2439",
+   "date": "2027-01-19",
+   "start": "18:00",
+   "end": "22:00",
+   "aid": "robinhood-pub-open",
+   "artist": "Robinhood Pub Open",
+   "vid": "robinhood-revival",
+   "venue": "RobinHood Revival",
+   "city": "Union",
+   "notes": "No Live Music"
   },
   {
    "id": "evt_0725f49304b0",
@@ -4335,6 +4383,18 @@
    "notes": ""
   },
   {
+   "id": "evt_7efa42eb44c7",
+   "date": "2027-01-20",
+   "start": "18:00",
+   "end": "22:00",
+   "aid": "game-night",
+   "artist": "Game Night",
+   "vid": "robinhood-revival",
+   "venue": "RobinHood Revival",
+   "city": "Union",
+   "notes": "$5 ticket online"
+  },
+  {
    "id": "evt_240cfffb4f68",
    "date": "2027-01-21",
    "start": "18:00",
@@ -4347,16 +4407,16 @@
    "notes": ""
   },
   {
-   "id": "evt_208e0eeb8cfb",
+   "id": "evt_ebe2c056944e",
    "date": "2027-01-22",
    "start": "18:00",
    "end": "21:00",
    "aid": "dakota-poorman",
    "artist": "Dakota Poorman",
-   "vid": "elsarape",
-   "venue": "elsarape",
-   "city": "",
-   "notes": ""
+   "vid": "el-sarape-shelton",
+   "venue": "El Sarape (Shelton)",
+   "city": "Shelton",
+   "notes": "Shelton"
   },
   {
    "id": "evt_d38a1d94aaf3",
@@ -4383,6 +4443,18 @@
    "notes": "Shelton"
   },
   {
+   "id": "evt_45f3b417ae2b",
+   "date": "2027-01-26",
+   "start": "18:00",
+   "end": "22:00",
+   "aid": "robinhood-pub-open",
+   "artist": "Robinhood Pub Open",
+   "vid": "robinhood-revival",
+   "venue": "RobinHood Revival",
+   "city": "Union",
+   "notes": "No Live Music"
+  },
+  {
    "id": "evt_078de6f11884",
    "date": "2027-01-27",
    "start": "18:00",
@@ -4393,6 +4465,18 @@
    "venue": "Taylor Station Restaurant & Lounge",
    "city": "Shelton",
    "notes": ""
+  },
+  {
+   "id": "evt_4a69d3d20f4c",
+   "date": "2027-01-27",
+   "start": "18:00",
+   "end": "22:00",
+   "aid": "cailley-lesman-eakes-and-dina-baker-rhr-round",
+   "artist": "Cailley, Lesman, Eakes and Dina Baker - RHR Round",
+   "vid": "robinhood-revival",
+   "venue": "RobinHood Revival",
+   "city": "Union",
+   "notes": "$20"
   },
   {
    "id": "evt_5834a4ea1d26",
@@ -4417,6 +4501,18 @@
    "venue": "Alderbrook Golf & Yacht Club",
    "city": "Union",
    "notes": ""
+  },
+  {
+   "id": "evt_d9d32b45e9a9",
+   "date": "2027-01-30",
+   "start": "18:00",
+   "end": "22:00",
+   "aid": "stephanie-ann-johnson-w-fallen-robin",
+   "artist": "Stephanie Ann Johnson w/ Fallen Robin",
+   "vid": "robinhood-revival",
+   "venue": "RobinHood Revival",
+   "city": "Union",
+   "notes": "$20-50"
   },
   {
    "id": "evt_7bc783716cac",
@@ -7352,23 +7448,6 @@
    "isEvent": false
   },
   {
-   "id": "scott-lesman-duo-opening-act",
-   "name": "Scott Lesman Duo - opening act",
-   "genre": "",
-   "home": "",
-   "desc": "",
-   "website": "",
-   "facebook": "",
-   "instagram": "",
-   "tiktok": "",
-   "youtube": "",
-   "spotify": "",
-   "other": "",
-   "conf": "Unverified",
-   "photo": "",
-   "isEvent": false
-  },
-  {
    "id": "arca-jazz",
    "name": "Arca Jazz",
    "genre": "",
@@ -7386,8 +7465,76 @@
    "isEvent": false
   },
   {
-   "id": "lovely-colours-ticketed-event",
-   "name": "Lovely Colours - ticketed Event",
+   "id": "lovely-colours-w-scott-lessman-duo",
+   "name": "Lovely Colours w/Scott Lessman Duo",
+   "genre": "",
+   "home": "",
+   "desc": "Lovely Colours is Seattle's greatest rock band. Devin Damitio (vocals, guitar), James Rosales (bass) and Cole Paramore (drums) are longtime friends born and raised in Juneau, Alaska, who relocated to Seattle to pursue their musical ambitions. There, they connected with guitarist Patrick May who rounded out the quartet. Drawing from their roots in the Pacific Northwest, Lovely Colours delivers a sound that sits comfortably between lush indie pop and gritty rock. Their music explores themes of love, growth, and self-discovery, all while channeling the expansive, moody landscapes they came from.",
+   "website": "https://lovelycoloursmusic.com/",
+   "facebook": "",
+   "instagram": "https://www.instagram.com/lovely_colours",
+   "tiktok": "",
+   "youtube": "https://www.youtube.com/channel/UCFRLMqDV9JedocCEceMWKoQ",
+   "spotify": "https://open.spotify.com/artist/5vo6NDGptkrYDlA7ZessYP?si=dV2bzGxhQAaUghk6lrVI3A&nd=1&dlsi=7ef9f57e30214bed",
+   "other": "",
+   "conf": "Provided by scheduler",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "robinhood-pub-open",
+   "name": "Robinhood Pub Open",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "game-night",
+   "name": "Game Night",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "cailley-lesman-eakes-and-dina-baker-rhr-round",
+   "name": "Cailley, Lesman, Eakes and Dina Baker - RHR Round",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "stephanie-ann-johnson-w-fallen-robin",
+   "name": "Stephanie Ann Johnson w/ Fallen Robin",
    "genre": "",
    "home": "",
    "desc": "",
@@ -7847,23 +7994,6 @@
    "conf": "Unverified"
   },
   {
-   "id": "elsarape",
-   "name": "elsarape",
-   "address": "",
-   "city": "",
-   "state": "",
-   "zip": "",
-   "phone": "",
-   "website": "",
-   "facebook": "",
-   "instagram": "",
-   "type": "",
-   "lat": "",
-   "lng": "",
-   "about": "",
-   "conf": "Unverified"
-  },
-  {
    "id": "www-youtube-com-chriseakesmusic",
    "name": "Operation Scrooge Livestream (YouTube)",
    "address": "",
@@ -7883,19 +8013,19 @@
   {
    "id": "robinhood-revival",
    "name": "RobinHood Revival",
-   "address": "",
-   "city": "",
-   "state": "",
-   "zip": "",
+   "address": "6790 WA-106",
+   "city": "Union",
+   "state": "WA",
+   "zip": "98592",
    "phone": "",
-   "website": "",
+   "website": "https://www.robinhoodrevival.com/",
    "facebook": "",
    "instagram": "",
-   "type": "",
+   "type": "Pub & event venue (ticketed shows)",
    "lat": "",
    "lng": "",
-   "about": "",
-   "conf": "Unverified"
+   "about": "Pub and event venue on Hood Canal in Union. Many shows are ticketed: buy tickets on the RobinHood Revival website.",
+   "conf": "Provided by scheduler"
   },
   {
    "id": "hamma-hamma-holiday-market",
@@ -7916,20 +8046,20 @@
   },
   {
    "id": "www-robinhoodrevival-com",
-   "name": "www.robinhoodrevival.com",
-   "address": "",
-   "city": "",
-   "state": "",
-   "zip": "",
+   "name": "RobinHood Revival",
+   "address": "6790 WA-106",
+   "city": "Union",
+   "state": "WA",
+   "zip": "98592",
    "phone": "",
-   "website": "",
+   "website": "https://www.robinhoodrevival.com/",
    "facebook": "",
    "instagram": "",
-   "type": "",
+   "type": "Pub & event venue (ticketed shows)",
    "lat": "",
    "lng": "",
-   "about": "",
-   "conf": "Unverified"
+   "about": "Merged into robinhood-revival on 2026-12-12; kept so older rows still display correctly.",
+   "conf": "Provided by scheduler"
   }
  ],
  "cities": [

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10 13:12",
+ "generated": "2026-12-11 22:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -3831,12 +3831,12 @@
    "notes": ""
   },
   {
-   "id": "evt_8c0ab8e9d633",
+   "id": "evt_644373a0b21f",
    "date": "2026-12-12",
    "start": "19:00",
    "end": "21:00",
-   "aid": "thomas-stephens",
-   "artist": "Thomas Stephens",
+   "aid": "hilary-scott",
+   "artist": "Hilary Scott",
    "vid": "hood-canale",
    "venue": "Hood Canalé",
    "city": "Union",
@@ -3975,12 +3975,12 @@
    "notes": ""
   },
   {
-   "id": "evt_70c85e394875",
+   "id": "evt_f2e18a7de4fc",
    "date": "2026-12-18",
    "start": "17:00",
    "end": "19:00",
-   "aid": "hilary-scott",
-   "artist": "Hilary Scott",
+   "aid": "thomas-stephens",
+   "artist": "Thomas Stephens",
    "vid": "hood-canale",
    "venue": "Hood Canalé",
    "city": "Union",

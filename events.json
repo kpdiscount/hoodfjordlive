@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 13:33",
+ "generated": "2026-12-14 10:30",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -4019,6 +4019,18 @@
    "artist": "The Brothers Rowe",
    "vid": "taylor-station-restaurant-and-lounge",
    "venue": "Taylor Station Restaurant & Lounge",
+   "city": "Shelton",
+   "notes": ""
+  },
+  {
+   "id": "evt_0da5d80db233",
+   "date": "2026-12-19",
+   "start": "18:00",
+   "end": "21:00",
+   "aid": "the-lady-drinks-whiskey",
+   "artist": "The Lady Drinks Whiskey",
+   "vid": "lake-nahwatzel-resort-and-restaurant",
+   "venue": "Lake Nahwatzel Resort and Restaurant",
    "city": "Shelton",
    "notes": ""
   },

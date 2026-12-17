@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 22:29",
+ "generated": "2026-12-17 09:30",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -4131,6 +4131,18 @@
    "notes": ""
   },
   {
+   "id": "evt_5eddf4293a9a",
+   "date": "2026-12-27",
+   "start": "18:00",
+   "end": "21:00",
+   "aid": "11th-annual-midwinter-bluegrass-celebration",
+   "artist": "11th Annual Midwinter Bluegrass Celebration",
+   "vid": "shelton-hs-performing-arts-center",
+   "venue": "Shelton HS Performing Arts Center",
+   "city": "",
+   "notes": ""
+  },
+  {
    "id": "evt_18d8637156e6",
    "date": "2026-12-28",
    "start": "18:00",
@@ -7536,6 +7548,23 @@
    "conf": "Unverified",
    "photo": "",
    "isEvent": false
+  },
+  {
+   "id": "11th-annual-midwinter-bluegrass-celebration",
+   "name": "11th Annual Midwinter Bluegrass Celebration",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
   }
  ],
  "venues": [
@@ -8048,6 +8077,23 @@
    "lng": "",
    "about": "Merged into robinhood-revival on 2026-12-12; kept so older rows still display correctly.",
    "conf": "Provided by scheduler"
+  },
+  {
+   "id": "shelton-hs-performing-arts-center",
+   "name": "Shelton HS Performing Arts Center",
+   "address": "",
+   "city": "",
+   "state": "",
+   "zip": "",
+   "phone": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "type": "",
+   "lat": "",
+   "lng": "",
+   "about": "",
+   "conf": "Unverified"
   }
  ],
  "cities": [

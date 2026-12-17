@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 11:29",
+ "generated": "2026-12-16 22:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -4056,18 +4056,6 @@
    "vid": "taylor-station-restaurant-and-lounge",
    "venue": "Taylor Station Restaurant & Lounge",
    "city": "Shelton",
-   "notes": ""
-  },
-  {
-   "id": "evt_8112ac8ef2ff",
-   "date": "2026-12-20",
-   "start": "14:00",
-   "end": "17:00",
-   "aid": "open-mic",
-   "artist": "Open Mic",
-   "vid": "union-square-deli",
-   "venue": "Union Square Deli",
-   "city": "Union",
    "notes": ""
   },
   {

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 11:29",
+ "generated": "2026-12-27 16:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -4175,6 +4175,18 @@
    "artist": "Special Open Mic",
    "vid": "hood-canale",
    "venue": "Hood Canalé",
+   "city": "Union",
+   "notes": ""
+  },
+  {
+   "id": "evt_5b48c0468424",
+   "date": "2027-01-01",
+   "start": "18:00",
+   "end": "20:00",
+   "aid": "union-city-council",
+   "artist": "Union City Council",
+   "vid": "union-square-deli",
+   "venue": "Union Square Deli",
    "city": "Union",
    "notes": ""
   },

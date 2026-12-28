@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 16:29",
+ "generated": "2026-12-27 21:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -4191,6 +4191,18 @@
    "notes": ""
   },
   {
+   "id": "evt_b006c6fddf72",
+   "date": "2027-01-01",
+   "start": "18:00",
+   "end": "20:00",
+   "aid": "dakota-poorman",
+   "artist": "Dakota Poorman",
+   "vid": "el-sarape-shelton",
+   "venue": "El Sarape (Shelton)",
+   "city": "Shelton",
+   "notes": "Shelton"
+  },
+  {
    "id": "evt_3a275009d7de",
    "date": "2027-01-02",
    "start": "18:00",
@@ -4513,6 +4525,18 @@
    "venue": "Alderbrook Golf & Yacht Club",
    "city": "Union",
    "notes": ""
+  },
+  {
+   "id": "evt_8312d7acf01e",
+   "date": "2027-01-29",
+   "start": "18:00",
+   "end": "20:00",
+   "aid": "karl-penn",
+   "artist": "Karl Penn",
+   "vid": "el-sarape-shelton",
+   "venue": "El Sarape (Shelton)",
+   "city": "Shelton",
+   "notes": "Shelton"
   },
   {
    "id": "evt_d9d32b45e9a9",
@@ -7862,6 +7886,23 @@
   {
    "id": "larry-smolinsky",
    "name": "Larry Smolinsky",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "karl-penn",
+   "name": "Karl Penn",
    "genre": "",
    "home": "",
    "desc": "",

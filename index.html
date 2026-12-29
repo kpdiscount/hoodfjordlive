@@ -70,6 +70,9 @@ body.home .lname{display:none}
 .hero:not(.slim) .wrap{min-height:calc(var(--bar) + var(--h0) * .68 + 40px)}
 .hero.slim::after{background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 30%,rgba(6,18,34,0) 64%,rgba(6,18,34,.55) 82%,#0A1F38 100%)}
 .hero.slim h1{font-size:clamp(40px,6vw,72px)}
+.stat{display:flex;align-items:center;gap:clamp(12px,2vw,20px)}
+.stat b{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:clamp(64px,12vw,96px);line-height:.85;color:var(--teal);text-shadow:0 2px 16px rgba(5,15,30,.85),0 0 28px rgba(111,227,190,.25)}
+.stat span{font-size:clamp(19px,2.4vw,25px);font-weight:600;line-height:1.25}
 .htowns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:14px;font-weight:600;font-size:clamp(18px,2.2vw,24px);letter-spacing:.02em;text-shadow:0 1px 10px rgba(5,15,30,.95)}
 .htowns a{text-decoration:none;padding:6px 0;min-height:44px;display:inline-flex;align-items:center}.htowns a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:6px}
 .htowns span{color:var(--teal);opacity:.8}.hero.slim .htowns{display:none}
@@ -269,7 +272,9 @@ const stubs = list => list.length ? `<div class="list">${list.map(stub).join('')
 function hero(title, sub, slim) {
   $('hero').classList.toggle('slim', !!slim);
   $('heroTitle').textContent = title;
-  $('heroSub').textContent = sub;
+  // sub is plain text, or [number, first line, second line] for a big-number stat
+  if (Array.isArray(sub)) $('heroSub').innerHTML = `<span class="stat"><b>${esc(sub[0])}</b><span>${esc(sub[1])}<br>${esc(sub[2])}</span></span>`;
+  else $('heroSub').textContent = sub;
   $('heroSub').hidden = !sub;
 }
 
@@ -323,7 +328,7 @@ function monthGrid(list) {
 }
 
 function calendar() {
-  hero('Calendar', `${D.up.length} upcoming shows around the Hood Canal.`, true);
+  hero('Calendar', [D.up.length, 'upcoming shows', 'around the Hood Canal'], true);
   const towns = ['All', ...new Set([...D.up.map(cityOf), town === 'All' ? '' : town].filter(Boolean))].sort((a, b) => a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b));
   const ql = q.toLowerCase();
   const list = D.up.filter(e => (town === 'All' || cityOf(e) === town) && (!ql || (e.artist + ' ' + e.venue).toLowerCase().includes(ql)));
@@ -344,7 +349,7 @@ function calendar() {
 }
 
 function venues() {
-  hero('Venues', `${D.venues.length} places to hear live music, from Allyn to Lilliwaup.`, true);
+  hero('Venues', [D.venues.length, 'places to hear live music', 'from Allyn to Lilliwaup'], true);
   const vs = [...D.venues].sort((a, b) => (D.nextAt[b.id] ? 1 : 0) - (D.nextAt[a.id] ? 1 : 0) || a.name.localeCompare(b.name));
   return `<div class="grid">${vs.map(v => {
     const n = D.nextAt[v.id];
@@ -407,7 +412,7 @@ function venue(id) {
 }
 
 function artists() {
-  hero('Artists', 'Local and visiting performers playing around the Hood Canal.', true);
+  hero('Artists', [D.artists.filter(a => !a.isEvent).length, 'local and visiting performers', 'playing around the canal'], true);
   const ql = q.toLowerCase();
   const as = D.artists.filter(a => !a.isEvent && (!ql || (a.name + ' ' + a.genre + ' ' + a.home).toLowerCase().includes(ql)))
     .sort((a, b) => (D.nextBy[b.id] ? 1 : 0) - (D.nextBy[a.id] ? 1 : 0) || (b.photo ? 1 : 0) - (a.photo ? 1 : 0) || a.name.localeCompare(b.name));

@@ -61,6 +61,8 @@ body.home .lname{display:none}
 .hero p{font-size:clamp(18px,2vw,22px);max-width:620px;margin:0;text-shadow:0 1px 10px rgba(5,15,30,.95)}
 .hero.slim{--hs:clamp(300px,32vw,430px);--its:min(0px,calc(var(--bar) - var(--hs) * .18))}
 .hero.slim .wrap{min-height:calc(var(--bar) + var(--hs))}
+.hero.slim .wrap{padding-bottom:6px}
+body:not(.home) main{padding-top:16px}
 .hero.slim>img{top:var(--its);height:calc(var(--bar) + var(--hs) - var(--its))}
 .hero{--h0:clamp(540px,50vw,700px)}
 .htitle{align-self:flex-start;display:flex;flex-direction:column}

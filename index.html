@@ -27,16 +27,22 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--teal);outline-o
 <body>
 
 <style>
-.top{border-bottom:2.5px solid var(--ink);position:relative;z-index:2;background:var(--bg)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:14px}
+:root{--bar:72px}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;background:transparent;border-bottom:1px solid transparent;transition:background-color .25s,border-color .25s,box-shadow .25s}
+.top.solid{background:rgba(10,31,56,.94);border-bottom-color:#2A4A70;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+@supports (backdrop-filter:blur(8px)){.top.solid{background:rgba(10,31,56,.82);backdrop-filter:blur(10px)}}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:12px}
+.top a{text-shadow:0 1px 8px rgba(5,15,30,.9)}
+body.home .lname{display:none}
 .logo{font-size:22px;text-decoration:none;display:inline-flex;align-items:center;gap:12px}.logo img{height:52px;width:auto;margin-block:-6px;filter:drop-shadow(2px 3px 4px rgba(3,10,22,.6))}
 .top nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-weight:600}
+@media(max-width:480px){.top .wrap{gap:6px 12px}.top nav{gap:4px 13px;font-size:15px}.logo img{height:44px}.logo{font-size:19px;gap:10px}}
 .top nav a{text-decoration:none;padding:8px 0}.top nav a[aria-current=page]{color:var(--teal);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2.5px}
 .top nav .cta{padding:6px 14px;border:2.5px solid var(--ink);background:var(--ochre);color:var(--bg);box-shadow:4px 4px 0 var(--teal)}.top nav .cta:hover{color:var(--bg)}
 </style>
 <header class="top">
 <div class="wrap">
-<a class="logo slab" href="#"><img src="logo-mark.webp" width="123" height="112" alt="">Hood Fjord Live</a>
+<a class="logo slab" href="#"><img src="logo-mark.webp" width="123" height="112" alt="Hood Fjord Live home"><span class="lname">Hood Fjord Live</span></a>
 <nav aria-label="Main">
 <a href="#" data-nav="home">Tonight</a>
 <a href="#calendar" data-nav="calendar">Calendar</a>
@@ -50,15 +56,18 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--teal);outline-o
 .hero{position:relative;overflow:hidden;background:var(--bg)}
 .hero>img{position:absolute;left:0;top:-18%;width:100%;height:118%;object-fit:cover;object-position:center 50%}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 26%,rgba(6,18,34,0) 66%,rgba(6,18,34,.5) 84%,#0A1F38 100%)}
-.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(540px,50vw,700px);padding-top:clamp(18px,2.5vw,36px);padding-bottom:clamp(26px,3vw,44px)}
+.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(540px,50vw,700px);padding-top:calc(var(--bar) + clamp(10px,2vw,28px));padding-bottom:clamp(26px,3vw,44px)}
 .hero h1{font-size:clamp(52px,9vw,120px);line-height:.92;text-shadow:0 2px 18px rgba(5,15,30,.8)}
 .hero p{font-size:clamp(18px,2vw,22px);max-width:620px;margin:0;text-shadow:0 1px 10px rgba(5,15,30,.95)}
-.hero.slim .wrap{min-height:clamp(340px,34vw,460px)}
+.hero.slim{--hs:clamp(300px,32vw,430px);--its:min(0px,calc(var(--bar) - var(--hs) * .18))}
+.hero.slim .wrap{min-height:calc(var(--bar) + var(--hs))}
+.hero.slim>img{top:var(--its);height:calc(var(--bar) + var(--hs) - var(--its))}
 .hero{--h0:clamp(540px,50vw,700px)}
 .htitle{align-self:flex-start;display:flex;flex-direction:column}
 .hero:not(.slim)::after{background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 26%,rgba(6,18,34,0) 74%,rgba(6,18,34,.45) 90%,#0A1F38 100%)}
-.hero:not(.slim)>img{top:calc(var(--h0) * -.18);height:calc(var(--h0) * 1.18)}
-.hero:not(.slim) .wrap{min-height:calc(var(--h0) * .68 + 40px)}
+.hero{--it:min(0px,calc(var(--bar) - var(--h0) * .18))}
+.hero:not(.slim)>img{top:var(--it);height:calc(var(--bar) + var(--h0) - var(--it))}
+.hero:not(.slim) .wrap{min-height:calc(var(--bar) + var(--h0) * .68 + 40px)}
 .hero.slim::after{background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 30%,rgba(6,18,34,0) 64%,rgba(6,18,34,.55) 82%,#0A1F38 100%)}
 .hero.slim h1{font-size:clamp(40px,6vw,72px)}
 .htowns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:14px;font-weight:600;font-size:clamp(18px,2.2vw,24px);letter-spacing:.02em;text-shadow:0 1px 10px rgba(5,15,30,.95)}
@@ -446,11 +455,18 @@ function openPanel(html) {
   $('scrim').hidden = false; $('sheet').hidden = false; $('sheet').scrollTop = 0;
   document.body.style.overflow = 'hidden';
   if (!was) $('sheetX').focus();
+  solid();
 }
 function closePanel() {
   if ($('sheet').hidden) return;
   $('scrim').hidden = true; $('sheet').hidden = true; document.body.style.overflow = '';
+  solid();
 }
+const bar = document.querySelector('.top');
+const setBar = () => document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px');
+new ResizeObserver(setBar).observe(bar); setBar();
+const solid = () => bar.classList.toggle('solid', scrollY > 24 || !$('sheet').hidden);
+addEventListener('scroll', solid, { passive: true });
 function dismiss() { if (inSite) history.back(); else location.hash = baseHash; }
 function render() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -463,13 +479,14 @@ function render() {
   else if (h.startsWith('venue-') || h.startsWith('artist-')) {
     openPanel(h.startsWith('venue-') ? venue(h.slice(6)) : artist(h.slice(7)));
     if (pageDrawn) return;
-    html = home(); baseHash = ''; pageDrawn = true;   // opened from a shared link: put the home page underneath
+    html = home(); baseHash = ''; pageDrawn = true; document.body.classList.add('home');   // opened from a shared link: put the home page underneath
     $('view').innerHTML = html; $('towns').hidden = false;
     document.querySelectorAll('[data-nav]').forEach(x => x.dataset.nav === 'home' ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
     return;
   }
   else html = notFound();
   closePanel(); baseHash = h; pageDrawn = true;
+  document.body.classList.toggle('home', nav === 'home' && !h);
   $('view').innerHTML = html;
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('towns').hidden = nav !== 'home';

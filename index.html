@@ -189,6 +189,38 @@ button.cell{cursor:pointer}button.cell:hover{border-color:var(--teal)}.cell.toda
 .mail{font-family:'Alfa Slab One',serif;font-size:clamp(22px,3vw,30px);color:var(--teal);word-break:break-word}
 </style>
 
+<style>
+.scrim{position:fixed;inset:0;background:rgba(3,10,22,.62);z-index:20}
+.sheet{position:fixed;z-index:21;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-top:2.5px solid var(--ink);padding:22px 22px 44px;box-shadow:0 -12px 32px rgba(0,0,0,.45);animation:up .22s ease-out}
+@media(min-width:900px){.sheet{left:auto;top:0;width:min(580px,100%);max-height:none;border-top:0;border-left:2.5px solid var(--ink);padding:28px 32px 48px;animation:side .22s ease-out}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes side{from{transform:translateX(40px);opacity:0}}
+.sheet .x{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;box-shadow:3px 3px 0 var(--teal)}
+.grab{width:44px;height:4px;border-radius:2px;background:var(--mute);opacity:.5;margin:-8px auto 14px}@media(min-width:900px){.grab{display:none}}
+.kind{font-size:14px;font-weight:600;color:var(--teal)}
+.sheet h2.t{font-size:clamp(32px,6vw,44px);margin:6px 56px 4px 0}
+.sheet .sub{color:var(--mute);margin:0}
+.sheet .photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:2.5px solid var(--ink);margin:18px 0 4px;box-shadow:6px 6px 0 var(--teal)}
+.sheet .desc{font-size:17px;margin:18px 0 0}
+.sheet .links{margin:18px 0 0}
+.subh{font-family:'Alfa Slab One',Georgia,serif;font-size:22px;color:var(--teal);margin:30px 0 12px;padding-bottom:8px;border-bottom:2px solid #2A4A70}
+.yt{display:grid;gap:12px}
+.ytb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:2.5px solid var(--ink);background:#000;cursor:pointer;overflow:hidden}
+.ytb img{width:100%;height:100%;object-fit:cover;opacity:.85}.ytb:hover img{opacity:1}
+.ytb svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ytf{width:100%;aspect-ratio:16/9;border:2.5px solid var(--ink);display:block}
+.dayh{font-weight:600;font-size:14px;color:var(--mute);margin:18px 0 8px}
+.prow{display:flex;border:2.5px solid var(--ink);background:var(--card);margin-bottom:10px}
+.prow .info a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.prow .info a:hover{color:var(--teal)}
+.note{border:2.5px dashed var(--mute);padding:14px 16px;color:var(--mute);margin:18px 0 0}
+.note b{color:var(--ink)}
+</style>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+<button class="x" id="sheetX" type="button" aria-label="Close">×</button>
+<div class="grab" aria-hidden="true"></div>
+<div id="sheetBody"></div>
+</div>
+
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -306,23 +338,55 @@ function venues() {
   }).join('')}</div>`;
 }
 
+const fmtRange = (a, b) => {
+  if (!a) return '';
+  if (!b) return fmtTime(a);
+  const [s1, s2] = [fmtTime(a), fmtTime(b)];
+  return s1.slice(-2) === s2.slice(-2) ? `${s1.slice(0, -3)} – ${s2}` : `${s1} – ${s2}`;
+};
+function dayLabel(d) {
+  const t = parse(today), x = parse(d), diff = Math.round((x - t) / 864e5);
+  const pre = diff === 0 ? 'Tonight · ' : diff === 1 ? 'Tomorrow · ' : '';
+  return pre + longDate(d);
+}
+// One show row inside a panel: who on the left, a link to the other side (venue or act).
+function prow(e, linkVenue) {
+  const dt = parse(e.date);
+  const title = linkVenue ? esc(e.artist) : `<a href="#artist-${esc(e.aid)}">${esc(e.artist)}</a>`;
+  const where = D.V[e.vid] && linkVenue ? `<a href="#venue-${esc(e.vid)}">${esc(shortVenue(e.venue))}</a>` : esc(shortVenue(e.venue) || 'Venue not listed');
+  return `<div class="prow"><div class="dt" style="background:${DAYCOL[dt.getDay()]}"><b>${DOW[dt.getDay()]}</b><span>${MON[dt.getMonth()]} ${dt.getDate()}</span></div>
+    <div class="info"><div><strong>${title}</strong><small>${where}${cityOf(e) ? ', ' + esc(cityOf(e)) : ''}</small></div><span class="time">${esc(fmtRange(e.start, e.end))}</span></div></div>`;
+}
+function grouped(list, linkVenue, empty) {
+  if (!list.length) return `<p class="note">${empty}</p>`;
+  let out = '', last = '';
+  for (const e of list) { if (e.date !== last) { out += `<p class="dayh">${esc(dayLabel(e.date))}</p>`; last = e.date; } out += prow(e, linkVenue); }
+  return out;
+}
+const linkRow = L => { const ok = L.filter(l => l[1] && /^(https?:\/\/|\/|tel:|mailto:)/.test(l[1]));
+  return ok.length ? `<div class="links">${ok.map(([k, u, key]) => `<a class="btn${key ? ' hot' : ''}" href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(k)}</a>`).join('')}</div>` : ''; };
+// YouTube field can hold several links. Videos show as thumbnails and only load the player when pressed.
+function ytParse(str) {
+  const videos = [], seen = {}; let channel = '';
+  String(str || '').split(/\s+/).filter(Boolean).forEach(u => {
+    const m = u.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);
+    if (m) { if (!seen[m[1]]) { seen[m[1]] = 1; videos.push(m[1]); } return; }
+    if (!channel && /^https?:\/\/(www\.|m\.)?youtube\.com\//i.test(u)) channel = u;
+  });
+  return { videos, first: channel || (videos[0] ? 'https://www.youtube.com/watch?v=' + videos[0] : '') };
+}
+const PLAY = '<svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.5 7.7c-.8-2.9-3.1-5.2-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4c-2.9.8-5.2 3.1-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3.1 5.2 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4c2.9-.8 5.2-3.1 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#ff0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>';
+
 function venue(id) {
   const v = D.V[id];
-  if (!v) return notFound();
-  hero(v.name, [v.type, v.city].filter(Boolean).join(' · '), true);
-  const shows = D.up.filter(e => e.vid === id);
-  const addr = [v.address, [v.city, v.state].filter(Boolean).join(', '), v.zip].filter(Boolean).join(' ');
-  const map = v.lat && v.lng ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.lat + ',' + v.lng)}` : (addr ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ' ' + addr)}` : '');
-  return `<a class="back" href="#venues">← All venues</a><div class="detail">
-    <aside><dl class="facts">
-      ${addr ? `<div><dt>Address</dt><dd>${esc(addr)}</dd></div>` : ''}
-      ${v.phone ? `<div><dt>Phone</dt><dd>${esc(v.phone)}</dd></div>` : ''}
-      ${v.website ? `<div><dt>Website</dt><dd><a href="${esc(v.website)}" target="_blank" rel="noopener">${esc(v.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></dd></div>` : ''}
-      ${map ? `<div><a class="btn hot" href="${esc(map)}" target="_blank" rel="noopener">Directions</a></div>` : ''}
-    </dl></aside>
-    <article>${v.about ? `<p class="about">${esc(v.about)}</p>` : ''}
-      <div class="sec-h"><h2>Upcoming here</h2></div>${stubs(shows)}</article>
-  </div>`;
+  if (!v) return `<p class="kind">Venue</p><h2 class="t" id="sheetTitle">Venue not listed</h2><p class="note"><b>The schedule didn’t name a venue for this show.</b> We haven’t guessed a location.</p>`;
+  const addr = [v.address, `${v.city || ''}${v.city && v.state ? ', ' : ''}${v.state || ''} ${v.zip || ''}`.trim()].filter(Boolean).join(', ');
+  const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.lat && v.lng ? v.lat + ',' + v.lng : v.name + ', ' + addr)}`;
+  return `<p class="kind">Venue</p><h2 class="t" id="sheetTitle">${esc(v.name)}</h2>${v.type ? `<p class="sub">${esc(v.type)}</p>` : ''}
+    ${addr ? `<p class="desc">${esc(addr)}</p>` : ''}${v.about ? `<p class="desc" style="color:var(--mute)">${esc(v.about)}</p>` : ''}
+    ${linkRow([['Directions', map, 1], ['Venue page', `/venue/${id}/`], ['Website', v.website], ['Facebook', v.facebook], ['Instagram', v.instagram], ['Call', v.phone ? 'tel:' + v.phone.replace(/[^0-9+]/g, '') : '']])}
+    ${v.phone ? `<p class="sub" style="margin-top:12px">${esc(v.phone)}</p>` : ''}
+    <h3 class="subh">Upcoming performances</h3>${grouped(D.up.filter(e => e.vid === id), false, `No further dates listed at ${esc(v.name)}.`)}`;
 }
 
 function artists() {
@@ -348,18 +412,18 @@ function card(a, i) {
 }
 
 function artist(id) {
-  const a = D.A[id];
   const shows = D.up.filter(e => e.aid === id);
-  if (!a && !shows.length) return notFound();
-  const name = a ? a.name : shows[0].artist;
-  hero(name, a && (a.genre || a.home) ? [a.genre, a.home].filter(Boolean).join(' · ') : (shows.length ? `${shows.length} upcoming show${shows.length > 1 ? 's' : ''}` : 'Performer'), true);
-  const L = a ? [['Website', a.website], ['Facebook', a.facebook], ['Instagram', a.instagram], ['YouTube', a.youtube], ['Spotify', a.spotify]].filter(x => x[1]) : [];
-  return `<a class="back" href="#artists">← All artists</a><div class="detail">
-    <aside><div class="pic">${a ? pic(a, name.length) : ''}</div><dl class="facts"><div><dt>Upcoming shows</dt><dd>${shows.length || 'None listed yet'}</dd></div></dl></aside>
-    <article>${a && a.desc ? `<p class="about">${esc(a.desc)}</p>` : ''}
-      ${L.length ? `<div class="links">${L.map(([k, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${k}</a>`).join('')}</div>` : ''}
-      <div class="sec-h"><h2>Where to catch them</h2></div>${stubs(shows)}</article>
-  </div>`;
+  const a = D.A[id] || (shows.length ? { name: shows[0].artist } : null);
+  if (!a) return `<h2 class="t" id="sheetTitle">Not found</h2><p class="note">That act isn’t in the listings.</p>`;
+  const yt = ytParse(a.youtube);
+  const bits = [a.genre, a.home].filter(Boolean).join(' · ');
+  return `<p class="kind">${a.isEvent ? 'Event listing' : 'Artist'}</p><h2 class="t" id="sheetTitle">${esc(a.name)}</h2>${bits ? `<p class="sub">${esc(bits)}</p>` : ''}
+    ${a.photo ? `<img class="photo" src="${esc(a.photo)}" alt="${esc(a.name)}">` : ''}
+    ${a.desc ? `<p class="desc">${esc(a.desc)}</p>` : ''}
+    ${linkRow([['Website', a.website, 1], ['Facebook', a.facebook], ['Instagram', a.instagram], ['TikTok', a.tiktok], ['YouTube', yt.first], ['Spotify', a.spotify], ['More', a.other]])}
+    ${yt.videos.length ? `<h3 class="subh">Watch</h3><div class="yt">${yt.videos.slice(0, 3).map(v => `<button type="button" class="ytb" data-yt="${esc(v)}" aria-label="Play a video of ${esc(a.name)}"><img src="https://i.ytimg.com/vi/${esc(v)}/hqdefault.jpg" alt="" loading="lazy">${PLAY}</button>`).join('')}</div>` : ''}
+    ${!a.isEvent && !a.desc && !yt.videos.length ? `<p class="note"><b>We’re still gathering details on this act.</b> We only publish links once we’re sure they belong to the right performer. Know them? Email admin@hoodfjordlive.com.</p>` : ''}
+    <h3 class="subh">Upcoming performances</h3>${grouped(shows, true, `No further dates listed for ${esc(a.name)}.`)}`;
 }
 
 function about() {
@@ -375,6 +439,19 @@ function about() {
 
 function notFound() { hero('Not found', 'That page isn’t in the listings.', true); return `<p><a class="btn" href="#">Back to tonight</a></p>`; }
 
+let baseHash = '', pageDrawn = false, inSite = false;
+function openPanel(html) {
+  $('sheetBody').innerHTML = html;
+  const was = !$('sheet').hidden;
+  $('scrim').hidden = false; $('sheet').hidden = false; $('sheet').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  if (!was) $('sheetX').focus();
+}
+function closePanel() {
+  if ($('sheet').hidden) return;
+  $('scrim').hidden = true; $('sheet').hidden = true; document.body.style.overflow = '';
+}
+function dismiss() { if (inSite) history.back(); else location.hash = baseHash; }
 function render() {
   const h = decodeURIComponent(location.hash.slice(1));
   let html, nav = 'home';
@@ -383,9 +460,16 @@ function render() {
   else if (h === 'venues') { html = venues(); nav = h; }
   else if (h === 'artists') { html = artists(); nav = h; }
   else if (h === 'about') { html = about(); nav = h; }
-  else if (h.startsWith('venue-')) { html = venue(h.slice(6)); nav = 'venues'; }
-  else if (h.startsWith('artist-')) { html = artist(h.slice(7)); nav = 'artists'; }
+  else if (h.startsWith('venue-') || h.startsWith('artist-')) {
+    openPanel(h.startsWith('venue-') ? venue(h.slice(6)) : artist(h.slice(7)));
+    if (pageDrawn) return;
+    html = home(); baseHash = ''; pageDrawn = true;   // opened from a shared link: put the home page underneath
+    $('view').innerHTML = html; $('towns').hidden = false;
+    document.querySelectorAll('[data-nav]').forEach(x => x.dataset.nav === 'home' ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+    return;
+  }
   else html = notFound();
+  closePanel(); baseHash = h; pageDrawn = true;
   $('view').innerHTML = html;
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('towns').hidden = nav !== 'home';
@@ -416,7 +500,22 @@ let lastRoute = location.hash;
 addEventListener('hashchange', () => {
   const base = h => h.replace(/-.*/, '');
   if (base(location.hash) !== base(lastRoute)) { q = ''; pick = ''; }
-  lastRoute = location.hash; render(); scrollTo(0, 0);
+  const detail = h => /^#(venue|artist)-/.test(h);
+  const wasDetail = detail(lastRoute), isDetail = detail(location.hash);
+  inSite = isDetail ? (wasDetail ? inSite : true) : false;
+  lastRoute = location.hash; render();
+  if (!isDetail && !wasDetail) scrollTo(0, 0);
+});
+$('scrim').addEventListener('click', dismiss);
+$('sheetX').addEventListener('click', dismiss);
+addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('sheet').hidden) dismiss(); });
+$('sheetBody').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-yt]'); if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+  f.title = b.getAttribute('aria-label').replace(/^Play /, ''); f.className = 'ytf';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  b.replaceWith(f);
 });
 
 // The live site reads its own feed. The test site (any other address) reads the same

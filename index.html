@@ -56,12 +56,19 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--teal);outline-o
 .hero.slim .wrap{min-height:clamp(340px,34vw,460px)}
 .hero.slim::after{background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 30%,rgba(6,18,34,0) 64%,rgba(6,18,34,.55) 82%,#0A1F38 100%)}
 .hero.slim h1{font-size:clamp(40px,6vw,72px)}
+.htowns{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:14px;font-weight:600;font-size:clamp(18px,2.2vw,24px);letter-spacing:.02em;text-shadow:0 1px 10px rgba(5,15,30,.95)}
+.htowns a{text-decoration:none;padding:6px 0;min-height:44px;display:inline-flex;align-items:center}.htowns a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:6px}
+.htowns span{color:var(--teal);opacity:.8}.hero.slim .htowns{display:none}
+.lead-h{font-size:clamp(30px,4.2vw,44px);margin:8px 0 28px}
 </style>
 <section class="hero" id="hero">
 <img src="aurora.webp" alt="Northern lights over the snowy Olympic Mountains and the still water of the Hood Canal at night">
 <div class="wrap">
+<div>
 <h1 id="heroTitle">Hood Fjord Live</h1>
-<p id="heroSub">Who’s playing, where, and when. Live music from Union to Shelton to Belfair, gathered in one place.</p>
+<nav class="htowns" id="heroTowns" aria-label="Shows by town"><a href="#calendar" data-town="Union">Union</a><span aria-hidden="true">|</span><a href="#calendar" data-town="Shelton">Shelton</a><span aria-hidden="true">|</span><a href="#calendar" data-town="Belfair">Belfair</a></nav>
+</div>
+<p id="heroSub"></p>
 </div>
 </section>
 
@@ -209,15 +216,16 @@ function hero(title, sub, slim) {
   $('hero').classList.toggle('slim', !!slim);
   $('heroTitle').textContent = title;
   $('heroSub').textContent = sub;
+  $('heroSub').hidden = !sub;
 }
 
 function home() {
-  hero('Hood Fjord Live', 'Who’s playing, where, and when. Live music from Union to Shelton to Belfair, gathered in one place.');
+  hero('Hood Fjord Live', '');
   const tonight = D.up.filter(e => e.date === today);
   const lead = tonight[0] || D.up[0];
   const rest = D.up.filter(e => e !== lead).slice(0, 8);
   const label = tonight.length ? 'TONIGHT' : 'NEXT UP';
-  return `<div class="split">
+  return `<h2 class="lead-h">Who’s playing, where, and when</h2><div class="split">
     ${lead ? `<div class="tonight"><span class="stamp">${label}</span>
       <p class="kicker">${esc(longDate(lead.date))} · ${esc(fmtTime(lead.start))}</p>
       <h2>${esc(lead.artist)}</h2>
@@ -262,7 +270,7 @@ function monthGrid(list) {
 
 function calendar() {
   hero('Calendar', `${D.up.length} upcoming shows around the Hood Canal.`, true);
-  const towns = ['All', ...new Set(D.up.map(cityOf).filter(Boolean))].sort((a, b) => a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b));
+  const towns = ['All', ...new Set([...D.up.map(cityOf), town === 'All' ? '' : town].filter(Boolean))].sort((a, b) => a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b));
   const ql = q.toLowerCase();
   const list = D.up.filter(e => (town === 'All' || cityOf(e) === town) && (!ql || (e.artist + ' ' + e.venue).toLowerCase().includes(ql)));
   let out = `<div class="tools" role="group" aria-label="Filter shows">
@@ -384,6 +392,11 @@ $('view').addEventListener('click', ev => {
   const v = ev.target.closest('[data-view]'); if (v) { view = v.dataset.view; render(); return; }
   const m = ev.target.closest('[data-m]'); if (m && !m.disabled) { mOff += Number(m.dataset.m); pick = ''; render(); return; }
   const d = ev.target.closest('[data-day]'); if (d) { pick = pick === d.dataset.day ? '' : d.dataset.day; render(); }
+});
+$('heroTowns').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-town]'); if (!b) return;
+  ev.preventDefault(); town = b.dataset.town; q = ''; view = 'list'; pick = '';
+  if (location.hash === '#calendar') render(); else location.hash = 'calendar';
 });
 $('townLinks').addEventListener('click', ev => {
   const b = ev.target.closest('[data-town]');

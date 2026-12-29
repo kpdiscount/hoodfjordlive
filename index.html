@@ -184,7 +184,15 @@ footer .slab{font-size:28px}footer p{margin:4px 0 0;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .back{display:inline-block;margin-bottom:20px;font-weight:600}
 .prose{max-width:70ch;font-size:18px}.prose h2{font-size:32px;margin:32px 0 10px}
-.seg{display:inline-flex;border:2.5px solid var(--ink)}.seg button{min-height:40px;padding:6px 16px;font-weight:600;border:0;background:transparent;color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-bottom:26px}
+.ttabs{display:flex;gap:0 22px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid #2A4A70}.ttabs::-webkit-scrollbar{display:none}
+.ttab{flex:none;min-height:44px;padding:0 2px;margin-bottom:-2px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap}
+.ttab:hover{color:var(--ink)}.ttab[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}
+.srow{display:flex;gap:10px;align-items:center;flex:1 1 360px;max-width:560px}
+.srow input{flex:1 1 auto;min-width:0;min-height:44px;font-size:16px;padding:8px 14px;border:2px solid #4A6A92;background:var(--card);color:var(--ink)}
+.srow input::placeholder{color:var(--mute)}.srow input:focus{border-color:var(--teal)}
+@media(max-width:600px){.ttabs{flex:1 1 100%;justify-content:space-between;gap:0 12px}.srow{flex-basis:100%;max-width:none}}
+.seg{display:inline-flex;flex:none;border:2.5px solid var(--ink)}.seg button{min-height:40px;padding:6px 16px;font-weight:600;border:0;background:transparent;color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 12px}.mhead h2{font-size:26px}
 .mnav{min-width:44px;min-height:44px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}.mnav:disabled{opacity:.35;cursor:default}
 .month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -319,10 +327,10 @@ function calendar() {
   const towns = ['All', ...new Set([...D.up.map(cityOf), town === 'All' ? '' : town].filter(Boolean))].sort((a, b) => a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b));
   const ql = q.toLowerCase();
   const list = D.up.filter(e => (town === 'All' || cityOf(e) === town) && (!ql || (e.artist + ' ' + e.venue).toLowerCase().includes(ql)));
-  let out = `<div class="tools" role="group" aria-label="Filter shows">
-    ${towns.map(t => `<button class="chip" type="button" data-town="${esc(t)}" aria-pressed="${t === town}">${t === 'All' ? 'All towns' : esc(t)}</button>`).join('')}
-    <input id="q" type="search" placeholder="Search artist or venue" aria-label="Search artist or venue" value="${esc(q)}">
-    <div class="seg" role="group" aria-label="Calendar view"><button type="button" data-view="list" aria-pressed="${view === 'list'}">List</button><button type="button" data-view="month" aria-pressed="${view === 'month'}">Month</button></div>
+  let out = `<div class="filters">
+    <div class="ttabs" role="group" aria-label="Show town">${towns.map(t => `<button class="ttab" type="button" data-town="${esc(t)}" aria-pressed="${t === town}">${t === 'All' ? 'All towns' : esc(t)}</button>`).join('')}</div>
+    <div class="srow"><input id="q" type="search" placeholder="Search artist or venue" aria-label="Search artist or venue" value="${esc(q)}">
+    <div class="seg" role="group" aria-label="Calendar view"><button type="button" data-view="list" aria-pressed="${view === 'list'}">List</button><button type="button" data-view="month" aria-pressed="${view === 'month'}">Month</button></div></div>
   </div>`;
   if (view === 'month') return out + monthGrid(list);
   if (!list.length) return out + `<p class="empty">No shows match. Try another town or search.</p>`;

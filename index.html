@@ -1,590 +1,1624 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MLMJ7V5X8G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MLMJ7V5X8G');
+</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hood Fjord Live</title>
-<meta name="claude:search" content="A live music calendar website for the Hood Canal area of Washington, with pages for tonight's show, the full calendar, venues and artists. Visitors filter shows by town, search artists, and open venue and artist pages with upcoming dates. It has a deep night-blue, gig-poster look with slab lettering, cream outlines, colored ticket-stub dates and a northern lights photo header over mountains and water.">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hood Fjord Live — Live Music around the Hood Canal</title>
+<meta name="description" content="Who's playing tonight around Union, Shelton and Belfair.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#081d19">
+<link rel="manifest" href="/site.webmanifest">
+<script>
+// Set before first paint: applying the theme in the main script instead would show a
+// flash of the wrong background on every load.
+(function(){
+  // V4.3 uses one high-contrast theme so text never becomes low-contrast on cream panels.
+  document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
 <style>
-:root{color-scheme:dark;--bg:#0A1F38;--card:#12304F;--ink:#EDF1F7;--mute:#B8C7DA;--teal:#6FE3BE;--orange:#8E52B5;--kelp:#C39BE0;--ochre:#E7A3D8}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
-a{color:var(--ink)}a:hover{color:var(--teal)}
-h1,h2,h3,.slab{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;font-weight:600;text-decoration:none;border:2.5px solid var(--ink);background:var(--ink);color:var(--bg)}
-.btn.hot{background:var(--teal);color:var(--bg);box-shadow:5px 5px 0 var(--kelp)}.btn.hot:hover{color:var(--bg)}
-button,input{font:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--paper:#f3efe4;--surface:#fbf8f0;--ink:#171b18;--muted:#66706a;--forest:#173f35;--forest2:#0e2d27;--moss:#72806f;--orange:#c85f34;--line:#c9c2b3;--soft:#e7e1d5;--sans:Arial,Helvetica,sans-serif;--serif:Georgia,"Times New Roman",serif;--mono:"Courier New",monospace;--tab:66px}
+:root[data-theme="dark"]{--paper:#161b19;--surface:#202724;--ink:#f2eee4;--muted:#aeb8b1;--forest:#8dad9b;--forest2:#0d2420;--moss:#93a293;--orange:#df8058;--line:#46504a;--soft:#29322e}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:hidden;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}a{color:inherit}button,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid var(--orange);outline-offset:3px}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* V2 masthead: local publication, not app chrome */
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;padding:22px 0 17px;border-bottom:4px solid var(--ink)}.brand{display:block;font-family:var(--sans);font-size:25px;font-weight:900;line-height:.88;letter-spacing:-.045em;text-transform:uppercase}.brand .mark{display:none}.brand::after{content:"LIVE";display:block;font-family:var(--serif);font-size:31px;font-weight:400;font-style:italic;letter-spacing:-.055em;color:var(--orange);margin-top:4px}.mast-right{display:flex;align-items:center;gap:12px}.mast .today{font-family:var(--mono);font-size:10px;line-height:1.35;color:var(--muted);text-transform:uppercase;text-align:right}.desktop-nav{display:none}.themebtn{width:38px;height:38px;border:1px solid var(--ink);display:grid;place-items:center;font-size:17px}.themebtn:hover{background:var(--ink);color:var(--paper)}
+.issuebar{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font:700 10px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.issuebar strong{color:var(--forest)}
+/* editorial hero */
+.hero{display:grid;grid-template-columns:1fr;padding:36px 0 32px;border-bottom:1px solid var(--ink)}.kicker,.eyebrow{font:700 10px/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--orange);margin-bottom:11px}.hero h1{font-family:var(--serif);font-size:clamp(47px,11vw,92px);font-weight:400;line-height:.88;letter-spacing:-.06em;max-width:850px}.hero-copy{max-width:620px;color:var(--muted);font-family:var(--serif);font-size:18px;line-height:1.55;margin-top:22px}.quick-actions{display:flex;flex-wrap:wrap;margin-top:27px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);width:100%}.quick-actions button{padding:11px 18px 11px 0;margin-right:22px;font:800 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em}.quick-actions button::after{content:" ↘";color:var(--orange)}.quick-actions button:hover{color:var(--orange)}
+/* home sections */
+.home-grid{display:grid;grid-template-columns:1fr}.feature-section,.upcoming-section{padding:35px 0;border-bottom:1px solid var(--ink)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.section-head h2,#tonightHead{font-family:var(--serif);font-size:35px;font-weight:400;line-height:1;letter-spacing:-.035em}.section-head p,#tonightSub{color:var(--muted);font-family:var(--serif);font-size:14px;max-width:48ch;margin-top:7px}
+/* flat listings: deliberately not rounded cards */
+.rail{border-top:3px solid var(--ink)}.stop{position:relative}.stop.past{opacity:.48}.stop .t,.stop::before,.rail::before{display:none}.card{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:13px;align-items:center;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);background:transparent}.card:hover{background:var(--soft)}.artist-thumb{width:46px;height:46px;object-fit:cover;background:var(--forest);color:#fff;display:grid;place-items:center;font:800 13px/1 var(--sans);overflow:hidden}.artist-thumb img{width:100%;height:100%;object-fit:cover}.card-copy{min-width:0}.card .act{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.15}.card .meta{font-size:12px;color:var(--muted);margin-top:4px}.card-time{font:700 11px/1.3 var(--mono);white-space:nowrap;text-align:right;color:var(--ink)}.tag{display:inline-block;margin-top:5px;font:700 9px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--orange)}
+.daygroup{margin-top:22px}.dayhead{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:7px;font:800 10px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase}.wtag{color:var(--orange)}.row{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:14px;align-items:start;padding:15px 0;border-bottom:1px solid var(--line)}.row .when{font:700 9px/1.1 var(--mono);text-transform:uppercase;color:var(--muted)}.row .when b{display:block;font:400 27px/.95 var(--serif);color:var(--ink);margin-top:4px}.row .act{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.15}.row .meta{font-size:12px;color:var(--muted);margin-top:4px}.row .time{font:700 10px/1.3 var(--mono);white-space:nowrap;text-align:right}.linkbtn{display:inline-block;margin-top:20px;padding-bottom:4px;border-bottom:2px solid var(--orange);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}.empty{border-top:3px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0;color:var(--muted)}.empty b{color:var(--ink)}
+/* calendar */
+#cal{padding-top:28px}.segwrap{display:flex;border-bottom:3px solid var(--ink);max-width:340px}.segwrap button{padding:10px 18px 9px 0;margin-right:22px;font-size:12px;font-weight:900;text-transform:uppercase}.segwrap button[aria-selected="true"]{color:var(--orange)}.filters{display:grid;grid-template-columns:1fr;gap:8px;margin-top:18px}.filters select{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:0;padding:12px;min-height:46px}.fnote{display:flex;justify-content:space-between;margin-top:10px;color:var(--muted);font:10px/1.3 var(--mono);text-transform:uppercase}.clear{color:var(--orange);font-weight:900}.mhead{display:flex;align-items:center;justify-content:space-between;margin:30px 0 14px}.mhead h2{font:400 34px/1 var(--serif);letter-spacing:-.035em}.mnav{display:flex;gap:5px}.mnav button{width:40px;height:40px;border:1px solid var(--ink)}.dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.dow{margin-bottom:4px}.dow span{text-align:center;font:9px/1 var(--mono);color:var(--muted);text-transform:uppercase}.cell{aspect-ratio:1;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:12px/1 var(--mono);color:var(--muted)}.cell.has{background:var(--surface);border-color:var(--line);color:var(--ink)}.cell.today{border-color:var(--orange)}.cell.sel{background:var(--forest2);color:#fff;border-color:var(--forest2)}.cell.out{opacity:.25}.pips{display:flex;gap:2px;height:4px}.pip{width:4px;height:4px;background:var(--orange)}.cell.sel .pip{background:#fff}
+/* mobile tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--forest2);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid rgba(255,255,255,.18)}.tabs button{flex:1;height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:800;text-transform:uppercase;color:rgba(255,255,255,.62)}.tabs button[aria-selected="true"]{color:#fff}.tabs svg{width:21px;height:21px}
+/* detail */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}.scrim.on{opacity:1;pointer-events:auto}.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:92vh;overflow:auto;background:var(--surface);border-top:4px solid var(--orange);transform:translateY(101%);transition:transform .25s;padding-bottom:calc(28px + env(safe-area-inset-bottom))}.sheet.on{transform:translateY(0)}.sheet-in{max-width:760px;margin:auto;padding:0 22px}.grab{width:38px;height:3px;background:var(--line);margin:10px auto}.sheet .close{position:absolute;top:14px;right:16px;width:36px;height:36px;border:1px solid var(--ink);font-size:20px}.kind,.subhead{font:700 10px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--orange)}.kind{margin:20px 0 7px}.sheet h2{font:400 40px/1 var(--serif);letter-spacing:-.04em;padding-right:44px}.sub{color:var(--muted);font-size:13px;margin-top:10px}.desc{margin-top:16px;font-family:var(--serif);font-size:17px}.profile-photo{width:100%;max-height:340px;object-fit:cover;margin:18px 0 4px;border:1px solid var(--line)}.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.links a{border:1px solid var(--ink);padding:9px 12px;text-decoration:none;font-size:11px;font-weight:800}.links a.key{background:var(--forest2);color:#fff}.subhead{margin:28px 0 0;padding-bottom:7px;border-bottom:1px solid var(--line)}.gap{border-left:4px solid var(--orange);padding:12px 15px;margin-top:16px;background:var(--soft);color:var(--muted);font-size:13px}.foot{margin:35px 0 16px;padding-top:17px;border-top:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px 22px;font-size:11px;color:var(--muted)}.foot .contact{color:var(--ink);font-weight:900;text-decoration:none}.hide{display:none!important}
+@media(min-width:680px){.filters{grid-template-columns:1.2fr 1fr 1fr}.sheet{left:50%;right:auto;width:min(760px,calc(100% - 40px));bottom:24px;transform:translate(-50%,110%);border:1px solid var(--line);border-top:4px solid var(--orange)}.sheet.on{transform:translate(-50%,0)}}
+@media(min-width:900px){body{padding-bottom:0}.wrap{padding:0 38px}.mast{grid-template-columns:210px 1fr auto;padding:25px 0 18px}.brand{font-size:29px}.brand::after{font-size:36px}.desktop-nav{display:flex;justify-content:center;gap:30px}.desktop-nav button,.desktop-nav a{font:800 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}.desktop-nav button:hover,.desktop-nav a:hover{color:var(--orange)}.tabs{display:none}.hero{padding:55px 0 45px}.hero h1{font-size:92px;max-width:900px}.hero-copy{font-size:20px}.home-grid{grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:0}.feature-section,.upcoming-section{padding:42px 0 54px}.feature-section{padding-right:52px;border-right:1px solid var(--ink)}.upcoming-section{padding-left:52px}.footer-wide{border-right:0!important;padding-right:0!important}.card{grid-template-columns:54px 1fr auto;padding:16px 0}.artist-thumb{width:54px;height:54px}.section-head h2,#tonightHead{font-size:39px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== V3: senior-friendly responsive refinement ===== */
+:root{--tab:76px}
+body{font-size:18px;line-height:1.6}
+.wrap{max-width:1320px}
+.mast{background:var(--forest2);color:#f7f1e6;margin:0 -20px;padding:20px 20px 18px;border-bottom:1px solid rgba(255,255,255,.25);align-items:center}
+.brand{font-family:var(--serif);font-size:32px;line-height:.92;letter-spacing:-.035em;max-width:230px}
+.brand::after{font-size:39px;color:#ef7144;margin-top:6px}
+.mast-right{align-self:start}.mast .today{display:none}.themebtn{width:52px;height:52px;border-color:#f7f1e6;font-size:24px}
+.issuebar{margin:0 -20px;padding:13px 20px;background:var(--forest2);color:#f7f1e6;border-bottom:1px solid rgba(255,255,255,.22);font:700 14px/1.4 var(--sans);letter-spacing:.035em;white-space:nowrap;overflow-x:auto;justify-content:flex-start;gap:22px}
+.issuebar strong{color:#9fc0ad}.issuebar span::before{content:'● ';color:var(--orange)}
+.hero{margin:0 -20px!important;padding:44px 20px 36px;background:var(--forest2);color:#f7f1e6;border:0}
+.kicker,.eyebrow{font:800 15px/1.35 var(--sans);letter-spacing:.07em}.hero .kicker{white-space:nowrap;overflow-x:auto;padding-bottom:4px;color:#e88a66}
+.hero h1{font-size:clamp(48px,13vw,72px);line-height:.98;letter-spacing:-.045em;font-weight:700;max-width:720px}
+.hero-copy{font-family:var(--sans);font-size:21px;line-height:1.55;color:#d7ddd8;max-width:650px;margin-top:24px}
+.quick-actions{display:grid;grid-template-columns:1fr;gap:10px;border:0;margin-top:30px}
+.quick-actions button{min-height:62px;margin:0;padding:16px 20px;border:2px solid #f7f1e6;text-align:left;color:#fff;font-size:17px;letter-spacing:.025em}
+.quick-actions button:first-child{background:var(--orange);border-color:var(--orange)}
+.quick-actions button::after{content:'  ›';float:right;color:inherit;font-size:27px;line-height:.7}
+.feature-section,.upcoming-section{padding:36px 0}.section-head h2,#tonightHead{font-size:43px;font-weight:700}.section-head p,#tonightSub{font-family:var(--sans);font-size:17px;line-height:1.5}
+.rail{border-top:2px solid var(--ink)}
+.card{grid-template-columns:72px minmax(0,1fr) 74px;gap:16px;padding:18px 0;min-height:94px}
+.artist-thumb{width:72px;height:72px;border-radius:5px}.card .act{font-size:24px;line-height:1.18}.card .meta{font-size:17px;line-height:1.35;margin-top:5px;color:var(--ink)}.card-time{font-family:var(--sans);font-size:17px;line-height:1.25;color:var(--forest);font-weight:800}.tag{font-family:var(--sans);font-size:13px}
+.dayhead{font-family:var(--sans);font-size:15px}.row{grid-template-columns:64px minmax(0,1fr) 82px;padding:18px 0}.row .when{font-family:var(--sans);font-size:13px}.row .when b{font-size:31px}.row .act{font-size:23px}.row .meta{font-size:17px;color:var(--ink)}.row .time{font-family:var(--sans);font-size:16px}.linkbtn{min-height:50px;font-size:16px;padding:13px 0}
+.filters select{font-size:18px;min-height:54px}.fnote{font:14px/1.4 var(--sans)}.mhead h2{font-size:40px}.mnav button{width:50px;height:50px;font-size:20px}.cell{font:16px/1 var(--sans);min-height:44px}.dow span{font:13px/1 var(--sans)}
+.sheet h2{font-size:46px}.sub{font-size:18px}.desc{font-family:var(--sans);font-size:19px}.links a{font-size:16px;padding:12px 15px}.kind,.subhead{font-family:var(--sans);font-size:14px}.gap{font-size:17px}.foot{font-size:15px}
+.tabs button{font-size:13px;min-height:76px}.tabs svg{width:25px;height:25px}
+@media(max-width:390px){.brand{font-size:29px}.brand::after{font-size:35px}.hero h1{font-size:46px}.card{grid-template-columns:64px minmax(0,1fr)}.artist-thumb{width:64px;height:64px}.card-time{grid-column:2;text-align:left;margin-top:-10px}.issuebar{font-size:13px}}
+@media(min-width:700px){.quick-actions{grid-template-columns:repeat(3,1fr)}.quick-actions button{font-size:16px}}
+@media(min-width:900px){body{font-size:18px}.wrap{padding:0 38px}.mast{margin:0 -38px;padding:24px 38px 20px;grid-template-columns:260px 1fr auto}.brand{font-size:38px;max-width:none}.brand::after{display:inline;margin-left:10px;font-size:42px}.desktop-nav{gap:34px}.desktop-nav button,.desktop-nav a{font-size:16px;color:#f7f1e6}.issuebar{margin:0 -38px;padding:13px 38px;font-size:15px}.hero{margin:0 -38px!important;padding:68px 50px 58px}.hero h1{font-size:76px;max-width:700px}.hero-copy{font-size:22px}.quick-actions{max-width:850px}.home-grid{grid-template-columns:minmax(0,1.15fr) minmax(390px,.85fr)}.feature-section,.upcoming-section{padding-top:48px}.card{grid-template-columns:82px minmax(0,1fr) 100px}.artist-thumb{width:82px;height:82px}.card .act{font-size:26px}.card .meta{font-size:18px}.card-time{font-size:18px}.section-head h2,#tonightHead{font-size:48px}.row .act{font-size:24px}.row .meta{font-size:17px}}
+
+/* ===== V4: real Hood Canal hero + clearer senior-friendly navigation ===== */
+:root{--paper:#f4efe3;--surface:#fffaf2;--box:#fbf6eb;--ink:#111713;--muted:#59645e;--forest:#0c3029;--forest2:#071f1b;--moss:#779988;--orange:#e56b3c;--line:#d8d0c1;--soft:#ebe4d6;--tab:76px}
+body{font-size:19px;line-height:1.58;background:var(--paper)}
+.wrap{max-width:1380px}
+.mast{margin:0 -20px;padding:18px 20px 16px;background:var(--forest2);color:#fffaf0;border-bottom:1px solid rgba(255,255,255,.24);display:grid;grid-template-columns:1fr auto;align-items:center}
+.brand-wrap{display:flex;align-items:center;gap:18px;min-width:0}
+.brand{font-family:var(--serif);font-size:31px;line-height:.88;letter-spacing:-.035em;text-transform:uppercase;font-weight:700;max-width:220px}
+.brand::after{font-size:38px;margin-top:6px;color:var(--orange);font-weight:700}
+.brand-tag{display:none;border-left:1px solid rgba(255,255,255,.46);padding-left:18px;font-size:14px;line-height:1.25;letter-spacing:.045em;text-transform:uppercase;color:#f1eee6}
+.mast-right{display:flex;align-items:center;gap:10px;align-self:center}.themebtn{width:50px;height:50px;border:0;color:#fffaf0;font-size:25px}.themebtn:hover{background:rgba(255,255,255,.08)}
+.menubtn{width:54px;height:50px;border-left:1px solid rgba(255,255,255,.35);padding-left:16px;display:flex;flex-direction:column;justify-content:center;gap:7px;color:#fff}.menubtn span{display:block;width:30px;height:3px;background:#fffaf0;border-radius:2px}
+.locationbar{margin:0 -20px;padding:12px 20px;background:var(--forest2);color:#fffaf0;display:flex;align-items:center;gap:14px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.25);font-size:16px;text-transform:uppercase;letter-spacing:.055em;scrollbar-width:none}.locationbar::-webkit-scrollbar{display:none}.locationbar .pin{font-size:15px;color:#fff}.locationbar i{height:20px;width:1px;background:rgba(255,255,255,.38);flex:0 0 1px}
+.mobile-menu{display:none;margin:0 -20px;padding:8px 20px 18px;background:var(--forest2);border-bottom:1px solid rgba(255,255,255,.25)}.mobile-menu.on{display:grid}.mobile-menu button,.mobile-menu a{min-height:54px;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.16);color:#fffaf0;text-decoration:none;text-align:left;font-size:18px;font-weight:800}.mobile-menu button::after,.mobile-menu a::after{content:'›';margin-left:auto;font-size:25px;color:var(--orange)}
+.hero.hero-photo{position:relative;margin:0 -20px!important;padding:0;min-height:610px;color:#fff;border:0;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% center;z-index:-2}.hero.hero-photo::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,20,17,.62) 0%,rgba(3,20,17,.42) 48%,rgba(3,20,17,.25) 100%);z-index:-1}.hero-content{width:100%;padding:54px 28px 36px;max-width:1180px}.hero h1{font-family:var(--serif);font-size:clamp(52px,13vw,78px);line-height:.96;letter-spacing:-.045em;font-weight:700;max-width:760px;text-shadow:0 2px 12px rgba(0,0,0,.32)}.hero-rule{display:block;width:82px;height:7px;background:var(--orange);border-radius:4px;margin:24px 0 21px}.hero-copy{font-family:var(--sans);font-size:22px;line-height:1.45;color:#fff;max-width:670px;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.quick-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:28px;max-width:980px}.quick-actions button{min-height:66px;margin:0;padding:15px 18px;border:2px solid rgba(255,255,255,.92);background:rgba(5,31,26,.72);color:#fff;text-align:left;font-size:18px;font-weight:900;letter-spacing:.015em}.quick-actions button:first-child{background:var(--orange);border-color:var(--orange)}.quick-actions button::after{content:'›';float:right;color:inherit;font-size:30px;line-height:.7}.cta-icon{font-size:21px;margin-right:12px}.support-strip{margin:0 -20px;padding:14px 20px;background:var(--forest2);color:#fffaf0;border-top:1px solid rgba(255,255,255,.28);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;font-size:16px;text-transform:uppercase;letter-spacing:.04em}.support-note{font-size:25px}.support-strip a{color:#9fc0ad;text-decoration:none;font-weight:900;white-space:nowrap}.support-strip a:hover{color:#fff}
+.home-grid{background:var(--paper)}.feature-section,.upcoming-section{padding:40px 0}.kicker,.eyebrow{font-family:var(--sans);font-size:16px;color:var(--orange);font-weight:900;letter-spacing:.08em}.section-head h2,#tonightHead{font-size:48px;line-height:1;font-weight:700}.section-head p,#tonightSub{font-size:18px;color:var(--muted)}.rail{border-top:1px solid var(--line)}.card{grid-template-columns:84px minmax(0,1fr) auto;gap:18px;padding:19px 0;min-height:112px}.artist-thumb{width:84px;height:84px;border-radius:6px;background:#d8d3c8;color:var(--forest2);font-size:18px}.card .act{font-size:27px;line-height:1.12}.card .meta{font-size:18px;line-height:1.35;color:var(--ink)}.card-time{font-size:19px;color:#3e7565}.tag{font-size:14px}.linkbtn{font-size:17px;min-height:54px}.row .act{font-size:25px}.row .meta{font-size:18px}.row .time{font-size:17px}.filters select{font-size:19px;min-height:58px}.cell{font-size:17px}.sheet h2{font-size:48px}.sub{font-size:19px}.desc{font-size:20px}
+.tabs{display:none}
+/* V4.2 content treatment: warm paper with clear, high-contrast information boxes */
+.home-grid{background:#f4efe3;color:#111713;gap:18px;padding:22px 0 34px}.feature-section,.upcoming-section{background:#fffaf2;border:1px solid #d8d0c1;padding:28px 22px 30px}.rail{border-top:2px solid #071f1b}.card{background:#fbf6eb;border:1px solid #d8d0c1;border-left:5px solid transparent;margin:0 0 10px;padding:16px 16px;min-height:112px}.card:hover{background:#fffaf0;border-left-color:#e56b3c}.daygroup{background:#fffaf2;border:1px solid #d8d0c1;padding:0 16px 10px;margin-top:18px}.dayhead{padding-top:14px}.row{background:#fbf6eb;padding:14px 10px;margin-top:8px;border:1px solid #d8d0c1}#cal{background:#fffaf2;color:#111713;border:1px solid #d8d0c1;padding:28px 22px;margin-top:22px;margin-bottom:30px}
+@media(max-width:520px){body{font-size:19px;padding-bottom:0}.mast{padding-top:16px}.brand{font-size:29px;max-width:200px}.brand::after{font-size:35px}.themebtn{width:44px}.menubtn{width:50px}.locationbar{overflow:hidden;justify-content:space-between;gap:clamp(3px,1.3vw,7px);padding:11px 7px;font-size:clamp(10px,3.15vw,13px);letter-spacing:.01em;width:calc(100% + 40px)}.locationbar .pin{display:none}.locationbar i{height:15px;opacity:.58;margin:0 1px}.hero.hero-photo{min-height:650px}.hero-bg{object-position:47% center}.hero-content{padding:42px 20px 28px}.hero h1{font-size:52px}.hero-copy{font-size:21px}.quick-actions{grid-template-columns:1fr}.quick-actions button{font-size:18px;min-height:64px}.support-strip{grid-template-columns:auto 1fr;padding:14px 20px;font-size:14px}.support-strip a{grid-column:2}.home-grid{margin:0 -20px;padding:18px 14px 28px;gap:14px}.feature-section,.upcoming-section{padding:24px 14px 26px}.card{grid-template-columns:76px minmax(0,1fr);gap:15px;padding:14px 12px}.daygroup{padding:0 10px 8px}#cal{margin:18px -6px 28px;padding:22px 14px}.artist-thumb{width:76px;height:76px}.card-time{grid-column:2;text-align:left;margin-top:-8px}.card .act{font-size:25px}.card .meta{font-size:18px}.section-head h2,#tonightHead{font-size:45px}.row{grid-template-columns:64px minmax(0,1fr)}.row .time{grid-column:2;text-align:left}.foot{font-size:16px}}
+@media(min-width:640px){.brand-tag{display:block}.quick-actions{grid-template-columns:repeat(3,1fr)}.quick-actions button{text-align:center}.support-strip{font-size:17px}}
+@media(min-width:900px){.wrap{padding:0 40px}.mast{margin:0 -40px;padding:21px 40px 18px;grid-template-columns:430px 1fr auto}.brand{font-size:39px;max-width:245px}.brand::after{display:inline;margin-left:11px;font-size:43px}.brand-tag{font-size:14px;min-width:145px}.menubtn{display:none}.desktop-nav{display:flex;gap:27px}.desktop-nav button,.desktop-nav a{font-size:16px;color:#fffaf0}.locationbar{margin:0 -40px;padding:13px 40px;justify-content:center;font-size:17px}.hero.hero-photo{margin:0 -40px!important;min-height:600px}.hero-bg{object-position:center 55%}.hero-content{padding:70px 50px 42px}.hero h1{font-size:76px}.hero-copy{font-size:23px}.quick-actions{grid-template-columns:repeat(3,1fr);max-width:920px}.support-strip{margin:0 -40px;padding:15px 40px;font-size:17px}.home-grid{grid-template-columns:minmax(0,1.18fr) minmax(390px,.82fr)}.feature-section{padding-right:54px}.upcoming-section{padding-left:54px}.card{grid-template-columns:96px minmax(0,1fr) 120px}.artist-thumb{width:96px;height:96px}.card .act{font-size:29px}.card .meta{font-size:19px}.card-time{font-size:20px}.section-head h2,#tonightHead{font-size:52px}}
+
+
+/* ===== V4.3: fixed high-contrast theme + desktop/mobile layout cleanup ===== */
+:root,:root[data-theme="dark"]{
+  --paper:#f3eee2;--surface:#fffaf2;--ink:#111713;--muted:#59635d;
+  --forest:#173f35;--forest2:#082a24;--moss:#789181;--orange:#e66b3d;
+  --line:#d5cdbc;--soft:#eee7da;
+}
+body{background:#f3eee2;color:#111713}
+.wrap{max-width:1460px}
+/* Keep the lower half readable regardless of a visitor's OS/browser dark-mode setting. */
+.home-grid,.feature-section,.upcoming-section,.footer-wide,#cal,.daygroup,.row,.card{
+  color:#111713;
+}
+.section-head p,#tonightSub,.row .meta,.row .when,.empty,.fnote{color:#59635d}
+.card .meta{color:#28312c}
+/* Desktop: use the width. Tonight spans the page; weekend becomes clear day columns. */
+@media(min-width:900px){
+  .home-grid{display:block;background:transparent;padding:26px 0 12px}
+  .home-grid>.feature-section,.home-grid>.upcoming-section{
+    width:100%;margin:0 0 24px;padding:32px 34px;border:1px solid #d5cdbc;background:#fffaf2;
+  }
+  .home-grid>.feature-section{border-right:1px solid #d5cdbc}
+  #tonightBody .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:0}
+  #tonightBody .stop{min-width:0}
+  #tonightBody .card{height:100%;margin:0}
+  #weekendBody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  #weekendBody .daygroup{margin-top:0;height:100%}
+  .footer-wide{background:#fffaf2;border:1px solid #d5cdbc!important;padding:32px 34px!important;margin:0 0 36px}
+  #upcomingBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  #upcomingBody .daygroup{margin-top:0}
+}
+/* Phone location navigation: five equal labels, no horizontal scrolling. */
+@media(max-width:639px){
+  .locationbar{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));
+    width:auto!important;margin:0 -20px!important;padding:11px 8px!important;
+    gap:0!important;overflow:hidden!important;white-space:nowrap!important;
+  }
+  .locationbar .pin,.locationbar i{display:none!important}
+  .locationbar>span:not(.pin){
+    min-width:0;text-align:center;font-size:clamp(10px,2.85vw,13px)!important;
+    letter-spacing:0!important;padding:0 2px;overflow:hidden;text-overflow:clip;
+  }
+  .hero.hero-photo{min-height:590px}
+  .hero-content{padding:38px 20px 28px}
+  .home-grid{background:#f3eee2!important;margin:0 -20px!important;padding:16px 12px 20px!important}
+  .home-grid>.feature-section,.home-grid>.upcoming-section,.footer-wide{
+    background:#fffaf2!important;border:1px solid #d5cdbc!important;
+    margin:0 0 14px!important;padding:24px 14px 26px!important;
+  }
+  .footer-wide{margin-left:-8px!important;margin-right:-8px!important}
+  .card,.row,.daygroup{opacity:1!important}
+  .card{background:#fbf6eb!important;color:#111713!important}
+  .row{background:#fbf6eb!important;color:#111713!important}
+  .card .act,.row .act,.card-time,.row .time,.row .when b{color:#111713!important}
+  .card .meta,.row .meta,.row .when,.section-head p,#tonightSub{color:#59635d!important}
+  #upcomingBody .daygroup{margin-top:12px}
+}
+
+
+/* ==========================================================
+   V4.4 — DARK COMMUNITY GUIDE PALETTE
+   Dark page + dark event surfaces; 4-area navigation.
+   ========================================================== */
+:root,
+:root[data-theme="dark"]{
+  --paper:#0e1714;
+  --surface:#17211e;
+  --ink:#f5efe5;
+  --muted:#b8c0bb;
+  --forest:#8eae9a;
+  --forest2:#08241f;
+  --moss:#9ab09f;
+  --orange:#e36f3f;
+  --line:#33453e;
+  --soft:#1d2a26;
+}
+html,body{background:#0e1714!important;color:var(--ink)!important}
+body{color-scheme:dark}
+.wrap{background:#0e1714}
+
+/* Main content stays dark rather than cream/off-white. */
+.home-grid{background:#0e1714!important;color:var(--ink)!important}
+.feature-section,.upcoming-section,.footer-wide,#cal{
+  background:#131f1b!important;
+  color:var(--ink)!important;
+  border-color:#33453e!important;
+}
+.section-head h2,#tonightHead,.daytitle,.row .act,.card .act,.card-time,.row .time,.row .when b,
+.mhead h2,.segwrap button,.filters select{color:var(--ink)!important}
+.section-head p,#tonightSub,.row .meta,.row .when,.empty,.fnote,.card .meta{color:#b6c0ba!important}
+.card,.row{
+  background:#17231f!important;
+  color:var(--ink)!important;
+  border-color:#33453e!important;
+}
+.card:hover,.row:hover{background:#1c2b26!important}
+.daygroup{background:#101b18!important;border-color:#33453e!important}
+.filters select{background:#17211e!important;border-color:#40534b!important}
+.cell.has{background:#17211e!important;border-color:#33453e!important;color:var(--ink)!important}
+.cell.sel{background:#315d4d!important;border-color:#315d4d!important;color:#fff!important}
+.footer-wide{border-top-color:#33453e!important}
+.sheet{background:#17211e!important;color:var(--ink)!important}
+.links a{border-color:#6d7d75!important}
+
+/* Desktop sections: roomy, dark panels rather than pale cards. */
+@media(min-width:900px){
+  .home-grid{display:block;background:#0e1714!important;padding:30px 0 14px}
+  .home-grid>.feature-section,.home-grid>.upcoming-section{
+    width:100%;margin:0 0 24px;padding:34px 36px;
+    border:1px solid #33453e!important;background:#131f1b!important;
+    box-shadow:0 14px 34px rgba(0,0,0,.12);
+  }
+  .footer-wide{background:#131f1b!important;border:1px solid #33453e!important;padding:34px 36px!important}
+}
+
+/* Four-area menu requested: Union / Shelton / Belfair / Greater Hood Canal. */
+.locationbar{justify-content:center}
+@media(max-width:639px){
+  .locationbar{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    width:auto!important;margin:0 -20px!important;padding:12px 8px!important;
+    gap:0!important;overflow:hidden!important;white-space:normal!important;
+  }
+  .locationbar .pin,.locationbar i{display:none!important}
+  .locationbar>span:not(.pin){
+    display:flex;align-items:center;justify-content:center;min-width:0;text-align:center;
+    font-size:clamp(11px,3.1vw,14px)!important;line-height:1.12;letter-spacing:0!important;
+    padding:0 5px;overflow:visible!important;
+  }
+  .locationbar>span:not(.pin):last-child{font-size:clamp(10px,2.8vw,13px)!important}
+  .home-grid{background:#0e1714!important;margin:0 -20px!important;padding:16px 12px 22px!important}
+  .home-grid>.feature-section,.home-grid>.upcoming-section,.footer-wide{
+    background:#131f1b!important;border:1px solid #33453e!important;
+    margin:0 0 14px!important;padding:24px 14px 26px!important;
+  }
+  .card,.row{background:#17231f!important;color:var(--ink)!important}
+  .card .act,.row .act,.card-time,.row .time,.row .when b{color:var(--ink)!important}
+  .card .meta,.row .meta,.row .when,.section-head p,#tonightSub{color:#b6c0ba!important}
+}
+
+
+/* ===== V4.5: scenic dark editorial layout ===== */
+html,body{background:#071713!important}
+.wrap{max-width:1440px!important;background:#071713!important}
+.hero.hero-photo{min-height:540px!important}
+.hero-bg{object-position:center center!important}
+.hero.hero-photo::before{background:linear-gradient(90deg,rgba(3,18,15,.38) 0%,rgba(3,18,15,.20) 48%,rgba(3,18,15,.08) 100%)!important}
+.hero h1 em{color:var(--orange);font-weight:700}
+.home-grid{background:#071713!important}
+.feature-section,.upcoming-section,.footer-wide{background:#0d1c18!important;border:1px solid #294039!important}
+.card,.row{background:transparent!important;border-color:#294039!important}
+.card:hover,.row:hover{background:#12241e!important}
+.artist-thumb{border-radius:3px!important;background:#1a3029!important}
+.support-strip{background:#09221c!important}
+
+@media(min-width:900px){
+  .home-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:22px!important;padding:26px 0 18px!important}
+  .home-grid>.feature-section,.home-grid>.upcoming-section{width:auto!important;margin:0!important;padding:26px 28px!important;border:1px solid #294039!important}
+  .footer-wide{margin-top:4px!important;padding:30px 32px!important}
+  .hero-content{padding:72px 56px 40px!important}
+  .hero h1{font-size:74px!important;max-width:780px!important}
+  .hero-copy{font-size:21px!important}
+  .quick-actions{max-width:980px!important}
+  .card{grid-template-columns:82px minmax(0,1fr) 118px!important;min-height:108px!important}
+  .artist-thumb{width:82px!important;height:82px!important}
+  .card .act{font-size:25px!important}
+  .card .meta{font-size:17px!important}
+  .card-time{font-size:17px!important}
+  .section-head h2,#tonightHead{font-size:43px!important}
+}
+
+@media(max-width:639px){
+  .mast{min-height:104px!important}
+  .locationbar{grid-template-columns:.8fr .9fr .85fr 1.8fr!important;padding:11px 5px!important}
+  .locationbar>span:not(.pin){font-size:clamp(10px,2.8vw,13px)!important;padding:0 2px!important;white-space:nowrap!important}
+  .locationbar>span:not(.pin):last-child{font-size:clamp(9px,2.55vw,12px)!important}
+  .hero.hero-photo{min-height:610px!important}
+  .hero-bg{object-position:53% center!important}
+  .hero.hero-photo::before{background:linear-gradient(180deg,rgba(3,18,15,.10) 0%,rgba(3,18,15,.28) 38%,rgba(3,18,15,.82) 100%)!important}
+  .hero-content{padding:38px 20px 28px!important}
+  .hero h1{font-size:clamp(48px,13vw,62px)!important;max-width:620px!important}
+  .hero-copy{font-size:20px!important}
+  .home-grid{padding:18px 12px 10px!important}
+  .home-grid>.feature-section,.home-grid>.upcoming-section,.footer-wide{background:#0d1c18!important;border-color:#294039!important}
+  .card{grid-template-columns:70px minmax(0,1fr)!important}
+  .artist-thumb{width:70px!important;height:70px!important}
+  .card .act{font-size:23px!important}
+  .card .meta{font-size:17px!important}
+}
+
+
+/* ===== V4.6: real-data desktop layout + compact mobile scenic hero ===== */
+/* The V4.5 generated concept looked good with short demo names, but the real
+   schedule needs more horizontal room. Keep Tonight and Weekend full-width. */
+.stop.past{opacity:.82!important}
+
+@media(min-width:900px){
+  .home-grid{
+    display:block!important;
+    padding:28px 0 18px!important;
+  }
+  .home-grid>.feature-section,
+  .home-grid>.upcoming-section{
+    width:100%!important;
+    margin:0 0 24px!important;
+    padding:30px 34px!important;
+  }
+  #tonightBody .rail{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:14px!important;
+    border-top:0!important;
+  }
+  #tonightBody .stop{min-width:0!important}
+  #tonightBody .card{
+    grid-template-columns:76px minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    gap:8px 15px!important;
+    min-height:124px!important;
+    padding:16px!important;
+    border:1px solid #294039!important;
+    background:#10211c!important;
+  }
+  #tonightBody .artist-thumb{
+    grid-row:1 / span 2;
+    width:76px!important;height:76px!important;
+  }
+  #tonightBody .card-time{
+    grid-column:2!important;
+    text-align:left!important;
+    font-size:16px!important;
+    color:var(--orange)!important;
+  }
+  #tonightBody .card .act{font-size:25px!important}
+  #tonightBody .card .meta{font-size:17px!important;line-height:1.35!important}
+
+  #weekendBody{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:18px!important;
+    align-items:start!important;
+  }
+  #weekendBody .daygroup{
+    margin:0!important;
+    padding:16px!important;
+    border:1px solid #294039!important;
+    background:#10211c!important;
+    min-width:0!important;
+  }
+  #weekendBody .row{
+    grid-template-columns:58px minmax(0,1fr)!important;
+    gap:12px!important;
+    padding:16px 0!important;
+  }
+  #weekendBody .row .time{
+    grid-column:2!important;
+    text-align:left!important;
+    margin-top:4px!important;
+    color:var(--orange)!important;
+    font-size:15px!important;
+  }
+  #weekendBody .row .act{font-size:23px!important;line-height:1.15!important}
+  #weekendBody .row .meta{font-size:16px!important;line-height:1.35!important}
+  #weekendBody .row .when{font-size:12px!important}
+  #weekendBody .row .when b{font-size:29px!important}
+}
+
+/* On phones show the scenic photo at its natural wide ratio so the viewer sees
+   the mountains, sunrise and foreground instead of a narrow center crop. */
+@media(max-width:639px){
+  .hero.hero-photo{
+    display:block!important;
+    min-height:0!important;
+    overflow:visible!important;
+    background:#071713!important;
+  }
+  .hero-bg{
+    position:relative!important;
+    inset:auto!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:960/432!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+    z-index:auto!important;
+  }
+  .hero.hero-photo::before{display:none!important}
+  .hero-content{
+    position:relative!important;
+    background:#071713!important;
+    padding:28px 20px 26px!important;
+  }
+  .hero h1{
+    font-size:clamp(44px,12vw,56px)!important;
+    line-height:.96!important;
+    margin:0!important;
+  }
+  .hero-rule{margin:18px 0 17px!important}
+  .hero-copy{font-size:19px!important;line-height:1.45!important}
+  .quick-actions{margin-top:22px!important}
+}
+
+
+/* V4.7: Weekend section gets its own simpler layout.
+   The date appears once per day column; event rows no longer repeat the date. */
+#weekendBody .weekend-day{
+  min-width:0;
+  overflow:hidden;
+}
+#weekendBody .weekend-dayhead{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  padding:0 0 14px;
+  margin-bottom:2px;
+  border-bottom:2px solid rgba(239,233,220,.85);
+}
+#weekendBody .weekend-dow{
+  color:var(--orange);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:14px;
+}
+#weekendBody .weekend-date{
+  color:#efe9dc;
+  font-weight:700;
+  font-size:18px;
+  white-space:nowrap;
+}
+#weekendBody .weekend-events{display:block}
+#weekendBody .weekend-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) max-content;
+  gap:16px;
+  align-items:start;
+  padding:18px 0;
+  border-bottom:1px solid #294039;
+}
+#weekendBody .weekend-row:last-child{border-bottom:0}
+#weekendBody .weekend-copy{min-width:0}
+#weekendBody .weekend-act{
+  display:block;
+  width:100%;
+  color:#fffaf2;
+  font-family:Georgia, 'Times New Roman', serif;
+  font-weight:700;
+  font-size:22px;
+  line-height:1.15;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+#weekendBody .weekend-meta{
+  margin-top:6px;
+  color:#b9c8c0;
+  font-size:16px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+#weekendBody .weekend-meta button{
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  text-align:left;
+}
+#weekendBody .weekend-time{
+  color:var(--orange);
+  font-weight:800;
+  font-size:16px;
+  line-height:1.25;
+  white-space:nowrap;
+  padding-top:3px;
+}
+@media(max-width:899px){
+  #weekendBody{grid-template-columns:1fr!important}
+  #weekendBody .weekend-day{margin-bottom:14px!important}
+  #weekendBody .weekend-row{grid-template-columns:minmax(0,1fr) max-content!important}
+}
+@media(max-width:480px){
+  #weekendBody .weekend-dayhead{align-items:flex-end}
+  #weekendBody .weekend-date{font-size:17px}
+  #weekendBody .weekend-row{gap:10px;padding:16px 0}
+  #weekendBody .weekend-act{font-size:21px}
+  #weekendBody .weekend-meta{font-size:16px}
+  #weekendBody .weekend-time{font-size:15px}
+}
+
+
+/* ===== V4.8: compact one-line mobile masthead ===== */
+@media(max-width:639px){
+  .mast{
+    min-height:72px!important;
+    padding:10px 16px!important;
+    margin:0 -20px!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:10px!important;
+  }
+  .brand-wrap{display:block!important;min-width:0!important;}
+  .brand-tag{display:none!important;}
+  .brand{
+    display:flex!important;
+    align-items:baseline!important;
+    gap:.22em!important;
+    max-width:none!important;
+    white-space:nowrap!important;
+    font-size:clamp(21px,6.4vw,29px)!important;
+    line-height:1!important;
+    letter-spacing:-.035em!important;
+  }
+  .brand::after{
+    content:"LIVE"!important;
+    display:inline!important;
+    margin:0!important;
+    font-size:1em!important;
+    line-height:1!important;
+    color:#ef7144!important;
+  }
+  .mast-right{align-self:center!important;}
+  .menubtn{width:54px!important;height:52px!important;padding-left:14px!important;}
+}
+
+
+/* ===== V4.9: larger compact mobile masthead + immersive hero overlay ===== */
+.hero-line{display:block}
+@media(max-width:639px){
+  .mast{
+    min-height:78px!important;
+    padding:9px 16px!important;
+  }
+  .brand{
+    font-size:clamp(27px,7.4vw,34px)!important;
+    gap:.18em!important;
+    letter-spacing:-.045em!important;
+  }
+  .brand::after{font-size:1em!important}
+  .menubtn{width:56px!important;height:56px!important}
+
+  .hero.hero-photo{
+    position:relative!important;
+    display:flex!important;
+    align-items:flex-end!important;
+    min-height:760px!important;
+    overflow:hidden!important;
+    background:#071713!important;
+  }
+  .hero-bg{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    aspect-ratio:auto!important;
+    object-fit:cover!important;
+    object-position:50% 42%!important;
+    z-index:-2!important;
+  }
+  .hero.hero-photo::before{
+    display:block!important;
+    content:""!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:-1!important;
+    background:linear-gradient(180deg,
+      rgba(2,17,14,.02) 0%,
+      rgba(2,17,14,.04) 38%,
+      rgba(2,17,14,.34) 60%,
+      rgba(2,17,14,.86) 100%)!important;
+  }
+  .hero-content{
+    position:relative!important;
+    width:100%!important;
+    background:transparent!important;
+    padding:0 20px 26px!important;
+  }
+  .hero h1{
+    margin:0!important;
+    max-width:none!important;
+    font-size:clamp(39px,10.7vw,50px)!important;
+    line-height:.95!important;
+    letter-spacing:-.05em!important;
+    text-shadow:0 2px 14px rgba(0,0,0,.42)!important;
+  }
+  .hero-line{white-space:nowrap!important}
+  .hero-rule{width:74px!important;height:6px!important;margin:16px 0 15px!important}
+  .hero-copy{
+    max-width:none!important;
+    margin:0!important;
+    font-size:18px!important;
+    line-height:1.38!important;
+    text-shadow:0 2px 10px rgba(0,0,0,.55)!important;
+  }
+  .quick-actions{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:8px!important;
+    margin-top:20px!important;
+    max-width:none!important;
+  }
+  .quick-actions button{
+    min-height:70px!important;
+    padding:10px 9px!important;
+    font-size:clamp(12px,3.5vw,16px)!important;
+    line-height:1.12!important;
+    text-align:center!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:5px!important;
+  }
+  .quick-actions button::after{
+    float:none!important;
+    font-size:22px!important;
+    margin-left:2px!important;
+  }
+  .cta-icon{font-size:16px!important;margin-right:2px!important}
+}
+@media(max-width:380px){
+  .brand{font-size:26px!important}
+  .hero.hero-photo{min-height:720px!important}
+  .hero h1{font-size:38px!important}
+  .hero-copy{font-size:17px!important}
+  .quick-actions button{font-size:12px!important;padding:9px 5px!important}
+}
+
+
+/* ===== V5.0: Galaxy S24 mobile hero composition ===== */
+@media(max-width:639px){
+  /* Keep the compact header, but let the name use the available horizontal space. */
+  .mast{
+    min-height:76px!important;
+    padding:8px 16px!important;
+  }
+  .brand{
+    font-size:clamp(29px,7.9vw,36px)!important;
+    line-height:1!important;
+    letter-spacing:-.05em!important;
+  }
+  .menubtn{
+    width:54px!important;
+    height:54px!important;
+    flex:0 0 54px!important;
+  }
+
+  /* Four-area navigation stays fixed to one row. */
+  .locationbar{
+    min-height:55px!important;
+    padding:10px 7px!important;
+    grid-template-columns:.78fr .88fr .82fr 1.82fr!important;
+  }
+
+  /* Shorter viewport footprint than V4.9, with the photograph zoomed and lifted. */
+  .hero.hero-photo{
+    height:clamp(650px,78svh,710px)!important;
+    min-height:650px!important;
+    max-height:710px!important;
+    align-items:flex-end!important;
+  }
+  .hero-bg{
+    top:-9%!important;
+    bottom:auto!important;
+    height:116%!important;
+    width:100%!important;
+    object-fit:cover!important;
+    object-position:50% 50%!important;
+  }
+  .hero.hero-photo::before{
+    background:linear-gradient(180deg,
+      rgba(2,17,14,.00) 0%,
+      rgba(2,17,14,.02) 38%,
+      rgba(2,17,14,.25) 58%,
+      rgba(2,17,14,.82) 100%)!important;
+  }
+  .hero-content{
+    padding:0 20px 22px!important;
+    transform:translateY(-8px)!important;
+  }
+  .hero h1{
+    font-size:clamp(38px,10.35vw,48px)!important;
+    line-height:.94!important;
+  }
+  .hero-rule{
+    width:74px!important;
+    height:6px!important;
+    margin:14px 0 13px!important;
+  }
+  .hero-copy{
+    font-size:18px!important;
+    line-height:1.34!important;
+  }
+  .quick-actions{
+    margin-top:17px!important;
+    gap:7px!important;
+  }
+  .quick-actions button{
+    min-height:66px!important;
+    padding:8px 7px!important;
+    font-size:clamp(11px,3.25vw,15px)!important;
+  }
+  .quick-actions button::after{font-size:21px!important}
+  .cta-icon{font-size:15px!important}
+}
+
+@media(max-width:380px){
+  .hero.hero-photo{
+    height:635px!important;
+    min-height:635px!important;
+  }
+  .hero-bg{top:-8%!important;height:115%!important}
+  .hero h1{font-size:36px!important}
+  .hero-copy{font-size:16.5px!important}
+  .quick-actions button{font-size:11px!important}
+}
+
+/* ===== V5.1: lift mobile scenic crop + content ===== */
+@media(max-width:639px){
+  /* Reduce empty sky and bring the mountain ridge directly under the area navigation. */
+  .hero.hero-photo{
+    height:clamp(610px,73svh,665px)!important;
+    min-height:610px!important;
+    max-height:665px!important;
+  }
+  .hero-bg{
+    top:-18%!important;
+    height:128%!important;
+    object-position:50% 54%!important;
+  }
+  /* Keep the text/button composition intact, just move it upward with the tighter crop. */
+  .hero-content{
+    padding:0 20px 18px!important;
+    transform:translateY(-28px)!important;
+  }
+}
+
+@media(max-width:380px){
+  .hero.hero-photo{height:595px!important;min-height:595px!important;max-height:595px!important}
+  .hero-bg{top:-17%!important;height:127%!important;object-position:50% 54%!important}
+  .hero-content{transform:translateY(-24px)!important}
+}
+
+
+/* The wordmark is a link now; it should not look like body copy that happens to be
+   underlined, and it needs a visible focus ring for keyboard users. */
+.brand{text-decoration:none;color:inherit;cursor:pointer;display:block}
+.brand:hover::after{filter:brightness(1.12)}
+.brand:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:2px}
+
+/* ===== V5: the first show has to be reachable without scrolling =====
+   The hero was locked at 595px. On a 844px phone, with the masthead and town bar
+   above it, that left nothing — the opening screen was entirely branding, and the
+   one question this site exists to answer needed a scroll. Capping it by viewport
+   height leaves the "Tonight" heading and the first listing visible, which is also
+   what tells people there is more below. */
+.hero.hero-photo{
+  height:auto!important; min-height:0!important;
+  max-height:none!important;
+  --hero-h:clamp(330px,58vh,470px);
+  height:var(--hero-h)!important; min-height:var(--hero-h)!important;
+}
+@media(min-width:900px){ .hero.hero-photo{ --hero-h:clamp(420px,62vh,600px); } }
+
+/* Two buttons, not three. "This Weekend" and "Full Calendar" both wrapped to two
+   lines while "Tonight" sat on one, which reads as a layout fault. Weekend has its
+   own section heading a short scroll below, so the button was the least load-bearing. */
+.quick-actions{grid-template-columns:1fr 1fr!important;gap:10px!important;
+  margin-top:18px!important}
+.quick-actions button{min-height:56px!important;white-space:nowrap!important;
+  font-size:15px!important;letter-spacing:.04em!important}
+#ctaWeekend{display:none!important}
+@media(min-width:900px){ #ctaWeekend{display:inline-flex!important}
+  .quick-actions{grid-template-columns:repeat(3,1fr)!important} }
+
+/* The town bar is now a filter, so it has to look and behave like one:
+   real buttons, real tap targets, a visible active state and a way back to All. */
+.locationbar{display:flex!important;gap:0!important;overflow-x:auto!important;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  grid-template-columns:none!important;padding:0!important;justify-content:flex-start!important}
+.locationbar::-webkit-scrollbar{display:none}
+.locationbar button{flex:none;background:none;border:0;color:inherit;opacity:.82;
+  font:800 13.5px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;
+  padding:15px 14px;min-height:50px;white-space:nowrap;
+  border-bottom:3px solid transparent}
+.locationbar button[aria-pressed="true"]{opacity:1;border-bottom-color:var(--orange)}
+.locationbar button:hover{opacity:1}
+
+/* ===== time column sizing =====
+   At >=900px the third column was a fixed 82px while the time is nowrap at 17px.
+   "2 - 4 PM" fits; "10 AM - 3 PM" does not, so it spilled outside the row. A fixed
+   width cannot hold text of unknown length: max-content sizes to whatever the longest
+   time actually is, and the middle column (minmax(0,1fr)) gives up the space. */
+@media(min-width:900px){
+  .row{grid-template-columns:64px minmax(0,1fr) max-content!important}
+  .row .time{padding-left:14px}
+}
+/* Same reasoning for the base layout, which already used auto but could still be
+   crowded by the longest string. */
+.row .body{min-width:0}
+.row .time{overflow-wrap:normal}
+
+/* ===== CTA arrow placement =====
+   The arrow was a ::after with float:right. A float lands at the right edge of its
+   line box, so where it ends up depends on how the text before it wrapped — which is
+   why "Tonight" put it at the edge and "This Weekend" left it stranded mid-button.
+   Laying the button out as a flex row and pushing the arrow with margin-left:auto
+   puts it at the right edge regardless of how long the label is. */
+.quick-actions button{
+  display:flex!important; align-items:center; gap:11px;
+  text-align:left!important;
+}
+.quick-actions button::after{
+  float:none!important;
+  margin-left:auto;
+  padding-left:10px;
+  flex:none;
+}
+.quick-actions .cta-icon{flex:none}
+
+/* ===== mailing list signup ===== */
+.signup{margin:48px 0 8px;border-top:1px solid var(--line);padding-top:34px}
+.signup-in{max-width:520px}
+.signup h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,7vw,34px);
+  line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;border:0;padding:0;
+  text-transform:none;color:var(--ink)}
+.signup p{color:var(--muted);font-size:17px;margin:0 0 20px}
+.signup-row{display:flex;gap:10px;flex-wrap:wrap}
+.signup-row input{flex:1 1 220px;min-width:0;min-height:54px;padding:14px 16px;
+  font:400 17px var(--sans);color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:6px}
+.signup-row input:focus{outline:3px solid var(--orange);outline-offset:-1px}
+.signup-row button{flex:0 0 auto;min-height:54px;padding:14px 22px;border:0;
+  border-radius:6px;background:var(--orange);color:#fff;cursor:pointer;
+  font:700 14px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.signup-row button:hover{filter:brightness(1.08)}
+.signup-row button:disabled{opacity:.6;cursor:default}
+/* Off-screen rather than display:none — some bots skip hidden fields but fill
+   positioned ones. aria-hidden keeps screen readers away from it. */
+.signup-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.signup-msg{margin:14px 0 0;font-size:15.5px;min-height:1.4em}
+.signup-msg.ok{color:var(--forest)}
+.signup-msg.bad{color:var(--orange)}
+
+/* YouTube thumbnails in the artist pop-up (click to play) */
+.yt-grid{display:grid;gap:12px;margin-top:10px}
+.yt-lite,.yt-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;overflow:hidden;background:#000}
+.yt-lite{position:relative;padding:0;cursor:pointer}
+.yt-lite img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:opacity .15s}
+.yt-lite:hover img,.yt-lite:focus-visible img{opacity:1}
+.yt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.yt-lite:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Long venue names with no spaces (e.g. a web address) wrap inside the card
+   instead of running off the edge on phones. */
+.row .meta,.row .meta button,.card .meta{overflow-wrap:anywhere;word-break:break-word}
 </style>
 </head>
 <body>
 
-<style>
-:root{--bar:72px}
-.top{position:fixed;top:0;left:0;right:0;z-index:10;background:transparent;border-bottom:1px solid transparent;transition:background-color .25s,border-color .25s,box-shadow .25s}
-.top.solid{background:rgba(10,31,56,.94);border-bottom-color:#2A4A70;box-shadow:0 6px 20px rgba(0,0,0,.3)}
-@supports (backdrop-filter:blur(8px)){.top.solid{background:rgba(10,31,56,.82);backdrop-filter:blur(10px)}}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:12px}
-.top a{text-shadow:0 1px 8px rgba(5,15,30,.9)}
-body.home .lname{display:none}
-.logo{font-size:22px;text-decoration:none;display:inline-flex;align-items:center;gap:12px}.logo img{height:52px;width:auto;margin-block:-6px;filter:drop-shadow(2px 3px 4px rgba(3,10,22,.6))}
-.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-weight:600}
-@media(max-width:480px){.top .wrap{gap:6px 12px}.top nav{gap:4px 13px;font-size:15px}.logo img{height:44px}.logo{font-size:19px;gap:10px}}
-.top nav a{text-decoration:none;padding:8px 0}.top nav a[aria-current=page]{color:var(--teal);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2.5px}
-.top nav .cta{padding:6px 14px;border:2.5px solid var(--ink);background:var(--ochre);color:var(--bg);box-shadow:4px 4px 0 var(--teal)}.top nav .cta:hover{color:var(--bg)}
-</style>
-<header class="top">
 <div class="wrap">
-<a class="logo slab" href="#"><img src="logo-mark.webp" width="123" height="112" alt="Hood Fjord Live home"><span class="lname">Hood Fjord Live</span></a>
-<nav aria-label="Main">
-<a href="#" data-nav="home">Tonight</a>
-<a href="#calendar" data-nav="calendar">Calendar</a>
-<a href="#venues" data-nav="venues">Venues</a>
-<a href="#artists" data-nav="artists">Artists</a>
+  <header class="mast">
+    <div class="brand-wrap">
+      <a class="brand" href="/" onclick="goHome(event)" aria-label="Hood Fjord Live — home">Hood Fjord</a>
+      <div class="brand-tag">Community Music Guide<br>Mason County, WA</div>
+    </div>
+    <nav class="desktop-nav" aria-label="Primary">
+      <button onclick="go('home')">Home</button>
+      <button onclick="document.getElementById('tonightSection').scrollIntoView({behavior:'smooth'})">Tonight</button>
+      <button onclick="document.getElementById('weekendSection').scrollIntoView({behavior:'smooth'})">This Weekend</button>
+      <button onclick="go('cal')">Calendar</button>
+      <a href="/about/">Artists &amp; Venues</a>
+    </nav>
+    <div class="mast-right">
+      <div class="today" id="todayStamp"></div>
+      <button class="menubtn" id="menuBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <nav class="locationbar" id="townStrip" aria-label="Filter by town"></nav>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <button onclick="closeMobileMenu();go('home')">Home</button>
+    <button onclick="closeMobileMenu();document.getElementById('tonightSection').scrollIntoView({behavior:'smooth'})">Tonight</button>
+    <button onclick="closeMobileMenu();document.getElementById('weekendSection').scrollIntoView({behavior:'smooth'})">This Weekend</button>
+    <button onclick="closeMobileMenu();go('cal')">Full Calendar</button>
+    <a href="/about/">Artists &amp; Venues</a>
+  </nav>
+
+  <main id="home">
+    <section class="hero hero-photo" style="margin-top:0">
+      <img class="hero-bg" src="/images/hood-canal-hero.jpg?v=50" alt="Hood Canal at sunset" fetchpriority="high">
+      <div class="hero-content">
+        <h1><span class="hero-line">Who's playing</span><span class="hero-line">around the <em>Hood?</em></span></h1>
+        <span class="hero-rule" aria-hidden="true"></span>
+        <p class="hero-copy">Live music, local rooms and weekend plans around Hood Canal.</p>
+        <div class="quick-actions" aria-label="Quick navigation">
+          <button onclick="document.getElementById('tonightSection').scrollIntoView({behavior:'smooth'})"><span class="cta-icon">▣</span>Tonight</button>
+          <button id="ctaWeekend" onclick="document.getElementById('weekendSection').scrollIntoView({behavior:'smooth'})"><span class="cta-icon">▣</span>This Weekend</button>
+          <button onclick="go('cal')"><span class="cta-icon">▦</span>Full Calendar</button>
+        </div>
+      </div>
+    </section>
+    <div class="support-strip"><span class="support-note">♪</span><span>Live music supports a stronger Hood Canal</span><a href="/about/">Learn more ›</a></div>
+
+    <div class="home-grid">
+      <section class="feature-section" id="tonightSection">
+        <div class="kicker">Tonight</div>
+        <h2 id="tonightHead"></h2>
+        <p id="tonightSub"></p>
+        <div id="tonightBody"></div>
+      </section>
+
+      <section class="upcoming-section" id="weekendSection">
+        <div class="section-head">
+          <div><div class="kicker">Plan ahead</div><h2>This Weekend</h2></div>
+        </div>
+        <div id="weekendBody"></div>
+        <button class="linkbtn" onclick="go('cal')">Open the full calendar →</button>
+      </section>
+    </div>
+
+    <section class="feature-section footer-wide" style="border-right:0;padding-right:0">
+      <div class="section-head">
+        <div><div class="kicker">Coming up</div><h2>More Live Music</h2></div>
+        <p>Upcoming listings in date order. Use the full calendar to filter by artist, venue or town.</p>
+      </div>
+      <div id="upcomingBody"></div>
+    </section>
+
+    <section class="signup" id="signup">
+      <div class="signup-in">
+        <div class="kicker">Every Thursday</div>
+        <h2>The weekend lineup, by email</h2>
+        <p>One email a week with who is playing around the canal. Nothing else, and you
+           can stop any time.</p>
+        <form id="subForm" onsubmit="return submitSignup(event)" novalidate>
+          <div class="signup-row">
+            <input id="subEmail" type="email" inputmode="email" autocomplete="email"
+                   placeholder="you@example.com" aria-label="Your email address" required>
+            <button type="submit" id="subBtn">Sign me up</button>
+          </div>
+          <!-- Hidden from people, irresistible to bots. -->
+          <div class="signup-hp" aria-hidden="true">
+            <label for="subWebsite">Website</label>
+            <input id="subWebsite" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="signup-msg" id="subMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <div class="foot">
+      <a class="contact" href="/about/">Artists &amp; venues — get listed</a>
+      <a class="contact" href="mailto:admin@hoodfjordlive.com?subject=Hood%20Fjord%20Live">Questions or comments</a>
+      <span id="foot"></span>
+    </div>
+  </main>
+
+  <main id="cal" class="hide">
+    <div class="segwrap" role="tablist">
+      <button role="tab" id="segMonth" aria-selected="true" onclick="setMode('month')">Month</button>
+      <button role="tab" id="segList" aria-selected="false" onclick="setMode('list')">List</button>
+    </div>
+
+    <div class="filters">
+      <div class="wide"><select id="fArtist" aria-label="Filter by artist"></select></div>
+      <select id="fVenue" aria-label="Filter by venue"></select>
+      <select id="fCity" aria-label="Filter by town"></select>
+    </div>
+    <div class="fnote">
+      <span id="fCount"></span>
+      <button class="clear hide" id="fClear" onclick="clearFilters()">Clear filters</button>
+    </div>
+
+    <div id="monthView">
+      <div class="mhead">
+        <h2 id="monthLabel"></h2>
+        <div class="mnav">
+          <button id="prevM" onclick="shiftMonth(-1)" aria-label="Previous month">&#8249;</button>
+          <button id="nextM" onclick="shiftMonth(1)" aria-label="Next month">&#8250;</button>
+        </div>
+      </div>
+      <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+      <div class="grid" id="grid"></div>
+      <div id="dayDetail"></div>
+    </div>
+
+    <div id="listView" class="hide"></div>
+    <div class="foot">
+      <a class="contact" href="/about/">Artists &amp; venues &mdash; get listed</a>
+      <a class="contact" href="mailto:admin@hoodfjordlive.com?subject=Hood%20Fjord%20Live">Questions or comments</a>
+      <span id="foot2"></span>
+    </div>
+  </main>
+</div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tabHome" aria-selected="true" onclick="go('home')">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-4 5-4 8 0s5 4 8 0M3 9c3-4 5-4 8 0s5 4 8 0" stroke-linecap="round"/></svg>
+    Tonight
+  </button>
+  <button role="tab" id="tabCal" aria-selected="false" onclick="go('cal')">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>
+    Calendar
+  </button>
 </nav>
-</div>
-</header>
 
-<style>
-.hero{position:relative;overflow:hidden;background:var(--bg)}
-.hero>img{position:absolute;left:0;top:-18%;width:100%;height:118%;object-fit:cover;object-position:center 50%}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 26%,rgba(6,18,34,0) 66%,rgba(6,18,34,.5) 84%,#0A1F38 100%)}
-.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(540px,50vw,700px);padding-top:calc(var(--bar) + clamp(10px,2vw,28px));padding-bottom:clamp(26px,3vw,44px)}
-.hero h1{font-size:clamp(52px,9vw,120px);line-height:.92;text-shadow:0 2px 18px rgba(5,15,30,.8)}
-.hero p{font-size:clamp(18px,2vw,22px);max-width:620px;margin:0;text-shadow:0 1px 10px rgba(5,15,30,.95)}
-.hero.slim{--hs:clamp(300px,32vw,430px);--its:min(0px,calc(var(--bar) - var(--hs) * .18))}
-.hero.slim .wrap{min-height:calc(var(--bar) + var(--hs))}
-.hero.slim .wrap{padding-bottom:6px}
-body:not(.home) main{padding-top:16px}
-.hero.slim>img{top:var(--its);height:calc(var(--bar) + var(--hs) - var(--its))}
-.hero{--h0:clamp(540px,50vw,700px)}
-.htitle{align-self:flex-start;display:flex;flex-direction:column}
-.hero:not(.slim)::after{background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 26%,rgba(6,18,34,0) 74%,rgba(6,18,34,.45) 90%,#0A1F38 100%)}
-.hero{--it:min(0px,calc(var(--bar) - var(--h0) * .18))}
-.hero:not(.slim)>img{top:var(--it);height:calc(var(--bar) + var(--h0) - var(--it))}
-.hero:not(.slim) .wrap{min-height:calc(var(--bar) + var(--h0) * .68 + 40px)}
-.hero.slim::after{background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 30%,rgba(6,18,34,0) 64%,rgba(6,18,34,.55) 82%,#0A1F38 100%)}
-.hero.slim h1{font-size:clamp(40px,6vw,72px)}
-.stat{display:flex;align-items:center;gap:clamp(12px,2vw,20px)}
-.stat b{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:clamp(64px,12vw,96px);line-height:.85;color:var(--teal);text-shadow:0 2px 16px rgba(5,15,30,.85),0 0 28px rgba(111,227,190,.25)}
-.stat span{font-size:clamp(19px,2.4vw,25px);font-weight:600;line-height:1.25}
-.htowns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:14px;font-weight:600;font-size:clamp(18px,2.2vw,24px);letter-spacing:.02em;text-shadow:0 1px 10px rgba(5,15,30,.95)}
-.htowns a{text-decoration:none;padding:6px 0;min-height:44px;display:inline-flex;align-items:center}.htowns a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:6px}
-.htowns span{color:var(--teal);opacity:.8}.hero.slim .htowns{display:none}
-.lead-h{font-size:clamp(30px,4.2vw,44px);margin:-28px 0 28px;position:relative}
-</style>
-<section class="hero" id="hero">
-<img src="aurora.webp" alt="Northern lights over the snowy Olympic Mountains and the still water of the Hood Canal at night">
-<div class="wrap">
-<div class="htitle">
-<h1 id="heroTitle">Hood Fjord Live</h1>
-<nav class="htowns" id="heroTowns" aria-label="Shows by town"><a href="#calendar" data-town="Union">Union</a><span aria-hidden="true">|</span><a href="#calendar" data-town="Shelton">Shelton</a><span aria-hidden="true">|</span><a href="#calendar" data-town="Allyn">Allyn</a></nav>
-</div>
-<p id="heroSub"></p>
-</div>
-</section>
-
-<style>
-main{padding:32px 0 64px;min-height:50vh}
-.split{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
-.tonight{flex:1 1 320px;border:2.5px solid var(--ink);background:var(--card);box-shadow:8px 8px 0 var(--teal);padding:32px 28px 28px;position:relative;margin-top:14px}
-.stamp{position:absolute;top:-18px;left:22px;background:var(--orange);color:#fff;font-family:'Alfa Slab One',serif;font-size:18px;padding:5px 14px;border:2.5px solid var(--ink);transform:rotate(-3deg)}
-.kicker{margin:10px 0 4px;font-weight:600;font-size:14px;color:var(--teal)}
-.tonight h2{font-size:clamp(36px,5vw,52px)}
-.tonight p{color:var(--mute);font-size:18px;margin:10px 0 22px}
-.bill{flex:999 1 520px}
-.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:16px}
-.sec-h h2{font-size:clamp(30px,4vw,40px)}
-.list{display:flex;flex-direction:column;gap:12px}
-.stub{display:flex;border:2.5px solid var(--ink);background:var(--card);text-decoration:none}
-.stub:hover{box-shadow:5px 5px 0 var(--teal);color:var(--ink)}
-.dt{width:92px;flex:none;padding:10px 0;text-align:center;color:var(--bg);border-right:2.5px dashed var(--bg)}
-.dt b{display:block;font-size:13px;letter-spacing:.08em}.dt span{font-family:'Alfa Slab One',serif;font-size:21px;line-height:1.1}
-.info{flex:1;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
-.info strong{display:block;font-size:18px}.info small{display:block;color:var(--mute);font-size:15px}
-.time{font-weight:600;color:var(--teal)}
-.empty{border:2.5px dashed var(--mute);padding:24px;color:var(--mute)}
-</style>
-<main>
-<div class="wrap" id="view" aria-live="polite"><p>Loading listings…</p></div>
-</main>
-
-<style>
-.towns{border-block:2.5px solid var(--ink);background:var(--kelp);color:var(--bg)}
-.towns .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:32px}
-.towns h2{font-size:30px;margin-right:12px}
-.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;font-weight:600;border:2.5px solid var(--bg);background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer}
-.chip:hover{color:var(--teal)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:48px}
-footer .slab{font-size:28px}footer p{margin:4px 0 0;color:var(--mute)}
-.fine{border-top:2.5px solid var(--card);color:var(--mute);font-size:14px}.fine .wrap{padding-block:18px}
-</style>
-<section class="towns" id="towns">
-<div class="wrap">
-<h2>Browse by town</h2>
-<div id="townLinks" style="display:flex;flex-wrap:wrap;gap:10px"></div>
-</div>
-</section>
-<style>
-.signup{border-top:2.5px solid var(--ink);background:var(--card)}
-.signup .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center;padding-block:44px}
-.signup .copy{flex:1 1 340px}.signup h2{font-size:clamp(28px,4vw,36px);margin:4px 0 8px}.signup p{margin:0;color:var(--mute)}
-.signup form{flex:1 1 380px}
-.signup .row{display:flex;flex-wrap:wrap;gap:10px}
-.signup input[type=email]{flex:1 1 220px;min-height:48px;font-size:16px;padding:10px 14px;border:2.5px solid var(--ink);background:var(--bg);color:var(--ink)}
-.signup input::placeholder{color:var(--mute)}
-.signup button{min-height:48px;cursor:pointer}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.msg{min-height:1.5em;margin:10px 0 0;font-weight:600}.msg.ok{color:var(--teal)}.msg.bad{color:#FFB4A8}
-</style>
-<section class="signup" id="signup">
-<div class="wrap">
-<div class="copy"><p class="kicker">Every Thursday</p><h2>The weekend lineup, by email</h2><p>One email a week with who is playing around the canal. Nothing else, and you can stop any time.</p></div>
-<form id="subForm" novalidate>
-<div class="row">
-<input id="subEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" required>
-<button class="btn hot" type="submit" id="subBtn">Sign me up</button>
-</div>
-<div class="hp" aria-hidden="true"><label for="subWebsite">Website</label><input id="subWebsite" type="text" tabindex="-1" autocomplete="off"></div>
-<p class="msg" id="subMsg" role="status" aria-live="polite"></p>
-</form>
-</div>
-</section>
-<footer>
-<div class="wrap">
-<div><div class="slab">Got a gig? Run a room?</div><p>Listings are free. Email admin@hoodfjordlive.com.</p></div>
-<a class="btn hot" href="#about">Get listed</a>
-</div>
-<div class="fine"><div class="wrap" id="fine">Hood Fjord Live · Union, Washington · admin@hoodfjordlive.com</div></div>
-</footer>
-
-<style>
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
-.tools input{min-height:44px;font-size:16px;padding:8px 14px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);flex:1 1 240px;max-width:360px}
-.tools input::placeholder{color:var(--mute)}
-.day{margin:28px 0 10px;font-family:'Alfa Slab One',serif;font-size:22px;color:var(--teal)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{display:flex;flex-direction:column;border:2.5px solid var(--ink);background:var(--card);text-decoration:none;min-height:100%}
-.card:hover{box-shadow:6px 6px 0 var(--teal);color:var(--ink)}
-.card .pic{aspect-ratio:4/3;background:var(--bg);border-bottom:2.5px solid var(--ink);display:grid;place-items:center;overflow:hidden}
-.card .pic img{width:100%;height:100%;object-fit:cover}
-.mono{font-family:'Alfa Slab One',serif;font-size:48px;color:var(--bg);width:100%;height:100%;display:grid;place-items:center}
-.card .body{padding:16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-size:22px}.card small{color:var(--mute);font-size:15px}
-.next{margin-top:auto;padding-top:8px;font-weight:600;color:var(--teal);font-size:15px}
-.detail{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
-.detail aside{flex:1 1 300px;border:2.5px solid var(--ink);background:var(--card);box-shadow:8px 8px 0 var(--teal)}
-.detail aside .pic{aspect-ratio:1;border-bottom:2.5px solid var(--ink);overflow:hidden}.detail aside img{width:100%;height:100%;object-fit:cover}
-.facts{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
-.facts dt{font-size:13px;font-weight:600;color:var(--teal)}.facts dd{margin:0}
-.detail article{flex:999 1 520px}
-.about{font-size:18px;max-width:68ch;color:var(--ink);margin:0 0 28px}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
-.back{display:inline-block;margin-bottom:20px;font-weight:600}
-.prose{max-width:70ch;font-size:18px}.prose h2{font-size:32px;margin:32px 0 10px}
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-bottom:26px}
-.ttabs{display:flex;gap:0 22px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid #2A4A70}.ttabs::-webkit-scrollbar{display:none}
-.ttab{flex:none;min-height:44px;padding:0 2px;margin-bottom:-2px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap}
-.ttab:hover{color:var(--ink)}.ttab[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}
-.srow{display:flex;gap:10px;align-items:center;flex:1 1 360px;max-width:560px}
-.srow input{flex:1 1 auto;min-width:0;min-height:44px;font-size:16px;padding:8px 14px;border:2px solid #4A6A92;background:var(--card);color:var(--ink)}
-.srow input::placeholder{color:var(--mute)}.srow input:focus{border-color:var(--teal)}
-@media(max-width:600px){.ttabs{flex:1 1 100%;justify-content:space-between;gap:0 12px}.srow{flex-basis:100%;max-width:none}}
-.seg{display:inline-flex;flex:none;border:2.5px solid var(--ink)}.seg button{min-height:40px;padding:6px 16px;font-weight:600;border:0;background:transparent;color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 12px}.mhead h2{font-size:26px}
-.mnav{min-width:44px;min-height:44px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}.mnav:disabled{opacity:.35;cursor:default}
-.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.month .dow{font-size:12px;font-weight:600;color:var(--mute);text-align:center;padding:4px 0}
-.cell{min-height:64px;border:1.5px solid #2A4A70;background:var(--card);color:var(--ink);padding:6px;text-align:left;font:inherit;display:flex;flex-direction:column;gap:4px}
-.cell.blank{background:transparent;border-color:transparent}.cell.past{opacity:.45}
-.cell b{font-size:14px}.cell .n{align-self:flex-start;font-size:12px;font-weight:600;background:var(--teal);color:var(--bg);padding:1px 7px}
-button.cell{cursor:pointer}button.cell:hover{border-color:var(--teal)}.cell.today{border-color:var(--ochre)}.cell[aria-pressed=true]{outline:3px solid var(--teal);outline-offset:-3px}
-.weekend{margin-top:48px}
-@media(max-width:600px){.cell{min-height:52px;padding:4px}.cell .n{font-size:11px;padding:0 5px}}
-.mail{font-family:'Alfa Slab One',serif;font-size:clamp(22px,3vw,30px);color:var(--teal);word-break:break-word}
-</style>
-
-<style>
-.scrim{position:fixed;inset:0;background:rgba(3,10,22,.62);z-index:20}
-.sheet{position:fixed;z-index:21;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-top:2.5px solid var(--ink);padding:22px 22px 44px;box-shadow:0 -12px 32px rgba(0,0,0,.45);animation:up .22s ease-out}
-@media(min-width:900px){.sheet{left:auto;top:0;width:min(580px,100%);max-height:none;border-top:0;border-left:2.5px solid var(--ink);padding:28px 32px 48px;animation:side .22s ease-out}}
-@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes side{from{transform:translateX(40px);opacity:0}}
-.sheet .x{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;box-shadow:3px 3px 0 var(--teal)}
-.grab{width:44px;height:4px;border-radius:2px;background:var(--mute);opacity:.5;margin:-8px auto 14px}@media(min-width:900px){.grab{display:none}}
-.kind{font-size:14px;font-weight:600;color:var(--teal)}
-.sheet h2.t{font-size:clamp(32px,6vw,44px);margin:6px 56px 4px 0}
-.sheet .sub{color:var(--mute);margin:0}
-.sheet .photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:2.5px solid var(--ink);margin:18px 0 4px;box-shadow:6px 6px 0 var(--teal)}
-.sheet .desc{font-size:17px;margin:18px 0 0}
-.sheet .links{margin:18px 0 0}
-.subh{font-family:'Alfa Slab One',Georgia,serif;font-size:22px;color:var(--teal);margin:30px 0 12px;padding-bottom:8px;border-bottom:2px solid #2A4A70}
-.yt{display:grid;gap:12px}
-.ytb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:2.5px solid var(--ink);background:#000;cursor:pointer;overflow:hidden}
-.ytb img{width:100%;height:100%;object-fit:cover;opacity:.85}.ytb:hover img{opacity:1}
-.ytb svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-.ytf{width:100%;aspect-ratio:16/9;border:2.5px solid var(--ink);display:block}
-.dayh{font-weight:600;font-size:14px;color:var(--mute);margin:18px 0 8px}
-.prow{display:flex;border:2.5px solid var(--ink);background:var(--card);margin-bottom:10px}
-.prow .info a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.prow .info a:hover{color:var(--teal)}
-.note{border:2.5px dashed var(--mute);padding:14px 16px;color:var(--mute);margin:18px 0 0}
-.note b{color:var(--ink)}
-</style>
-<div class="scrim" id="scrim" hidden></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
-<button class="x" id="sheetX" type="button" aria-label="Close">×</button>
-<div class="grab" aria-hidden="true"></div>
-<div id="sheetBody"></div>
-</div>
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"></div>
+  <button class="close" onclick="closeSheet()" aria-label="Close">&times;</button>
+  <div class="sheet-in" id="sheetBody"></div>
+</aside>
 
 <script>
-{
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad = n => String(n).padStart(2, '0');
-const now = new Date();
-const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-const DOW = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
-const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const DAYCOL = ['#C39BE0','#A9C6E8','#C39BE0','#E7A3D8','#6FE3BE','#6FE3BE','#F2B35E'];
-const MONOCOL = ['#6FE3BE','#C39BE0','#E7A3D8','#A9C6E8','#F2B35E','#9ADBD0'];
-let D = null, town = 'All', q = '', view = 'list', mOff = 0, pick = '';
+// Baked-in snapshot. The page renders instantly from this with zero network
+// dependency, so "who is playing tonight" is never answered by a spinner on a bad
+// connection. Live data from the feed quietly replaces it when it arrives.
+let DB = {"generated": "2026-09-07 20:18", "source": "2026_Music.xls master (August + September tabs)", "events": [{"id": "evt_151bee2e6c9a", "date": "2026-08-12", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_23335a20f23e", "date": "2026-08-12", "start": "19:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_3bf96f3a8937", "date": "2026-08-13", "start": "14:00", "end": "16:00", "aid": "delphi", "artist": "Delphi", "vid": "hook-and-fork", "venue": "Hook & Fork", "city": "Union", "notes": ""}, {"id": "evt_ba64c13340b9", "date": "2026-08-13", "start": "18:00", "end": "21:00", "aid": "the-shoemaker-brothers", "artist": "The Shoemaker Brothers", "vid": "", "venue": "Venue not listed", "city": "", "notes": "Part of Hoodstock; Listed as Sold Out; Venue not specified in source"}, {"id": "evt_9ac666941534", "date": "2026-08-13", "start": "18:00", "end": "21:00", "aid": "allison-hanlon", "artist": "Allison Hanlon", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_f7b782c7698a", "date": "2026-08-13", "start": "19:00", "end": "20:30", "aid": "suped-up-fjord", "artist": "Suped Up Fjord", "vid": "kneeland-park", "venue": "Kneeland Park", "city": "Shelton", "notes": ""}, {"id": "evt_fd0944d0b9e9", "date": "2026-08-14", "start": "18:00", "end": "21:00", "aid": "kitty-mae", "artist": "Kitty Mae", "vid": "lake-nahwatzel-resort-and-restaurant", "venue": "Lake Nahwatzel Resort and Restaurant", "city": "Shelton", "notes": ""}, {"id": "evt_4b773436cc2d", "date": "2026-08-14", "start": "18:00", "end": "20:00", "aid": "oma", "artist": "Oma", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": ""}, {"id": "evt_09a18d52a9bd", "date": "2026-08-14", "start": "19:00", "end": "21:00", "aid": "josh-meeks", "artist": "Josh Meeks", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_b379d1f85182", "date": "2026-08-14", "start": "20:00", "end": "22:00", "aid": "hoodstock-kickoff", "artist": "Hoodstock Kickoff", "vid": "robin-hood-village-resort", "venue": "Robin Hood Village Resort", "city": "Union", "notes": "Event listing, not a named performer"}, {"id": "evt_36ebb146d032", "date": "2026-08-15", "start": "12:00", "end": "17:00", "aid": "hoodstock-land-and-sea", "artist": "Hoodstock Land and Sea", "vid": "robin-hood-village-resort", "venue": "Robin Hood Village Resort", "city": "Union", "notes": "Event listing, not a named performer"}, {"id": "evt_a648da333bf0", "date": "2026-08-15", "start": "15:00", "end": "17:00", "aid": "angelina-adams", "artist": "Angelina Adams", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": ""}, {"id": "evt_f0a759ab2c27", "date": "2026-08-15", "start": "18:00", "end": "20:00", "aid": "lugs", "artist": "Lugs", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_9fe363af65e1", "date": "2026-08-15", "start": "18:00", "end": "22:00", "aid": "hoodstock-finale", "artist": "Hoodstock Finale", "vid": "robin-hood-village-resort", "venue": "Robin Hood Village Resort", "city": "Union", "notes": "Event listing, not a named performer"}, {"id": "evt_a669e6402700", "date": "2026-08-15", "start": "19:00", "end": "22:00", "aid": "the-lady-drinks-whiskey", "artist": "The Lady Drinks Whiskey", "vid": "lake-nahwatzel-resort-and-restaurant", "venue": "Lake Nahwatzel Resort and Restaurant", "city": "Shelton", "notes": ""}, {"id": "evt_dde1562a1ec8", "date": "2026-08-15", "start": "19:00", "end": "21:00", "aid": "sean-curkendall", "artist": "Sean Curkendall", "vid": "mike-s-beach-resort", "venue": "Mike's Beach Resort", "city": "Lilliwaup", "notes": ""}, {"id": "evt_0f07d0a3107a", "date": "2026-08-15", "start": "20:00", "end": "23:00", "aid": "maid-marion", "artist": "Maid Marion", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_02b0e266a276", "date": "2026-08-16", "start": "17:00", "end": "19:30", "aid": "fire-marshall-ventura-band", "artist": "Fire Marshall Ventura Band", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": "Trivia night"}, {"id": "evt_bfd8d18a0256", "date": "2026-08-16", "start": "18:00", "end": "20:00", "aid": "beckaroos-and-mearakat", "artist": "Beckaroos & Mearakat", "vid": "shelton-presbyterian-church", "venue": "Shelton Presbyterian Church", "city": "Shelton", "notes": ""}, {"id": "evt_ba13e5aff875", "date": "2026-08-17", "start": "18:00", "end": "22:00", "aid": "open-mic", "artist": "Open Mic", "vid": "2-margaritas-restaurant-union", "venue": "2 Margaritas Restaurant (Union)", "city": "Union", "notes": ""}, {"id": "evt_568087a40814", "date": "2026-08-19", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_9e5de08faffe", "date": "2026-08-20", "start": "14:00", "end": "16:00", "aid": "humor-and-heart-trio", "artist": "Humor and Heart Trio", "vid": "hook-and-fork", "venue": "Hook & Fork", "city": "Union", "notes": ""}, {"id": "evt_5729b73ccfd7", "date": "2026-08-20", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_d8bf228193eb", "date": "2026-08-20", "start": "18:00", "end": "21:00", "aid": "kyle-bain", "artist": "Kyle Bain", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_e1c7a85646dd", "date": "2026-08-21", "start": "18:00", "end": "20:00", "aid": "lugs", "artist": "Lugs", "vid": "union-square-deli", "venue": "Union Square Deli", "city": "Union", "notes": "Farewell show"}, {"id": "evt_7b2ddadb308f", "date": "2026-08-21", "start": "18:00", "end": "20:00", "aid": "seth-unger", "artist": "Seth Unger", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": ""}, {"id": "evt_5f4e49f0d1fe", "date": "2026-08-21", "start": "19:00", "end": "21:00", "aid": "casey-freedom", "artist": "Casey Freedom", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_4c92e66fc7ad", "date": "2026-08-21", "start": "20:00", "end": "23:00", "aid": "forest-ray", "artist": "Forest Ray", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_629cfee69437", "date": "2026-08-22", "start": "14:00", "end": "15:00", "aid": "mick-and-laura-mccartney", "artist": "Mick & Laura McCartney", "vid": "mcreavy-house-museum", "venue": "McReavy House Museum", "city": "Union", "notes": ""}, {"id": "evt_a56ae2c895b1", "date": "2026-08-22", "start": "15:00", "end": "17:00", "aid": "scott-lesman-duo", "artist": "Scott Lesman Duo", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": ""}, {"id": "evt_9d963d9d3e95", "date": "2026-08-22", "start": "19:00", "end": "21:00", "aid": "oma", "artist": "Oma", "vid": "mike-s-beach-resort", "venue": "Mike's Beach Resort", "city": "Lilliwaup", "notes": ""}, {"id": "evt_49dc4a3bffc5", "date": "2026-08-22", "start": "19:00", "end": "21:00", "aid": "danica-roxanica", "artist": "Danica Roxanica", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_c6ee8485f24b", "date": "2026-08-22", "start": "20:00", "end": "23:00", "aid": "the-mistaken", "artist": "The Mistaken", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_8a26c0bc72e9", "date": "2026-08-23", "start": "19:00", "end": "21:00", "aid": "curtis-roy-moore", "artist": "Curtis Roy Moore", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": "Trivia night"}, {"id": "evt_0c952dc70c2c", "date": "2026-08-24", "start": "18:00", "end": "22:00", "aid": "open-mic", "artist": "Open Mic", "vid": "2-margaritas-restaurant-union", "venue": "2 Margaritas Restaurant (Union)", "city": "Union", "notes": ""}, {"id": "evt_7c88c0634da5", "date": "2026-08-26", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_4ada3fe342b4", "date": "2026-08-27", "start": "14:00", "end": "16:00", "aid": "josh-meeks", "artist": "Josh Meeks", "vid": "hook-and-fork", "venue": "Hook & Fork", "city": "Union", "notes": ""}, {"id": "evt_f45df3824a91", "date": "2026-08-27", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_a106a6e45a81", "date": "2026-08-27", "start": "18:00", "end": "21:00", "aid": "katie-wade", "artist": "Katie Wade", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_7dd09f2b408c", "date": "2026-08-28", "start": "18:00", "end": "20:00", "aid": "zak-hyneman", "artist": "Zak Hyneman", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": ""}, {"id": "evt_69d27a009051", "date": "2026-08-28", "start": "18:00", "end": "21:00", "aid": "chris-eakes", "artist": "Chris Eakes", "vid": "lake-nahwatzel-resort-and-restaurant", "venue": "Lake Nahwatzel Resort and Restaurant", "city": "Shelton", "notes": ""}, {"id": "evt_be12485a92a7", "date": "2026-08-28", "start": "18:00", "end": "20:00", "aid": "union-city-council", "artist": "Union City Council", "vid": "union-square-deli", "venue": "Union Square Deli", "city": "Union", "notes": ""}, {"id": "evt_ea0c601c4ca3", "date": "2026-08-28", "start": "18:00", "end": "20:00", "aid": "chris-eakes", "artist": "Chris Eakes", "vid": "alderbrook-golf-and-yacht-club", "venue": "Alderbrook Golf & Yacht Club", "city": "Union", "notes": ""}, {"id": "evt_2cb3d9554706", "date": "2026-08-28", "start": "19:00", "end": "21:00", "aid": "the-lady-drinks-whiskey", "artist": "The Lady Drinks Whiskey", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_3974d6dc1aac", "date": "2026-08-28", "start": "20:00", "end": "23:00", "aid": "forest-ray", "artist": "Forest Ray", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_2bf07f535e9b", "date": "2026-08-29", "start": "11:00", "end": "15:00", "aid": "the-lady-drinks-whiskey", "artist": "The Lady Drinks Whiskey", "vid": "the-pointe-at-alderbrook-golf-and-yacht-club", "venue": "The Pointe at Alderbrook Golf & Yacht Club", "city": "Union", "notes": ""}, {"id": "evt_82356788221b", "date": "2026-08-29", "start": "15:00", "end": "17:00", "aid": "seth-unger", "artist": "Seth Unger", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": ""}, {"id": "evt_403cfe2f2779", "date": "2026-08-29", "start": "18:00", "end": "20:00", "aid": "chris-eakes", "artist": "Chris Eakes", "vid": "alderbrook-golf-and-yacht-club", "venue": "Alderbrook Golf & Yacht Club", "city": "Union", "notes": ""}, {"id": "evt_2fb0fedaed6a", "date": "2026-08-29", "start": "18:00", "end": "21:00", "aid": "allison-hanlon", "artist": "Allison Hanlon", "vid": "lake-nahwatzel-resort-and-restaurant", "venue": "Lake Nahwatzel Resort and Restaurant", "city": "Shelton", "notes": ""}, {"id": "evt_680b08a83654", "date": "2026-08-29", "start": "19:00", "end": "21:00", "aid": "isaac-lornitzo", "artist": "Isaac Lornitzo", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_76c3b0d4a0c6", "date": "2026-08-29", "start": "19:00", "end": "21:00", "aid": "daniel-walker", "artist": "Daniel Walker", "vid": "mike-s-beach-resort", "venue": "Mike's Beach Resort", "city": "Lilliwaup", "notes": ""}, {"id": "evt_d819a9ab3ee5", "date": "2026-08-29", "start": "19:00", "end": "22:00", "aid": "dan-whyms", "artist": "Dan Whyms", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_b47f0597842d", "date": "2026-08-30", "start": "12:00", "end": "15:00", "aid": "folk-on-the-estuary", "artist": "Folk on the Estuary", "vid": "the-salmon-center-hood-canal-salmon-enhancement-group", "venue": "The Salmon Center (Hood Canal Salmon Enhancement Group)", "city": "Belfair", "notes": ""}, {"id": "evt_1c95a56ef5c2", "date": "2026-08-30", "start": "15:00", "end": "18:00", "aid": "randy-linder", "artist": "Randy Linder", "vid": "lake-nahwatzel-resort-and-restaurant", "venue": "Lake Nahwatzel Resort and Restaurant", "city": "Shelton", "notes": ""}, {"id": "evt_781d81f4a489", "date": "2026-08-30", "start": "16:30", "end": "18:00", "aid": "josh-meeks", "artist": "Josh Meeks", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": "Trivia night"}, {"id": "evt_825f55d322c0", "date": "2026-08-31", "start": "18:00", "end": "22:00", "aid": "open-mic", "artist": "Open Mic", "vid": "2-margaritas-restaurant-union", "venue": "2 Margaritas Restaurant (Union)", "city": "Union", "notes": ""}, {"id": "evt_29f195ba0151", "date": "2026-09-01", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "el-sarape-shelton", "venue": "El Sarape (Shelton)", "city": "Shelton", "notes": ""}, {"id": "evt_c8cadd4659cf", "date": "2026-09-02", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_7f78624ce4c9", "date": "2026-09-02", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "the-bistro-at-lakeland-village", "venue": "The Bistro at Lakeland Village", "city": "Allyn", "notes": ""}, {"id": "evt_528a271f7ee8", "date": "2026-09-02", "start": "18:00", "end": "20:00", "aid": "fort-vine", "artist": "Fort Vine", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_4b9b679a1cfb", "date": "2026-09-03", "start": "14:00", "end": "16:00", "aid": "cailey-robinson-and-friends", "artist": "Cailey Robinson & Friends", "vid": "hook-and-fork", "venue": "Hook & Fork", "city": "Union", "notes": ""}, {"id": "evt_73cf41d21205", "date": "2026-09-03", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_8133e421b187", "date": "2026-09-03", "start": "18:00", "end": "21:00", "aid": "kyle-thompson", "artist": "Kyle Thompson", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_cc3793f4cff3", "date": "2026-09-04", "start": "18:00", "end": "21:00", "aid": "anna-robinson", "artist": "Anna Robinson", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_6666c61bba8b", "date": "2026-09-04", "start": "18:00", "end": "21:00", "aid": "jim-basnight", "artist": "Jim Basnight", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_e0ea17d62170", "date": "2026-09-04", "start": "18:00", "end": "20:00", "aid": "aaron-mcfaddon", "artist": "Aaron McFaddon", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": ""}, {"id": "evt_fbed29c7ddb4", "date": "2026-09-04", "start": "18:00", "end": "21:00", "aid": "owen-evans", "artist": "Owen Evans", "vid": "el-sarape-shelton", "venue": "El Sarape (Shelton)", "city": "Shelton", "notes": ""}, {"id": "evt_4c0c4df02c6a", "date": "2026-09-05", "start": "10:00", "end": "15:00", "aid": "aurashine", "artist": "AuraShine", "vid": "sacred-waters-center-for-restoration-and-retreat", "venue": "Sacred Waters Center for Restoration and Retreat", "city": "Union", "notes": ""}, {"id": "evt_de482a26d72e", "date": "2026-09-05", "start": "14:00", "end": "16:00", "aid": "josh-meeks", "artist": "Josh Meeks", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": ""}, {"id": "evt_2b5acf1a4361", "date": "2026-09-05", "start": "17:00", "end": "19:00", "aid": "maid-marion", "artist": "Maid Marion", "vid": "alderbrook-golf-and-yacht-club", "venue": "Alderbrook Golf & Yacht Club", "city": "Union", "notes": ""}, {"id": "evt_5f5fbe85bc35", "date": "2026-09-05", "start": "18:00", "end": "20:00", "aid": "kevin-keller-and-friends", "artist": "Kevin Keller & Friends", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_16efe836f0f9", "date": "2026-09-06", "start": "10:00", "end": "15:00", "aid": "chris-eakes-and-the-rehearsals", "artist": "Chris Eakes & The Rehearsals", "vid": "sacred-waters-center-for-restoration-and-retreat", "venue": "Sacred Waters Center for Restoration and Retreat", "city": "Union", "notes": ""}, {"id": "evt_958887b7cc51", "date": "2026-09-06", "start": "14:00", "end": "17:00", "aid": "open-mic", "artist": "Open Mic", "vid": "union-square-deli", "venue": "Union Square Deli", "city": "Union", "notes": ""}, {"id": "evt_4909cc04abdc", "date": "2026-09-06", "start": "16:30", "end": "18:30", "aid": "rob-hill-and-stephanie-layton", "artist": "Rob Hill & Stephanie Layton", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": "Trivia night"}, {"id": "evt_61608d9364f5", "date": "2026-09-06", "start": "17:00", "end": "20:00", "aid": "olson-bros-band", "artist": "Olson Bros Band", "vid": "lake-nahwatzel-resort-and-restaurant", "venue": "Lake Nahwatzel Resort and Restaurant", "city": "Shelton", "notes": ""}, {"id": "evt_46e817dcff8c", "date": "2026-09-07", "start": "18:00", "end": "22:00", "aid": "open-mic", "artist": "Open Mic", "vid": "2-margaritas-restaurant-union", "venue": "2 Margaritas Restaurant (Union)", "city": "Union", "notes": ""}, {"id": "evt_6776f0ea990d", "date": "2026-09-09", "start": "18:00", "end": "20:00", "aid": "dean-backholm", "artist": "Dean Backholm", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_73c2aceaed36", "date": "2026-09-09", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_d361eb3b9ac6", "date": "2026-09-10", "start": "17:00", "end": "19:00", "aid": "rob-hill", "artist": "Rob Hill", "vid": "1889-prime-steakhouse", "venue": "1889 Prime Steakhouse", "city": "Olympia", "notes": ""}, {"id": "evt_3c382b0cda25", "date": "2026-09-10", "start": "18:00", "end": "21:00", "aid": "sammy-steele", "artist": "Sammy Steele", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_123de33c7e7b", "date": "2026-09-10", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_1159da85fdfe", "date": "2026-09-11", "start": "18:00", "end": "20:00", "aid": "norman-baker", "artist": "Norman Baker", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_83dea4b4d8f1", "date": "2026-09-11", "start": "18:00", "end": "20:00", "aid": "pat-timmons", "artist": "Pat Timmons", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": ""}, {"id": "evt_7a4fd6027e16", "date": "2026-09-11", "start": "18:00", "end": "21:00", "aid": "sammy-steele", "artist": "Sammy Steele", "vid": "el-sarape-shelton", "venue": "El Sarape (Shelton)", "city": "Shelton", "notes": ""}, {"id": "evt_8102fa46a089", "date": "2026-09-12", "start": "15:00", "end": "17:00", "aid": "scott-lesman-duo", "artist": "Scott Lesman Duo", "vid": "mosquito-fleet-winery", "venue": "Mosquito Fleet Winery", "city": "Belfair", "notes": "last Saturday of music"}, {"id": "evt_11229c0ddde4", "date": "2026-09-12", "start": "18:00", "end": "20:00", "aid": "the-lady-drinks-whiskey", "artist": "The Lady Drinks Whiskey", "vid": "alderbrook-golf-and-yacht-club", "venue": "Alderbrook Golf & Yacht Club", "city": "Union", "notes": ""}, {"id": "evt_0668a37b9efe", "date": "2026-09-12", "start": "18:00", "end": "20:00", "aid": "scott-lesman-duo", "artist": "Scott Lesman Duo", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_a02d21bad7c3", "date": "2026-09-12", "start": "19:00", "end": "21:00", "aid": "richard-saunders", "artist": "Richard Saunders", "vid": "patches-hoodsport", "venue": "Patches", "city": "Hoodsport", "notes": "Ticketed"}, {"id": "evt_d24ada39e5bc", "date": "2026-09-13", "start": "16:30", "end": "18:30", "aid": "oma-wilcox-and-greg-linder", "artist": "Oma Wilcox & Greg Linder", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": "Trivia night"}, {"id": "evt_c16a5b5b4944", "date": "2026-09-14", "start": "18:00", "end": "22:00", "aid": "open-mic", "artist": "Open Mic", "vid": "2-margaritas-restaurant-union", "venue": "2 Margaritas Restaurant (Union)", "city": "Union", "notes": ""}, {"id": "evt_cf517ce7b021", "date": "2026-09-16", "start": "18:00", "end": "20:00", "aid": "gregory-rawlins", "artist": "Gregory Rawlins", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_34a6f65dc957", "date": "2026-09-16", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_fd276d447e76", "date": "2026-09-17", "start": "18:00", "end": "21:00", "aid": "kitty-mae", "artist": "Kitty Mae", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_25871b080e39", "date": "2026-09-17", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_7f6b269b19f7", "date": "2026-09-18", "start": "17:00", "end": "19:00", "aid": "mega-rays", "artist": "Mega Rays", "vid": "alderbrook-golf-and-yacht-club", "venue": "Alderbrook Golf & Yacht Club", "city": "Union", "notes": ""}, {"id": "evt_7090d744aa49", "date": "2026-09-18", "start": "18:00", "end": "20:00", "aid": "chris-eakes", "artist": "Chris Eakes", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_b70e27fb92e8", "date": "2026-09-18", "start": "18:00", "end": "21:00", "aid": "kyle-thompson-and-pacnwband", "artist": "Kyle Thompson & PacNWBand", "vid": "el-sarape-shelton", "venue": "El Sarape (Shelton)", "city": "Shelton", "notes": ""}, {"id": "evt_f7251db20b89", "date": "2026-09-19", "start": "16:00", "end": "19:00", "aid": "dumpster-joe", "artist": "Dumpster Joe", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": "Part of Oktoberfest"}, {"id": "evt_5bca4545dd37", "date": "2026-09-20", "start": "14:00", "end": "17:00", "aid": "open-mic", "artist": "Open Mic", "vid": "union-square-deli", "venue": "Union Square Deli", "city": "Union", "notes": ""}, {"id": "evt_4649611a4ace", "date": "2026-09-20", "start": "17:00", "end": "19:00", "aid": "monty-banks", "artist": "Monty Banks", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": "Trivia night"}, {"id": "evt_cf0d21810135", "date": "2026-09-21", "start": "18:00", "end": "22:00", "aid": "open-mic", "artist": "Open Mic", "vid": "2-margaritas-restaurant-union", "venue": "2 Margaritas Restaurant (Union)", "city": "Union", "notes": ""}, {"id": "evt_1f647adc7043", "date": "2026-09-22", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "el-sarape-shelton", "venue": "El Sarape (Shelton)", "city": "Shelton", "notes": ""}, {"id": "evt_fca6ac715a53", "date": "2026-09-23", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_6d757ae6b9fa", "date": "2026-09-24", "start": "18:00", "end": "21:00", "aid": "amber-pizl", "artist": "Amber Pizl", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_063cf4a6e01a", "date": "2026-09-24", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_40e1c110a908", "date": "2026-09-25", "start": "17:00", "end": "19:00", "aid": "scott-lesman", "artist": "Scott Lesman", "vid": "alderbrook-golf-and-yacht-club", "venue": "Alderbrook Golf & Yacht Club", "city": "Union", "notes": ""}, {"id": "evt_f41b1a8e19d9", "date": "2026-09-25", "start": "18:00", "end": "20:00", "aid": "beckaroos", "artist": "Beckaroos", "vid": "union-square-deli", "venue": "Union Square Deli", "city": "Union", "notes": ""}, {"id": "evt_62a8df567ced", "date": "2026-09-25", "start": "18:00", "end": "21:00", "aid": "kitty-mae", "artist": "Kitty Mae", "vid": "el-sarape-shelton", "venue": "El Sarape (Shelton)", "city": "Shelton", "notes": ""}, {"id": "evt_8333c80f79f2", "date": "2026-09-25", "start": "20:00", "end": "23:00", "aid": "katie-wade", "artist": "Katie Wade", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": "Time confirmed with the venue"}, {"id": "evt_ad84c5d010aa", "date": "2026-09-26", "start": "", "end": "", "aid": "finferfolk", "artist": "Finferfolk", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": "Part of Wine Crush; All Day"}, {"id": "evt_bf8f515e84c0", "date": "2026-09-27", "start": "", "end": "", "aid": "finferfolk", "artist": "Finferfolk", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": "Part of Wine Crush; All Day"}, {"id": "evt_92108efb953b", "date": "2026-09-28", "start": "18:00", "end": "22:00", "aid": "open-mic", "artist": "Open Mic", "vid": "2-margaritas-restaurant-union", "venue": "2 Margaritas Restaurant (Union)", "city": "Union", "notes": ""}, {"id": "evt_1f8603a1dbfe", "date": "2026-09-30", "start": "17:00", "end": "20:00", "aid": "chris-eakes-and-friends", "artist": "Chris Eakes & Friends", "vid": "hood-canale", "venue": "Hood Canal\u00e9", "city": "Union", "notes": ""}, {"id": "evt_71c1d181d31c", "date": "2026-09-30", "start": "18:00", "end": "21:00", "aid": "open-mic", "artist": "Open Mic", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": ""}, {"id": "evt_bf6604eb6a3a", "date": "2026-10-01", "start": "18:00", "end": "21:00", "aid": "nikko-and-the-night-shift", "artist": "Nikko and The Night Shift", "vid": "taylor-station-restaurant-and-lounge", "venue": "Taylor Station Restaurant & Lounge", "city": "Shelton", "notes": "Solo performance"}], "artists": [{"id": "aaron-mcfaddon", "name": "Aaron McFaddon", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "allison-hanlon", "name": "Allison Hanlon", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "amber-pizl", "name": "Amber Pizl", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "angelina-adams", "name": "Angelina Adams", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "anna-robinson", "name": "Anna Robinson", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "aurashine", "name": "AuraShine", "genre": "", "home": "", "desc": "Act billed at a community art fair on the Union waterfront in early September. No further verified detail.", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "Low", "isEvent": false}, {"id": "beckaroos", "name": "Beckaroos", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "beckaroos-and-mearakat", "name": "Beckaroos & Mearakat", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "Low", "isEvent": false}, {"id": "cailey-robinson-and-friends", "name": "Cailey Robinson & Friends", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "casey-freedom", "name": "Casey Freedom", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "chris-eakes", "name": "Chris Eakes", "genre": "", "home": "Mason County / South Puget Sound, WA area", "desc": "Regional performer active in the Mason County music scene; has appeared on local festival bills alongside other area acts. Genre and biography not established in this pass.", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "Medium", "isEvent": false}, {"id": "chris-eakes-and-friends", "name": "Chris Eakes & Friends", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "chris-eakes-and-the-rehearsals", "name": "Chris Eakes & The Rehearsals", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "curtis-roy-moore", "name": "Curtis Roy Moore", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "dan-whyms", "name": "Dan Whyms", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "danica-roxanica", "name": "Danica Roxanica", "genre": "Singer-songwriter (unconfirmed)", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "Low", "isEvent": false}, {"id": "daniel-walker", "name": "Daniel Walker", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "dean-backholm", "name": "Dean Backholm", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "delphi", "name": "Delphi", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "dumpster-joe", "name": "Dumpster Joe", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "finferfolk", "name": "Finferfolk", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "fire-marshall-ventura-band", "name": "Fire Marshall Ventura Band", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "folk-on-the-estuary", "name": "Folk on the Estuary", "genre": "", "home": "", "desc": "Event/series name at The Salmon Center, not a performer.", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "N/A \u2014 event listing", "isEvent": true}, {"id": "forest-ray", "name": "Forest Ray", "genre": "Psychedelic folk / garage rock / indie", "home": "Seattle, WA (formed San Luis Obispo, CA)", "desc": "Seattle psych-folk band led by singer-songwriter Peter Sumic, recording since 2015 with a rotating lineup. Their guitar-driven psychedelic rock mixes in garage rock, folk rock and organ-led pop, recorded to analogue tape. They tour the Northwest steadily, which is consistent with a Shelton club date.", "website": "https://forestray.bandcamp.com/", "facebook": "https://www.facebook.com/forestraymusic/", "instagram": "forestrayrecords (listed on the band's Facebook page \u2014 verify handle)", "tiktok": "", "youtube": "https://www.youtube.com/channel/UCNQuOl_9aKK-bMzpb4RVCuQ", "spotify": "https://open.spotify.com/artist/6aHS1ijoQqNunPy8K2zzAp", "other": "https://www.bandsintown.com/a/13233161-forest-ray", "conf": "High", "isEvent": false}, {"id": "fort-vine", "name": "Fort Vine", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "gregory-rawlins", "name": "Gregory Rawlins", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "hoodstock-finale", "name": "Hoodstock Finale", "genre": "", "home": "", "desc": "Hoodstock festival session. Part of Hoodstock, a Union, WA music and arts festival founded in 2018 and held largely at Robin Hood Village Resort, including a stage viewed from boats on Hood Canal. It is a nonprofit benefit supporting youth music and environmental education. Official site: https://www.hoodstock.org/", "website": "https://www.hoodstock.org/", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "N/A \u2014 event listing", "isEvent": true}, {"id": "hoodstock-kickoff", "name": "Hoodstock Kickoff", "genre": "", "home": "", "desc": "Hoodstock festival session. Part of Hoodstock, a Union, WA music and arts festival founded in 2018 and held largely at Robin Hood Village Resort, including a stage viewed from boats on Hood Canal. It is a nonprofit benefit supporting youth music and environmental education. Official site: https://www.hoodstock.org/", "website": "https://www.hoodstock.org/", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "N/A \u2014 event listing", "isEvent": true}, {"id": "hoodstock-land-and-sea", "name": "Hoodstock Land and Sea", "genre": "", "home": "", "desc": "Hoodstock festival session. Part of Hoodstock, a Union, WA music and arts festival founded in 2018 and held largely at Robin Hood Village Resort, including a stage viewed from boats on Hood Canal. It is a nonprofit benefit supporting youth music and environmental education. Official site: https://www.hoodstock.org/", "website": "https://www.hoodstock.org/", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "N/A \u2014 event listing", "isEvent": true}, {"id": "humor-and-heart-trio", "name": "Humor and Heart Trio", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "isaac-lornitzo", "name": "Isaac Lornitzo", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "jim-basnight", "name": "Jim Basnight", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "josh-meeks", "name": "Josh Meeks", "genre": "", "home": "", "desc": "Mason County performer who appears solo under his own name and also fronts the band Maid Marion.", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "Low", "isEvent": false}, {"id": "katie-wade", "name": "Katie Wade", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "kevin-keller-and-friends", "name": "Kevin Keller & Friends", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "kitty-mae", "name": "Kitty Mae", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "kyle-bain", "name": "Kyle Bain", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "kyle-thompson", "name": "Kyle Thompson", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "kyle-thompson-and-pacnwband", "name": "Kyle Thompson & PacNWBand", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "lugs", "name": "Lugs", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "maid-marion", "name": "Maid Marion", "genre": "", "home": "", "desc": "Maid Marion is Josh Meeks performing with other musicians backing him. He also plays solo under his own name around Mason County.", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "Confirmed by site owner", "isEvent": false}, {"id": "mega-rays", "name": "Mega Rays", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "mick-and-laura-mccartney", "name": "Mick & Laura McCartney", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "monty-banks", "name": "Monty Banks", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "nikko-and-the-night-shift", "name": "Nikko and The Night Shift", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "norman-baker", "name": "Norman Baker", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "olson-bros-band", "name": "Olson Bros Band", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "oma", "name": "Oma", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "oma-wilcox-and-greg-linder", "name": "Oma Wilcox & Greg Linder", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "open-mic", "name": "Open Mic", "genre": "", "home": "", "desc": "Recurring open-mic night, not a performer. Weekly patterns in the data: Taylor Station on Wednesdays, 2 Margaritas on Mondays, Hood Canal\u00e9 on Thursdays.", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "N/A \u2014 event listing", "isEvent": true}, {"id": "owen-evans", "name": "Owen Evans", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "pat-timmons", "name": "Pat Timmons", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "randy-linder", "name": "Randy Linder", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "richard-saunders", "name": "Richard Saunders", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "rob-hill", "name": "Rob Hill", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "rob-hill-and-stephanie-layton", "name": "Rob Hill & Stephanie Layton", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "sammy-steele", "name": "Sammy Steele", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "scott-lesman", "name": "Scott Lesman", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "scott-lesman-duo", "name": "Scott Lesman Duo", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "sean-curkendall", "name": "Sean Curkendall", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "seth-unger", "name": "Seth Unger", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "suped-up-fjord", "name": "Suped Up Fjord", "genre": "Rock & roll covers", "home": "Union, WA", "desc": "Cover band based in Union that describes itself as playing \"both kinds of music, rock and roll.\" They perform as a duo, trio or full band depending on the venue, and play regularly around Mason County including local festivals. The trio configuration is billed as the \"Fjord Piece Trio.\"", "website": "https://www.supedupfjord.com/", "facebook": "https://www.facebook.com/supedupfjord/", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "High", "isEvent": false}, {"id": "the-lady-drinks-whiskey", "name": "The Lady Drinks Whiskey", "genre": "Classic rock & blues covers", "home": "Shelton / Olympia, WA", "desc": "Local cover band playing classic rock and blues, made up of Pam Wiley on vocals, Scott Taylor on guitar and vocals, and Mike Burdorff on guitar, mandolin, harmonica and vocals. Their repertoire spans the Beatles and Beach Boys through Janis Joplin, Elvis and Willie Nelson. They play small venues and private parties across the Puget Sound region and appear regularly at Hood Canal venues.", "website": "https://www.whiskeygigs.com/", "facebook": "https://www.facebook.com/theladydrinkswhiskey/", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "https://www.reverbnation.com/theladydrinkswhiskey", "conf": "High", "isEvent": false}, {"id": "the-mistaken", "name": "The Mistaken", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "the-shoemaker-brothers", "name": "The Shoemaker Brothers", "genre": "Americana / folk-rock / rockabilly", "home": "Originally Shelton & Mason County, WA; later based in Los Angeles, CA", "desc": "A band of four brothers \u2014 Samuel, Nathanael, Daniel and Gabriel Shoemaker \u2014 who grew up in Mason County and were classically trained on strings before forming the band in the mid-2000s. They play original folk and rockabilly-tinged rock, swapping instruments mid-song, and have toured nationally after relocating to Los Angeles. A Mason County homecoming appearance explains the sold-out Hoodstock billing.", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "https://www.allmusic.com/artist/shoemaker-brothers-mn0001580445", "conf": "High", "isEvent": false}, {"id": "union-city-council", "name": "Union City Council", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}, {"id": "zak-hyneman", "name": "Zak Hyneman", "genre": "", "home": "", "desc": "", "website": "", "facebook": "", "instagram": "", "tiktok": "", "youtube": "", "spotify": "", "other": "", "conf": "UNRESEARCHED", "isEvent": false}], "venues": [{"id": "1889-prime-steakhouse", "name": "1889 Prime Steakhouse", "address": "406 5th Ave SW", "city": "Olympia", "state": "WA", "zip": "98501", "phone": "(360) 628-8653", "website": "", "facebook": "", "instagram": "", "type": "Steakhouse", "lat": "47.043895", "lng": "-122.9056458", "about": "Upscale steakhouse in downtown Olympia.", "conf": "Medium"}, {"id": "2-margaritas-restaurant-union", "name": "2 Margaritas Restaurant (Union)", "address": "5121 WA-106", "city": "Union", "state": "WA", "zip": "98592", "phone": "(360) 898-2462", "website": "", "facebook": "", "instagram": "", "type": "Mexican restaurant & bar", "lat": "47.357155", "lng": "-123.0997216", "about": "Waterfront Mexican restaurant on Hood Canal. Monday open mic in the source data.", "conf": "Medium"}, {"id": "alderbrook-golf-and-yacht-club", "name": "Alderbrook Golf & Yacht Club", "address": "330 E Country Club Dr E", "city": "Union", "state": "WA", "zip": "98592", "phone": "(360) 898-2560", "website": "https://alderbrookgolfclub.com/", "facebook": "", "instagram": "", "type": "Private golf & yacht club (member/public dining)", "lat": "47.3378897", "lng": "-123.069976", "about": "Golf course and community club. On-site food & beverage venues include The Clubhouse Restaurant and The Pointe. NOT the same business as Alderbrook Resort & Spa (10 E Alderbrook Dr), which is a separate hotel down the hill.", "conf": "High"}, {"id": "el-sarape-shelton", "name": "El Sarape (Shelton)", "address": "318 W Railroad Ave", "city": "Shelton", "state": "WA", "zip": "98584", "phone": "(360) 426-4294", "website": "", "facebook": "", "instagram": "", "type": "Mexican restaurant & cantina", "lat": "47.2136492", "lng": "-123.1030222", "about": "Shelton restaurant with a large bar and game room; reviews mention live bands on Friday nights.", "conf": "Medium"}, {"id": "hood-canale", "name": "Hood Canal\u00e9", "address": "6871 WA-106, Ste B", "city": "Union", "state": "WA", "zip": "98592", "phone": "(360) 898-0300", "website": "https://www.hoodcanale.com/", "facebook": "", "instagram": "", "type": "Wine bar & wood-fired pizza restaurant with live music", "lat": "47.3478733", "lng": "-123.0732934", "about": "Waterfront wine bar and pizzeria in Union. Regional tourism listing describes open mic on Thursdays and bands on weekends \u2014 consistent with the Thursday open-mic pattern in the spreadsheet, and a reason to re-check the 8/12 Wednesday entry.", "conf": "High"}, {"id": "hook-and-fork", "name": "Hook & Fork", "address": "5101 WA-106", "city": "Union", "state": "WA", "zip": "98592", "phone": "(360) 898-3500", "website": "https://www.alderbrookresort.com/culinary/hook-fork", "facebook": "", "instagram": "", "type": "Waterfront seafood restaurant", "lat": "47.3576107", "lng": "-123.1002671", "about": "Wood-grill seafood restaurant at the Union waterfront.", "conf": "High"}, {"id": "kneeland-park", "name": "Kneeland Park", "address": "100 Turner Ave", "city": "Shelton", "state": "WA", "zip": "98584", "phone": "(360) 432-5194", "website": "https://www.sheltonwa.gov/government/departments/parks_and_recreation/city_parks_and_trails.php", "facebook": "", "instagram": "", "type": "Public city park with gazebo and small stage", "lat": "47.208638", "lng": "-123.101785", "about": "City of Shelton park. Reviews describe a covered area with picnic tables and a small stage \u2014 the likely setting for an outdoor summer concert.", "conf": "High"}, {"id": "lake-nahwatzel-resort-and-restaurant", "name": "Lake Nahwatzel Resort and Restaurant", "address": "12900 W Shelton Matlock Rd", "city": "Shelton", "state": "WA", "zip": "98584", "phone": "(360) 427-0100", "website": "https://lakenahwatzelresort.com/", "facebook": "", "instagram": "", "type": "Lakeside resort & restaurant", "lat": "47.2398248", "lng": "-123.3281252", "about": "Lakefront resort with restaurant and cabins; regular live music.", "conf": "High"}, {"id": "mcreavy-house-museum", "name": "McReavy House Museum", "address": "10 E 2nd St", "city": "Union", "state": "WA", "zip": "98592", "phone": "(360) 898-7714", "website": "http://mcreavyhouseofhoodcanal.weebly.com/", "facebook": "", "instagram": "", "type": "Historic house museum", "lat": "47.356697", "lng": "-123.1000853", "about": "Historic house museum in Union associated with the McReavy family, early settlers of Union City. A 2-3pm afternoon slot fits a museum program rather than a bar gig.", "conf": "High"}, {"id": "mike-s-beach-resort", "name": "Mike's Beach Resort", "address": "38470 US-101", "city": "Lilliwaup", "state": "WA", "zip": "98555", "phone": "(360) 490-4760", "website": "http://www.mikesbeachresort.com/", "facebook": "", "instagram": "", "type": "Waterfront resort with cabins & event space", "lat": "47.5705159", "lng": "-123.013396", "about": "Hood Canal resort; a guest review describes Saturday night \"chill and grill\" with live music, matching the 7-9pm Friday/Saturday slots in the data.", "conf": "High"}, {"id": "mosquito-fleet-winery", "name": "Mosquito Fleet Winery", "address": "21 NE Old Belfair Hwy", "city": "Belfair", "state": "WA", "zip": "98528", "phone": "(360) 710-8788", "website": "https://www.mosquitofleet.net/", "facebook": "", "instagram": "", "type": "Winery & tasting room", "lat": "47.4545081", "lng": "-122.827595", "about": "Small-batch winery and tasting room in Belfair with regular live music, typically evenings Thursday-Friday and afternoons on weekends \u2014 consistent with the 6-8pm and 3-5pm slots in the source data.", "conf": "High"}, {"id": "patches-hoodsport", "name": "Patches", "address": "24180 US-101, Ste C", "city": "Hoodsport", "state": "WA", "zip": "98548", "phone": "", "website": "", "facebook": "", "instagram": "", "type": "Coffee shop & art gallery", "lat": "47.4049012", "lng": "-123.1410607", "about": "Coffee shop and art gallery in Hoodsport showing Washington artists. Reviews note music events are planned.", "conf": "Medium"}, {"id": "robin-hood-village-resort", "name": "Robin Hood Village Resort", "address": "6790 E State Route 106", "city": "Union", "state": "WA", "zip": "98592", "phone": "(360) 898-2163", "website": "https://robinhoodvillageresort.com/", "facebook": "https://www.facebook.com/robinhoodvillageresort/", "instagram": "", "type": "Historic resort, restaurant & pub, event/festival venue", "lat": "", "lng": "", "about": "Resort built in 1934 by a Hollywood set designer for MGM's \"The Adventures of Robin Hood\". On-site Robin Hood Restaurant & Pub has hosted live music for decades. Hosts the Hoodstock festival.", "conf": "High"}, {"id": "sacred-waters-center-for-restoration-and-retreat", "name": "Sacred Waters Center for Restoration and Retreat", "address": "7362 WA-106", "city": "Union", "state": "WA", "zip": "98592", "phone": "(360) 898-2362", "website": "https://www.thesacredwaterscenter.org/", "facebook": "", "instagram": "", "type": "Retreat & wellness center", "lat": "47.3482115", "lng": "-123.0625718", "about": "Retreat and wellness center on the Union waterfront.", "conf": "Medium"}, {"id": "shelton-presbyterian-church", "name": "Shelton Presbyterian Church", "address": "1430 E Shelton Springs Rd", "city": "Shelton", "state": "WA", "zip": "98584", "phone": "(360) 432-8696", "website": "http://www.sheltonpres.org/", "facebook": "", "instagram": "", "type": "Church", "lat": "47.2454664", "lng": "-123.1347333", "about": "Congregation in Shelton; the sanctuary and meeting rooms host community events.", "conf": "High"}, {"id": "taylor-station-restaurant-and-lounge", "name": "Taylor Station Restaurant & Lounge", "address": "62 SE Lynch Rd", "city": "Shelton", "state": "WA", "zip": "98584", "phone": "(360) 426-8501", "website": "https://taylorstation.net/", "facebook": "", "instagram": "", "type": "American restaurant, lounge & bar with live music", "lat": "47.1422157", "lng": "-123.0940094", "about": "Restaurant and lounge off US-101 near Taylor Shellfish. Reviews cite extended weekend hours, live music and a covered outdoor patio \u2014 matching the Wednesday open mic and 8-11pm weekend band slots in the data.", "conf": "High"}, {"id": "the-bistro-at-lakeland-village", "name": "The Bistro at Lakeland Village", "address": "470 E Country Club Dr", "city": "Allyn", "state": "WA", "zip": "98524", "phone": "(360) 277-4137", "website": "", "facebook": "", "instagram": "", "type": "Bistro & restaurant at a golf community", "lat": "47.3842877", "lng": "-122.8435562", "about": "Restaurant at Lakeland Village in Allyn, with a pond-side patio.", "conf": "Medium"}, {"id": "the-pointe-at-alderbrook-golf-and-yacht-club", "name": "The Pointe at Alderbrook Golf & Yacht Club", "address": "330 E Country Club Dr E", "city": "Union", "state": "WA", "zip": "98592", "phone": "(360) 898-2560", "website": "https://alderbrookgolfclub.com/web/pages/views-from-the-pointe", "facebook": "", "instagram": "", "type": "Event/dining space within a golf & yacht club", "lat": "47.3378897", "lng": "-123.069976", "about": "Club website lists The Pointe as an on-site amenity alongside The Annex and the Wickiup.", "conf": "High"}, {"id": "the-salmon-center-hood-canal-salmon-enhancement-group", "name": "The Salmon Center (Hood Canal Salmon Enhancement Group)", "address": "600 NE Roessel Rd", "city": "Belfair", "state": "WA", "zip": "98528", "phone": "(360) 275-3575", "website": "https://www.pnwsalmoncenter.org/", "facebook": "", "instagram": "", "type": "Nonprofit environmental education center, farm & event barn", "lat": "47.44515", "lng": "-122.8371687", "about": "Home of the Hood Canal Salmon Enhancement Group. Trails, community garden, farm animals, dog park, and a barn available for public and private events.", "conf": "High"}, {"id": "union-square-deli", "name": "Union Square Deli", "address": "310 E Dalby Rd, Ste 100", "city": "Union", "state": "WA", "zip": "98592", "phone": "(360) 898-3354", "website": "http://www.unionsquaredeli.com/", "facebook": "", "instagram": "", "type": "Deli, cafe & pizzeria with small bar", "lat": "47.346332", "lng": "-123.0778976", "about": "Deli and pizza cafe with a dog-friendly outdoor patio. A review notes open mic and musical guests on select nights.", "conf": "High"}], "cities": ["Allyn", "Belfair", "Hoodsport", "Lilliwaup", "Olympia", "Shelton", "Union"]};
+const FEED_URL = '/events.json';
+let EV, AR, VE, aById, vById, sorted;
 
-const parse = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd); };
-const fmtTime = t => { if (!t) return ''; let [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return m ? `${h}:${pad(m)} ${ap}` : `${h} ${ap}`; };
-const longDate = d => parse(d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-const shortVenue = v => String(v || '').replace(/\s*\((Union|Shelton)\)$/, '');
-const cityOf = e => e.city || (D.V[e.vid] || {}).city || '';
+const DOW  = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DOWL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-function stub(e) {
-  const dt = parse(e.date);
-  return `<a class="stub" href="#artist-${esc(e.aid)}">
-    <div class="dt" style="background:${DAYCOL[dt.getDay()]}"><b>${DOW[dt.getDay()]}</b><span>${MON[dt.getMonth()]} ${dt.getDate()}</span></div>
-    <div class="info"><div><strong>${esc(e.artist)}</strong><small>${esc(shortVenue(e.venue))}${cityOf(e) ? ' · ' + esc(cityOf(e)) : ''}</small></div><span class="time">${esc(fmtTime(e.start))}</span></div>
-  </a>`;
+const d = iso => { const [y,m,dd]=iso.split('-').map(Number); return new Date(y,m-1,dd); };
+const key = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const addDays = (dt,n) => { const x=new Date(dt); x.setDate(x.getDate()+n); return x; };
+const TODAY = (()=>{ const n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); })();
+const TKEY = key(TODAY);
+
+function t12(hhmm){
+  if(!hhmm) return '';
+  let [h,m] = hhmm.split(':').map(Number);
+  const ap = h>=12 ? 'PM' : 'AM';
+  h = h%12 || 12;
+  return m ? `${h}:${String(m).padStart(2,'0')} ${ap}` : `${h} ${ap}`;
 }
-const stubs = list => list.length ? `<div class="list">${list.map(stub).join('')}</div>` : `<p class="empty">No shows listed yet.</p>`;
-
-function hero(title, sub, slim) {
-  $('hero').classList.toggle('slim', !!slim);
-  $('heroTitle').textContent = title;
-  // sub is plain text, or [number, first line, second line] for a big-number stat
-  if (Array.isArray(sub)) $('heroSub').innerHTML = `<span class="stat"><b>${esc(sub[0])}</b><span>${esc(sub[1])}<br>${esc(sub[2])}</span></span>`;
-  else $('heroSub').textContent = sub;
-  $('heroSub').hidden = !sub;
+function span(e){
+  if(!e.start) return 'Time not listed';
+  const a=t12(e.start), b=t12(e.end);
+  if(!b) return a;
+  const sameHalf = (Number(e.start.split(':')[0])>=12) === (Number(e.end.split(':')[0])>=12);
+  return sameHalf ? `${a.replace(/ [AP]M$/,'')} – ${b}` : `${a} – ${b}`;
 }
+const byTime = (a,b)=> a.date===b.date ? (a.start||'').localeCompare(b.start||'') : a.date.localeCompare(b.date);
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function home() {
-  hero('Hood Fjord Live', '');
-  const tonight = D.up.filter(e => e.date === today);
-  const lead = tonight[0] || D.up[0];
-  const rest = D.up.filter(e => e !== lead).slice(0, 8);
-  const label = tonight.length ? 'TONIGHT' : 'NEXT UP';
-  return `<h2 class="lead-h">Who’s playing, where, and when</h2><div class="split">
-    ${lead ? `<div class="tonight"><span class="stamp">${label}</span>
-      <p class="kicker">${esc(longDate(lead.date))} · ${esc(fmtTime(lead.start))}</p>
-      <h2>${esc(lead.artist)}</h2>
-      <p>${esc(shortVenue(lead.venue))}<br>${esc(cityOf(lead))}${cityOf(lead) ? ', WA' : ''}</p>
-      <a class="btn" href="#venue-${esc(lead.vid)}">Venue &amp; directions →</a>
-      ${tonight.length > 1 ? `<p style="margin:18px 0 0;font-size:16px">Also tonight: ${tonight.slice(1).map(e => `<a href="#artist-${esc(e.aid)}">${esc(e.artist)}</a>`).join(', ')}</p>` : ''}
-    </div>` : ''}
-    <div class="bill"><div class="sec-h"><h2>On the bill</h2><a href="#calendar">Full calendar →</a></div>${stubs(rest)}</div>
-  </div>${weekend()}`;
+function toggleMobileMenu(){
+  const m=document.getElementById('mobileMenu'), b=document.getElementById('menuBtn');
+  const on=!m.classList.contains('on');
+  m.classList.toggle('on',on);
+  b.setAttribute('aria-expanded',on?'true':'false');
+}
+function closeMobileMenu(){
+  const m=document.getElementById('mobileMenu'), b=document.getElementById('menuBtn');
+  if(m) m.classList.remove('on');
+  if(b) b.setAttribute('aria-expanded','false');
 }
 
-function weekend() {
-  const d = parse(today), dow = d.getDay();
-  const fri = new Date(d); fri.setDate(d.getDate() + (dow === 0 ? -2 : dow === 6 ? -1 : 5 - dow));
-  const sun = new Date(fri); sun.setDate(fri.getDate() + 2);
-  const iso = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
-  const list = D.up.filter(e => e.date >= iso(fri) && e.date <= iso(sun));
-  if (!list.length) return '';
-  return `<section class="weekend"><div class="sec-h"><h2>This weekend</h2><span style="color:var(--mute)">${esc(MON[fri.getMonth()] + ' ' + fri.getDate())} to ${esc(MON[sun.getMonth()] + ' ' + sun.getDate())}</span></div>${stubs(list)}</section>`;
+/* ---------------- home ---------------- */
+function initials(name){
+  const words=String(name||'').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).filter(Boolean);
+  return (words.slice(0,2).map(w=>w[0]).join('') || '♪').toUpperCase();
 }
-
-function monthGrid(list) {
-  const base = parse(today); const m = new Date(base.getFullYear(), base.getMonth() + mOff, 1);
-  const last = D.up.length ? parse(D.up[D.up.length - 1].date) : base;
-  const maxOff = (last.getFullYear() - base.getFullYear()) * 12 + last.getMonth() - base.getMonth();
-  const counts = {}; for (const e of list) counts[e.date] = (counts[e.date] || 0) + 1;
-  const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
-  let cells = '';
-  for (let i = 0; i < m.getDay(); i++) cells += '<div class="cell blank" aria-hidden="true"></div>';
-  for (let d = 1; d <= days; d++) {
-    const iso = `${m.getFullYear()}-${pad(m.getMonth() + 1)}-${pad(d)}`, n = counts[iso] || 0;
-    const cls = `cell${iso < today ? ' past' : ''}${iso === today ? ' today' : ''}`;
-    cells += n ? `<button type="button" class="${cls}" data-day="${iso}" aria-pressed="${pick === iso}" aria-label="${esc(longDate(iso))}, ${n} show${n > 1 ? 's' : ''}"><b>${d}</b><span class="n">${n}</span></button>`
-               : `<div class="${cls}"><b>${d}</b></div>`;
+function artistVisual(aid,name){
+  const a=aById && aById[aid];
+  const photo=a && (a.photo || a.image || a.photo_url);
+  return photo
+    ? `<span class="artist-thumb"><img src="${esc(photo)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc(initials(name))}'"></span>`
+    : `<span class="artist-thumb" aria-hidden="true">${esc(initials(name))}</span>`;
+}
+/* The Fri/Sat/Sun of THIS weekend.
+   The old version collected the next three weekend days starting today, so on a
+   Saturday it returned Sat, Sun and next Friday - pulling a show eight days out into
+   "This Weekend". Anchoring on the current weekend keeps the section meaning what it
+   says, and it shrinks correctly as the weekend passes. */
+function nextWeekendDates(){
+  const dow = TODAY.getDay();               // 0 Sun ... 6 Sat
+  const start = (dow === 0 || dow >= 5) ? 0 : 5 - dow;   // in it already, or days to Friday
+  const out = [];
+  for(let i = start; i < start + 3; i++){
+    const x = addDays(TODAY, i);
+    if([5,6,0].includes(x.getDay())) out.push(key(x));
   }
-  return `<div class="mhead"><button class="mnav" type="button" data-m="-1" aria-label="Previous month" ${mOff <= 0 ? 'disabled' : ''}>‹</button>
-    <h2>${esc(m.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }))}</h2>
-    <button class="mnav" type="button" data-m="1" aria-label="Next month" ${mOff >= maxOff ? 'disabled' : ''}>›</button></div>
-    <div class="month">${DOW.map(x => `<div class="dow">${x[0] + x.slice(1).toLowerCase()}</div>`).join('')}${cells}</div>
-    ${pick ? `<h2 class="day">${esc(longDate(pick))}</h2>${stubs(list.filter(e => e.date === pick))}` : '<p style="color:var(--mute);margin-top:16px">Pick a day with shows to see who is playing.</p>'}`;
-}
-
-function calendar() {
-  hero('Calendar', [D.up.length, 'upcoming shows', 'around the Hood Canal'], true);
-  const towns = ['All', ...new Set([...D.up.map(cityOf), town === 'All' ? '' : town].filter(Boolean))].sort((a, b) => a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b));
-  const ql = q.toLowerCase();
-  const list = D.up.filter(e => (town === 'All' || cityOf(e) === town) && (!ql || (e.artist + ' ' + e.venue).toLowerCase().includes(ql)));
-  let out = `<div class="filters">
-    <div class="ttabs" role="group" aria-label="Show town">${towns.map(t => `<button class="ttab" type="button" data-town="${esc(t)}" aria-pressed="${t === town}">${t === 'All' ? 'All towns' : esc(t)}</button>`).join('')}</div>
-    <div class="srow"><input id="q" type="search" placeholder="Search artist or venue" aria-label="Search artist or venue" value="${esc(q)}">
-    <div class="seg" role="group" aria-label="Calendar view"><button type="button" data-view="list" aria-pressed="${view === 'list'}">List</button><button type="button" data-view="month" aria-pressed="${view === 'month'}">Month</button></div></div>
-  </div>`;
-  if (view === 'month') return out + monthGrid(list);
-  if (!list.length) return out + `<p class="empty">No shows match. Try another town or search.</p>`;
-  let last = '';
-  for (const e of list) {
-    const m = e.date.slice(0, 7);
-    if (m !== last) { out += `${last ? '</div>' : ''}<h2 class="day">${parse(e.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h2><div class="list">`; last = m; }
-    out += stub(e);
-  }
-  return out + '</div>';
-}
-
-function venues() {
-  hero('Venues', [D.venues.length, 'places to hear live music', 'from Allyn to Lilliwaup'], true);
-  const vs = [...D.venues].sort((a, b) => (D.nextAt[b.id] ? 1 : 0) - (D.nextAt[a.id] ? 1 : 0) || a.name.localeCompare(b.name));
-  return `<div class="grid">${vs.map(v => {
-    const n = D.nextAt[v.id];
-    return `<a class="card" href="#venue-${esc(v.id)}"><div class="body">
-      <h3>${esc(v.name)}</h3><small>${esc([v.type, v.city].filter(Boolean).join(' · '))}</small>
-      <span class="next">${n ? 'Next: ' + esc(n.artist) + ', ' + esc(MON[parse(n.date).getMonth()] + ' ' + parse(n.date).getDate()) : 'No upcoming shows listed'}</span>
-    </div></a>`;
-  }).join('')}</div>`;
-}
-
-const fmtRange = (a, b) => {
-  if (!a) return '';
-  if (!b) return fmtTime(a);
-  const [s1, s2] = [fmtTime(a), fmtTime(b)];
-  return s1.slice(-2) === s2.slice(-2) ? `${s1.slice(0, -3)} – ${s2}` : `${s1} – ${s2}`;
-};
-function dayLabel(d) {
-  const t = parse(today), x = parse(d), diff = Math.round((x - t) / 864e5);
-  const pre = diff === 0 ? 'Tonight · ' : diff === 1 ? 'Tomorrow · ' : '';
-  return pre + longDate(d);
-}
-// One show row inside a panel: who on the left, a link to the other side (venue or act).
-function prow(e, linkVenue) {
-  const dt = parse(e.date);
-  const title = linkVenue ? esc(e.artist) : `<a href="#artist-${esc(e.aid)}">${esc(e.artist)}</a>`;
-  const where = D.V[e.vid] && linkVenue ? `<a href="#venue-${esc(e.vid)}">${esc(shortVenue(e.venue))}</a>` : esc(shortVenue(e.venue) || 'Venue not listed');
-  return `<div class="prow"><div class="dt" style="background:${DAYCOL[dt.getDay()]}"><b>${DOW[dt.getDay()]}</b><span>${MON[dt.getMonth()]} ${dt.getDate()}</span></div>
-    <div class="info"><div><strong>${title}</strong><small>${where}${cityOf(e) ? ', ' + esc(cityOf(e)) : ''}</small></div><span class="time">${esc(fmtRange(e.start, e.end))}</span></div></div>`;
-}
-function grouped(list, linkVenue, empty) {
-  if (!list.length) return `<p class="note">${empty}</p>`;
-  let out = '', last = '';
-  for (const e of list) { if (e.date !== last) { out += `<p class="dayh">${esc(dayLabel(e.date))}</p>`; last = e.date; } out += prow(e, linkVenue); }
   return out;
 }
-const linkRow = L => { const ok = L.filter(l => l[1] && /^(https?:\/\/|\/|tel:|mailto:)/.test(l[1]));
-  return ok.length ? `<div class="links">${ok.map(([k, u, key]) => `<a class="btn${key ? ' hot' : ''}" href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(k)}</a>`).join('')}</div>` : ''; };
-// YouTube field can hold several links. Videos show as thumbnails and only load the player when pressed.
-function ytParse(str) {
-  const videos = [], seen = {}; let channel = '';
-  String(str || '').split(/\s+/).filter(Boolean).forEach(u => {
-    const m = u.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);
-    if (m) { if (!seen[m[1]]) { seen[m[1]] = 1; videos.push(m[1]); } return; }
-    if (!channel && /^https?:\/\/(www\.|m\.)?youtube\.com\//i.test(u)) channel = u;
+/* The town bar used to be four fixed labels. Deriving it from the data means it stays
+   right as venues are added, and it now actually filters — Allyn, Hoodsport, Lilliwaup
+   and Olympia all have listings that four hardcoded names could not reach. */
+let TOWN = '';
+const inTown = e => !TOWN || e.city === TOWN;
+
+function buildTownStrip(){
+  const el = document.getElementById('townStrip');
+  if(!el) return;
+  const counts = {};
+  sorted.forEach(e=>{ if(e.city && e.date >= TKEY) counts[e.city] = (counts[e.city]||0)+1; });
+  const towns = Object.keys(counts).sort((a,b)=>counts[b]-counts[a] || a.localeCompare(b));
+  el.innerHTML =
+    `<button aria-pressed="${TOWN===''}" onclick="setTown('')">All areas</button>` +
+    towns.map(t=>`<button aria-pressed="${TOWN===t}" onclick="setTown('${esc(t)}')">${esc(t)}</button>`).join('');
+}
+/* Tapping the wordmark returns to the top of the home view. Reloading would throw away
+   the loaded feed and any town filter for no benefit, so the click is handled in page
+   and the href is left intact for middle-click and for crawlers. */
+function goHome(ev){
+  if(ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1)) return; // let the browser open a tab
+  if(ev) ev.preventDefault();
+  if(typeof closeMobileMenu === 'function') closeMobileMenu();
+  if(typeof closeSheet === 'function') closeSheet();
+  go('home');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------------- mailing list ----------------
+   Posted as text/plain deliberately: that makes it a "simple" cross-origin request, so
+   the browser skips the preflight check an Apps Script web app cannot answer. */
+const SUB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwmQqTrtG0SKqtFP8bBBPAu4AWrmVtcLER8XvOkhNyzqwUV24ETmyPapyDTcfcS5_-C/exec';   // paste the web app /exec URL here
+const SUB_OPENED = Date.now();
+
+function submitSignup(ev){
+  ev.preventDefault();
+  const email = document.getElementById('subEmail').value.trim();
+  const msg = document.getElementById('subMsg');
+  const btn = document.getElementById('subBtn');
+  const say = (t,cls)=>{ msg.textContent=t; msg.className='signup-msg '+(cls||''); };
+
+  if(!email || !/^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test(email)){
+    say('Please enter a valid email address.','bad'); return false;
+  }
+  if(!SUB_ENDPOINT){
+    say('Signup is not switched on yet. Email admin@hoodfjordlive.com and we will add you.','bad');
+    return false;
+  }
+
+  btn.disabled = true; say('Signing you up\u2026');
+  fetch(SUB_ENDPOINT, {
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify({
+      email: email,
+      honeypot: document.getElementById('subWebsite').value,
+      elapsed: Date.now() - SUB_OPENED,
+      source: 'homepage'
+    })
+  })
+  .then(r=>r.json())
+  .then(res=>{
+    btn.disabled = false;
+    say(res.message || 'Thanks \u2014 check your email.', res.ok ? 'ok' : 'bad');
+    if(res.ok) document.getElementById('subForm').reset();
+  })
+  .catch(()=>{
+    btn.disabled = false;
+    /* Never leave someone staring at a spinner. Give them a way through. */
+    say('Could not reach the signup service. Email admin@hoodfjordlive.com and we will add you.','bad');
   });
-  return { videos, first: channel || (videos[0] ? 'https://www.youtube.com/watch?v=' + videos[0] : '') };
-}
-const PLAY = '<svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.5 7.7c-.8-2.9-3.1-5.2-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4c-2.9.8-5.2 3.1-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3.1 5.2 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4c2.9-.8 5.2-3.1 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#ff0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>';
-
-function venue(id) {
-  const v = D.V[id];
-  if (!v) return `<p class="kind">Venue</p><h2 class="t" id="sheetTitle">Venue not listed</h2><p class="note"><b>The schedule didn’t name a venue for this show.</b> We haven’t guessed a location.</p>`;
-  const addr = [v.address, `${v.city || ''}${v.city && v.state ? ', ' : ''}${v.state || ''} ${v.zip || ''}`.trim()].filter(Boolean).join(', ');
-  const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.lat && v.lng ? v.lat + ',' + v.lng : v.name + ', ' + addr)}`;
-  return `<p class="kind">Venue</p><h2 class="t" id="sheetTitle">${esc(v.name)}</h2>${v.type ? `<p class="sub">${esc(v.type)}</p>` : ''}
-    ${addr ? `<p class="desc">${esc(addr)}</p>` : ''}${v.about ? `<p class="desc" style="color:var(--mute)">${esc(v.about)}</p>` : ''}
-    ${linkRow([['Directions', map, 1], ['Venue page', `/venue/${id}/`], ['Website', v.website], ['Facebook', v.facebook], ['Instagram', v.instagram], ['Call', v.phone ? 'tel:' + v.phone.replace(/[^0-9+]/g, '') : '']])}
-    ${v.phone ? `<p class="sub" style="margin-top:12px">${esc(v.phone)}</p>` : ''}
-    <h3 class="subh">Upcoming performances</h3>${grouped(D.up.filter(e => e.vid === id), false, `No further dates listed at ${esc(v.name)}.`)}`;
+  return false;
 }
 
-function artists() {
-  hero('Artists', [D.artists.filter(a => !a.isEvent).length, 'local and visiting performers', 'playing around the canal'], true);
-  const ql = q.toLowerCase();
-  const as = D.artists.filter(a => !a.isEvent && (!ql || (a.name + ' ' + a.genre + ' ' + a.home).toLowerCase().includes(ql)))
-    .sort((a, b) => (D.nextBy[b.id] ? 1 : 0) - (D.nextBy[a.id] ? 1 : 0) || (b.photo ? 1 : 0) - (a.photo ? 1 : 0) || a.name.localeCompare(b.name));
-  return `<div class="tools"><input id="q" type="search" placeholder="Search artists" aria-label="Search artists" value="${esc(q)}"></div>
-  ${as.length ? `<div class="grid">${as.map(card).join('')}</div>` : `<p class="empty">No artists match that search.</p>`}`;
+function setTown(t){
+  TOWN = (TOWN===t) ? '' : t;
+  buildTownStrip();
+  renderHome();
+  const s = document.getElementById('tonightSection');
+  if(s && s.scrollIntoView) s.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-function pic(a, i) {
-  if (a.photo) return `<img src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy">`;
-  const init = a.name.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-  return `<div class="mono" style="background:${MONOCOL[i % MONOCOL.length]}" aria-hidden="true">${esc(init)}</div>`;
-}
-function card(a, i) {
-  const n = D.nextBy[a.id];
-  return `<a class="card" href="#artist-${esc(a.id)}"><div class="pic">${pic(a, i)}</div><div class="body">
-    <h3>${esc(a.name)}</h3>${a.genre || a.home ? `<small>${esc([a.genre, a.home].filter(Boolean).join(' · '))}</small>` : ''}
-    <span class="next">${n ? 'Next: ' + esc(MON[parse(n.date).getMonth()] + ' ' + parse(n.date).getDate()) + ' at ' + esc(shortVenue(n.venue)) : ''}</span>
-  </div></a>`;
+function renderHome(){
+  document.getElementById('todayStamp').innerHTML =
+    `${DOWL[TODAY.getDay()]}<br>${MONS[TODAY.getMonth()]} ${TODAY.getDate()}, ${TODAY.getFullYear()}`;
+
+  const tonight = sorted.filter(e=>e.date===TKEY && inTown(e));
+  const head = document.getElementById('tonightHead');
+  const sub  = document.getElementById('tonightSub');
+  const body = document.getElementById('tonightBody');
+
+  if(tonight.length){
+    const towns = [...new Set(tonight.map(e=>e.city).filter(Boolean))];
+    head.textContent = `${tonight.length} show${tonight.length===1?'':'s'} tonight`;
+    sub.textContent = towns.length ? `Playing in ${towns.join(', ')}.` : 'Playing around Mason County.';
+    const nowMin = new Date().getHours()*60 + new Date().getMinutes();
+    body.innerHTML = '<div class="rail">' + tonight.map(e=>{
+      const endMin = e.end ? Number(e.end.split(':')[0])*60 + Number(e.end.split(':')[1]) : 1440;
+      const startMin = e.start ? Number(e.start.split(':')[0])*60 + Number(e.start.split(':')[1]) : 0;
+      const over = endMin < nowMin;
+      const live = !over && startMin <= nowMin;
+      const soon = !over && !live && startMin - nowMin <= 120;
+      const tag = live ? '<span class="tag">On now</span>'
+                : soon ? '<span class="tag">Starts soon</span>'
+                : (!e.vid ? '<span class="tag">Venue not listed</span>' : '');
+      return `<div class="stop${over?' past':''}">${eventCard(e, tag)}</div>`;
+    }).join('') + '</div>';
+  } else {
+    head.textContent = 'No shows listed tonight';
+    sub.textContent = 'Nothing in the calendar for tonight.';
+    const next = sorted.find(e=>e.date>TKEY);
+    body.innerHTML = next
+      ? `<div class="empty">Next up is <b>${esc(next.artist)}</b> on ${DOWL[d(next.date).getDay()]}, ${MONS[d(next.date).getMonth()]} ${d(next.date).getDate()} at ${esc(next.venue)}.</div>`
+      : `<div class="empty">The calendar has run out. <b>New listings are added from venue schedules.</b></div>`;
+  }
+
+  /* Today's shows are already the first thing on the page, so repeating them under
+     "This Weekend" just pads the homepage. The full weekend, today included, is still
+     on the calendar. */
+  const wkDates = nextWeekendDates();
+  const wkAhead = wkDates.filter(dt => dt > TKEY);
+  const wk = sorted.filter(e => wkAhead.includes(e.date) && inTown(e));
+
+  const wkSection = document.getElementById('weekendSection');
+  if(!wkAhead.length){
+    /* Sunday, or a Saturday with nothing left after today: nothing of the weekend is
+       still to come, so the heading would describe an empty idea. Hide it rather than
+       print "no shows", which reads as though the weekend were quiet. */
+    if(wkSection) wkSection.style.display = 'none';
+  } else {
+    if(wkSection) wkSection.style.display = '';
+    const h2 = wkSection && wkSection.querySelector('h2');
+    /* If today is part of the weekend, say so - otherwise leaving today out looks like
+       shows are missing. */
+    if(h2) h2.textContent = [5,6,0].includes(TODAY.getDay()) ? 'Rest of the weekend'
+                                                            : 'This Weekend';
+    document.getElementById('weekendBody').innerHTML = wk.length
+      ? weekendByDay(wk)
+      : `<div class="empty">${TOWN?`No weekend shows listed in <b>${esc(TOWN)}</b>. Tap <b>All areas</b> above.`:'No weekend shows are listed yet.'}</div>`;
+  }
+
+  const afterWeekend = sorted.filter(e=>e.date>TKEY && !wkDates.includes(e.date) && inTown(e));
+  const nextDays = [...new Set(afterWeekend.map(e=>e.date))].slice(0,5);
+  const upcoming = afterWeekend.filter(e=>nextDays.includes(e.date));
+  document.getElementById('upcomingBody').innerHTML = upcoming.length
+    ? groupByDay(upcoming)
+    : `<div class="empty">${TOWN?`Nothing more listed in <b>${esc(TOWN)}</b>. Tap <b>All areas</b> above.`:'No additional dates listed yet.'}</div>`;
+
+  stampFooter(DB.generated);
 }
 
-function artist(id) {
-  const shows = D.up.filter(e => e.aid === id);
-  const a = D.A[id] || (shows.length ? { name: shows[0].artist } : null);
-  if (!a) return `<h2 class="t" id="sheetTitle">Not found</h2><p class="note">That act isn’t in the listings.</p>`;
-  const yt = ytParse(a.youtube);
-  const bits = [a.genre, a.home].filter(Boolean).join(' · ');
-  return `<p class="kind">${a.isEvent ? 'Event listing' : 'Artist'}</p><h2 class="t" id="sheetTitle">${esc(a.name)}</h2>${bits ? `<p class="sub">${esc(bits)}</p>` : ''}
-    ${a.photo ? `<img class="photo" src="${esc(a.photo)}" alt="${esc(a.name)}">` : ''}
-    ${a.desc ? `<p class="desc">${esc(a.desc)}</p>` : ''}
-    ${linkRow([['Website', a.website, 1], ['Facebook', a.facebook], ['Instagram', a.instagram], ['TikTok', a.tiktok], ['YouTube', yt.first], ['Spotify', a.spotify], ['More', a.other]])}
-    ${yt.videos.length ? `<h3 class="subh">Watch</h3><div class="yt">${yt.videos.slice(0, 3).map(v => `<button type="button" class="ytb" data-yt="${esc(v)}" aria-label="Play a video of ${esc(a.name)}"><img src="https://i.ytimg.com/vi/${esc(v)}/hqdefault.jpg" alt="" loading="lazy">${PLAY}</button>`).join('')}</div>` : ''}
-    ${!a.isEvent && !a.desc && !yt.videos.length ? `<p class="note"><b>We’re still gathering details on this act.</b> We only publish links once we’re sure they belong to the right performer. Know them? Email admin@hoodfjordlive.com.</p>` : ''}
-    <h3 class="subh">Upcoming performances</h3>${grouped(shows, true, `No further dates listed for ${esc(a.name)}.`)}`;
+function eventCard(e, tag){
+  return `<button class="card" onclick="openArtist('${e.aid}')">
+    ${artistVisual(e.aid,e.artist)}
+    <span class="card-copy">
+      <span class="act">${esc(e.artist)}</span>
+      <span class="meta">${esc(e.venue)}${e.city?` · ${esc(e.city)}`:''}</span>
+      ${tag||''}
+    </span>
+    <span class="card-time">${esc(span(e))}</span>
+  </button>`;
 }
 
-function about() {
-  hero('Get listed', 'Free for artists and venues. No one is ranked above anyone else.', true);
-  return `<div class="prose">
-    <p>Hood Fjord Live is a free calendar of live music in Union, Shelton, Belfair and the rest of Mason County. Listings come from venue schedules and from the artists themselves.</p>
-    <h2>Artists</h2><p>Send your upcoming dates, a short description, your town and links to where people can hear you. A photo helps too.</p>
-    <h2>Venues</h2><p>Send your schedule however is easiest: an email, a spreadsheet, or a link we can check each week.</p>
-    <h2>Email us</h2><p class="mail">admin@hoodfjordlive.com</p>
-    <p><a class="btn hot" href="mailto:admin@hoodfjordlive.com?subject=Get%20listed">Open an email</a></p>
+/* ---------------- theme ---------------- */
+function applyThemeIcon(){
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const el = document.getElementById('themeIcon');
+  if(el) el.innerHTML = dark ? '&#9788;' : '&#9789;';   // sun when dark, moon when light
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', dark ? '#06151A' : '#F7F4EC');
+}
+function toggleTheme(){
+  const now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', now);
+  try{ localStorage.setItem('hfl-theme', now); }catch(e){}
+  applyThemeIcon();
+}
+applyThemeIcon();
+
+const isWeekend = dt => [5,6,0].includes(dt.getDay());
+
+/** "2026-09-07 14:59" -> "Sep 7, 2026 at 2:59 PM". Falls back to the raw string. */
+function prettyStamp(raw){
+  const m = String(raw||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+  if(!m) return String(raw||'');
+  const dt = new Date(+m[1], +m[2]-1, +m[3]);
+  let out = `${MONS[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
+  if(m[4] !== undefined){
+    let h = +m[4]; const ap = h>=12 ? 'PM' : 'AM';
+    h = h%12 || 12;
+    out += ` at ${h}:${m[5]} ${ap}`;
+  }
+  return out;
+}
+
+function stampFooter(raw){
+  const text = raw ? `Updated ${prettyStamp(raw)}` : '';
+  ['foot','foot2'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.textContent = text;
+  });
+}
+
+function groupByDay(list){
+  const days = [...new Set(list.map(e=>e.date))];
+  const tomorrow = key(addDays(TODAY,1));
+  return days.map(dt=>{
+    const dd = d(dt);
+    const wk = isWeekend(dd);
+    let lead = '';
+    if(dt===TKEY) lead = 'Tonight &middot; ';
+    else if(dt===tomorrow) lead = 'Tomorrow &middot; ';
+    return `<div class="daygroup${wk?' wknd':''}">
+      <div class="dayhead${wk?' wknd':''}">
+        <span>${lead}${DOWL[dd.getDay()]}, ${MON[dd.getMonth()]} ${dd.getDate()}</span>
+        ${wk?'<span class="wtag">Weekend</span>':''}
+      </div>
+      ${list.filter(e=>e.date===dt).map(rowHTML).join('')}
+    </div>`;
+  }).join('');
+}
+
+
+function weekendByDay(list){
+  const days = [...new Set(list.map(e=>e.date))];
+  return days.map(dt=>{
+    const dd = d(dt);
+    const events = list.filter(e=>e.date===dt);
+    return `<div class="daygroup weekend-day">
+      <div class="weekend-dayhead">
+        <span class="weekend-dow">${DOWL[dd.getDay()]}</span>
+        <span class="weekend-date">${MONS[dd.getMonth()]} ${dd.getDate()}</span>
+      </div>
+      <div class="weekend-events">
+        ${events.map(weekendRowHTML).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function weekendRowHTML(e){
+  return `<div class="weekend-row">
+    <div class="weekend-copy">
+      <button class="weekend-act" onclick="openArtist('${e.aid}')">${esc(e.artist)}</button>
+      <div class="weekend-meta">
+        <button onclick="openVenue('${e.vid}')">${esc(e.venue)}</button>${e.city?` · ${esc(e.city)}`:''}
+      </div>
+    </div>
+    <div class="weekend-time">${esc(span(e))}</div>
   </div>`;
 }
 
-function notFound() { hero('Not found', 'That page isn’t in the listings.', true); return `<p><a class="btn" href="#">Back to tonight</a></p>`; }
+function rowHTML(e){
+  const dd = d(e.date);
+  return `<div class="row">
+    <div class="when">${DOW[dd.getDay()]}<b>${dd.getDate()}</b></div>
+    <div class="body">
+      <button class="act" style="text-align:left" onclick="openArtist('${e.aid}')">${esc(e.artist)}</button>
+      <div class="meta">
+        <button onclick="openVenue('${e.vid}')" style="text-decoration:underline;text-underline-offset:2px;text-align:left">${esc(e.venue)}</button>${e.city?`, ${esc(e.city)}`:''}
+      </div>
+    </div>
+    <div class="time">${esc(span(e))}</div>
+  </div>`;
+}
 
-let baseHash = '', pageDrawn = false, inSite = false;
-function openPanel(html) {
-  $('sheetBody').innerHTML = html;
-  const was = !$('sheet').hidden;
-  $('scrim').hidden = false; $('sheet').hidden = false; $('sheet').scrollTop = 0;
-  document.body.style.overflow = 'hidden';
-  if (!was) $('sheetX').focus();
-  solid();
+/* ---------------- calendar ---------------- */
+let mode='month', cursor=null, selDay=null;
+const F = {artist:'',venue:'',city:''};
+
+function filtered(){
+  return sorted.filter(e =>
+    (!F.artist || e.aid===F.artist) &&
+    (!F.venue  || e.vid===F.venue) &&
+    (!F.city   || e.city===F.city));
 }
-function closePanel() {
-  if ($('sheet').hidden) return;
-  $('scrim').hidden = true; $('sheet').hidden = true; document.body.style.overflow = '';
-  solid();
+function buildFilters(){
+  const used = id => EV.some(e=>e.aid===id||e.vid===id);
+  document.getElementById('fArtist').innerHTML = '<option value="">All artists</option>' +
+    AR.filter(a=>used(a.id)).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  document.getElementById('fVenue').innerHTML = '<option value="">All venues</option>' +
+    VE.filter(v=>used(v.id)).map(v=>`<option value="${v.id}">${esc(v.name)}</option>`).join('');
+  document.getElementById('fCity').innerHTML = '<option value="">All towns</option>' +
+    DB.cities.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  ['fArtist','fVenue','fCity'].forEach((id,i)=>{
+    document.getElementById(id).onchange = ev=>{
+      F[['artist','venue','city'][i]] = ev.target.value; selDay=null; renderCal();
+    };
+  });
 }
-const bar = document.querySelector('.top');
-const setBar = () => document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px');
-new ResizeObserver(setBar).observe(bar); setBar();
-const solid = () => bar.classList.toggle('solid', scrollY > 24 || !$('sheet').hidden);
-addEventListener('scroll', solid, { passive: true });
-function dismiss() { if (inSite) history.back(); else location.hash = baseHash; }
-function render() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  let html, nav = 'home';
-  if (!h) html = home();
-  else if (h === 'calendar') { html = calendar(); nav = h; }
-  else if (h === 'venues') { html = venues(); nav = h; }
-  else if (h === 'artists') { html = artists(); nav = h; }
-  else if (h === 'about') { html = about(); nav = h; }
-  else if (h.startsWith('venue-') || h.startsWith('artist-')) {
-    openPanel(h.startsWith('venue-') ? venue(h.slice(6)) : artist(h.slice(7)));
-    if (pageDrawn) return;
-    html = home(); baseHash = ''; pageDrawn = true; document.body.classList.add('home');   // opened from a shared link: put the home page underneath
-    $('view').innerHTML = html; $('towns').hidden = false;
-    document.querySelectorAll('[data-nav]').forEach(x => x.dataset.nav === 'home' ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+function clearFilters(){
+  F.artist=F.venue=F.city='';
+  fArtist.value=fVenue.value=fCity.value=''; selDay=null; renderCal();
+}
+function setMode(m){
+  mode=m;
+  segMonth.setAttribute('aria-selected', m==='month');
+  segList.setAttribute('aria-selected', m==='list');
+  monthView.classList.toggle('hide', m!=='month');
+  listView.classList.toggle('hide', m!=='list');
+  renderCal();
+}
+function shiftMonth(n){ cursor=new Date(cursor.getFullYear(),cursor.getMonth()+n,1); selDay=null; renderCal(); }
+
+function renderCal(){
+  const list = filtered();
+  const on = F.artist||F.venue||F.city;
+  fCount.textContent = `${list.length} event${list.length===1?'':'s'}${on?' match':''}`;
+  fClear.classList.toggle('hide', !on);
+
+  if(mode==='list'){
+    const up = list.filter(e=>e.date>=TKEY);
+    listView.innerHTML = up.length ? groupByDay(up)
+      : (list.length ? `<div class="empty" style="margin-top:18px">Every matching date has already passed. <b>Switch to Month view</b> to look back.</div>`
+                     : `<div class="empty" style="margin-top:18px">No events match those filters. <b>Clear them</b> to see everything.</div>`);
     return;
   }
-  else html = notFound();
-  closePanel(); baseHash = h; pageDrawn = true;
-  document.body.classList.toggle('home', nav === 'home' && !h);
-  $('view').innerHTML = html;
-  document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('towns').hidden = nav !== 'home';
+
+  const y=cursor.getFullYear(), m=cursor.getMonth();
+  monthLabel.textContent = `${MON[m]} ${y}`;
+  const counts = {};
+  list.forEach(e=>counts[e.date]=(counts[e.date]||0)+1);
+  const first = new Date(y,m,1), start = addDays(first,-first.getDay());
+  const all = EV.map(e=>e.date).sort();
+  prevM.disabled = key(new Date(y,m,1)) <= all[0].slice(0,8)+'01';
+  nextM.disabled = `${y}-${String(m+1).padStart(2,'0')}` >= all[all.length-1].slice(0,7);
+
+  let html='';
+  for(let i=0;i<42;i++){
+    const dt=addDays(start,i), k=key(dt), n=counts[k]||0;
+    if(i>=35 && dt.getMonth()!==m) break;
+    const cls=['cell'];
+    if(dt.getMonth()!==m) cls.push('out');
+    if(n) cls.push('has');
+    if(k===TKEY) cls.push('today');
+    if(k===selDay) cls.push('sel');
+    const pips = n ? `<div class="pips">${'<i class="pip"></i>'.repeat(Math.min(n,3))}</div>` : '<div class="pips"></div>';
+    html += n
+      ? `<button class="${cls.join(' ')}" onclick="pickDay('${k}')" aria-label="${n} events on ${MON[dt.getMonth()]} ${dt.getDate()}">${dt.getDate()}${pips}</button>`
+      : `<div class="${cls.join(' ')}">${dt.getDate()}<div class="pips"></div></div>`;
+  }
+  grid.innerHTML = html;
+
+  const dayList = selDay ? list.filter(e=>e.date===selDay) : [];
+  dayDetail.innerHTML = selDay
+    ? (dayList.length ? groupByDay(dayList) : '')
+    : `<div class="empty" style="margin-top:20px">Tap a highlighted date to see what's playing.</div>`;
+}
+function pickDay(k){ selDay = (selDay===k? null : k); renderCal();
+  if(selDay) setTimeout(()=>dayDetail.scrollIntoView?.({behavior:"smooth",block:"nearest"}),60); }
+
+/* ---------------- sheets ---------------- */
+let lastFocus=null;
+function openSheet(html){
+  lastFocus=document.activeElement;
+  sheetBody.innerHTML=html; scrim.classList.add('on'); sheet.classList.add('on');
+  sheet.scrollTop=0; document.body.style.overflow='hidden';
+  sheet.querySelector('.close')?.focus?.();
+}
+function closeSheet(){
+  scrim.classList.remove('on'); sheet.classList.remove('on');
+  document.body.style.overflow=''; lastFocus?.focus?.();
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+
+function linkRow(links){
+  const out = links.filter(l=>l.url && /^(https?:\/\/|\/|tel:|mailto:)/.test(l.url))
+    .map(l=>{
+      const external = /^https?:\/\//.test(l.url);
+      const tgt = external ? ' target="_blank" rel="noopener"' : '';
+      return `<a href="${esc(l.url)}"${tgt}${l.key?' class="key"':''}>${esc(l.label)}</a>`;
+    });
+  return out.length ? `<div class="links">${out.join('')}</div>` : '';
+}
+function showsFor(pred, emptyMsg){
+  const up = sorted.filter(e=>pred(e) && e.date>=TKEY);
+  if(!up.length) return `<div class="empty" style="margin-top:14px">${emptyMsg}</div>`;
+  return groupByDay(up);
 }
 
-$('view').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-town]');
-  if (b) { town = b.dataset.town; pick = ''; render(); return; }
-  const v = ev.target.closest('[data-view]'); if (v) { view = v.dataset.view; render(); return; }
-  const m = ev.target.closest('[data-m]'); if (m && !m.disabled) { mOff += Number(m.dataset.m); pick = ''; render(); return; }
-  const d = ev.target.closest('[data-day]'); if (d) { pick = pick === d.dataset.day ? '' : d.dataset.day; render(); }
-});
-$('heroTowns').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-town]'); if (!b) return;
-  ev.preventDefault(); town = b.dataset.town; q = ''; view = 'list'; pick = '';
-  if (location.hash === '#calendar') render(); else location.hash = 'calendar';
-});
-$('townLinks').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-town]');
-  if (b) { town = b.dataset.town; q = ''; if (location.hash === '#calendar') render(); else location.hash = 'calendar'; }
-});
-$('view').addEventListener('input', ev => {
-  if (ev.target.id !== 'q') return;
-  q = ev.target.value; const pos = ev.target.selectionStart;
-  render(); const i = $('q'); if (i) { i.focus(); i.setSelectionRange(pos, pos); }
-});
-let lastRoute = location.hash;
-addEventListener('hashchange', () => {
-  const base = h => h.replace(/-.*/, '');
-  if (base(location.hash) !== base(lastRoute)) { q = ''; pick = ''; }
-  const detail = h => /^#(venue|artist)-/.test(h);
-  const wasDetail = detail(lastRoute), isDetail = detail(location.hash);
-  inSite = isDetail ? (wasDetail ? inSite : true) : false;
-  lastRoute = location.hash; render();
-  if (!isDetail && !wasDetail) scrollTo(0, 0);
-});
-$('scrim').addEventListener('click', dismiss);
-$('sheetX').addEventListener('click', dismiss);
-addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('sheet').hidden) dismiss(); });
-$('sheetBody').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-yt]'); if (!b) return;
+/* YouTube: the youtube field can hold several links (one per line). Videos show as
+   thumbnails that only load YouTube's player when pressed; a channel link stays a button. */
+function ytParse(str){
+  const videos = [], seen = {};
+  let channel = '';
+  String(str||'').split(/\s+/).filter(Boolean).forEach(u=>{
+    const m = u.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);
+    if(m){ if(!seen[m[1]]){ seen[m[1]]=1; videos.push(m[1]); } return; }
+    if(!channel && /^https?:\/\/(www\.|m\.)?youtube\.com\//i.test(u)) channel = u;
+  });
+  return {videos, channel, first: channel || (videos[0] ? 'https://www.youtube.com/watch?v='+videos[0] : '')};
+}
+function ytBlock(yt, name){
+  if(!yt.videos.length) return '';
+  return `<div class="subhead">Watch</div><div class="yt-grid">` + yt.videos.slice(0,3).map(id=>
+    `<button type="button" class="yt-lite" onclick="ytPlay(this,'${id}')" aria-label="Play a video of ${esc(name)} on YouTube">
+      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7c-.8-2.9-3.1-5.2-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4c-2.9.8-5.2 3.1-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3.1 5.2 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4c2.9-.8 5.2-3.1 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#ff0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
+    </button>`).join('') + `</div>`;
+}
+function ytPlay(btn, id){
   const f = document.createElement('iframe');
-  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
-  f.title = b.getAttribute('aria-label').replace(/^Play /, ''); f.className = 'ytf';
-  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-  b.replaceWith(f);
-});
-
-// The live site reads its own feed. The test site (any other address) reads the same
-// feed straight from GitHub, so previews always show the current listings.
-const LIVE = /(^|\.)hoodfjordlive\.com$/.test(location.hostname);
-const FEED = LIVE ? '/events.json' : 'https://raw.githubusercontent.com/kpdiscount/hoodfjordlive/main/events.json';
-fetch(FEED + '?t=' + Date.now(), { cache: 'no-store' })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .catch(() => fetch('/events.json?t=' + Date.now()).then(r => r.json()))
-  .then(data => {
-  D = data;
-  D.V = Object.fromEntries(D.venues.map(v => [v.id, v]));
-  D.A = Object.fromEntries(D.artists.map(a => [a.id, a]));
-  D.up = D.events.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
-  D.nextAt = {}; D.nextBy = {};
-  for (const e of D.up) { D.nextAt[e.vid] ??= e; D.nextBy[e.aid] ??= e; }
-  const towns = [...new Set(D.up.map(cityOf).filter(Boolean))].sort();
-  $('townLinks').innerHTML = towns.map(t => `<button class="chip" type="button" data-town="${esc(t)}">${esc(t)}</button>`).join('');
-  $('fine').textContent = `Hood Fjord Live · Union, Washington · admin@hoodfjordlive.com · Listings updated ${D.generated}`;
-  render();
-}).catch(() => { $('view').innerHTML = '<p class="empty">The listings could not be loaded.</p>'; });
-
-/* Mailing list. Posted as text/plain on purpose: that keeps it a "simple" cross-origin
-   request, so the browser skips the preflight check an Apps Script web app cannot answer. */
-const SUB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwmQqTrtG0SKqtFP8bBBPAu4AWrmVtcLER8XvOkhNyzqwUV24ETmyPapyDTcfcS5_-C/exec';
-const SUB_OPENED = Date.now();
-$('subForm').addEventListener('submit', ev => {
-  ev.preventDefault();
-  const email = $('subEmail').value.trim(), msg = $('subMsg'), btn = $('subBtn');
-  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + (c || ''); };
-  if (!/^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test(email)) { say('Please enter a valid email address.', 'bad'); return; }
-  btn.disabled = true; say('Signing you up…');
-  fetch(SUB_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ email, honeypot: $('subWebsite').value, elapsed: Date.now() - SUB_OPENED, source: 'homepage' }) })
-    .then(r => r.json())
-    .then(res => { btn.disabled = false; say(res.message || 'Thanks, check your email.', res.ok ? 'ok' : 'bad'); if (res.ok) $('subForm').reset(); })
-    .catch(() => { btn.disabled = false; say('Could not reach the signup service. Email admin@hoodfjordlive.com and we will add you.', 'bad'); });
-});
+  f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+  f.title = btn.getAttribute('aria-label').replace(/^Play /,'');
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.className = 'yt-frame';
+  btn.replaceWith(f);
+  f.focus();
 }
+
+function openArtist(id){
+  const a = aById[id]; if(!a) return;
+  const mine = e=>e.aid===id;
+  const isEv = a.isEvent;
+  let head = `<div class="kind">${isEv?'Event listing':'Artist'}</div><h2 id="sheetTitle">${esc(a.name)}</h2>`;
+  const bits = [a.genre, a.home].filter(Boolean);
+  if(bits.length) head += `<div class="sub">${esc(bits.join('  ·  '))}</div>`;
+  let body = a.photo ? `<img class="profile-photo" src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy">` : '';
+  body += a.desc ? `<div class="desc">${esc(a.desc)}</div>` : '';
+  const yt = ytParse(a.youtube);
+  body += linkRow([
+    {label:'Website',url:a.website,key:true},{label:'Facebook',url:a.facebook},
+    {label:'Instagram',url:a.instagram},{label:'TikTok',url:a.tiktok},
+    {label:'YouTube',url:yt.first},{label:'Spotify',url:a.spotify},{label:'More',url:a.other}]);
+  body += ytBlock(yt, a.name);
+  if(!isEv && !a.desc && !yt.videos.length){
+    body += `<div class="gap"><b>We're still gathering details on this act.</b> No verified genre,
+      description or links yet &mdash; we only publish links once we're confident they belong to the
+      right performer. Know them? Tell the venue and we'll add it.</div>`;
+  }
+  if(!isEv && a.instagram && !/^https?:/.test(a.instagram)){
+    body += `<div class="gap">Instagram handle listed as <b>${esc(a.instagram)}</b>, pending confirmation.</div>`;
+  }
+  body += `<div class="subhead">Upcoming performances</div>` +
+    showsFor(mine, `No further dates listed. <b>${esc(a.name)}</b> appears
+      ${EV.filter(mine).length} time${EV.filter(mine).length===1?'':'s'} in this calendar.`);
+  openSheet(head+body);
+}
+
+function openVenue(id){
+  const v = vById[id];
+  if(!v){
+    openSheet(`<div class="kind">Venue</div><h2 id="sheetTitle">Venue not listed</h2>
+      <div class="gap"><b>The source schedule didn't name a venue for this show.</b>
+      It was published as sold out. We haven't guessed a location.</div>`);
+    return;
+  }
+  const addr = [v.address, `${v.city}, ${v.state} ${v.zip}`.trim()].filter(Boolean).join(', ');
+  const q = encodeURIComponent(`${v.name}, ${addr}`);
+  let head = `<div class="kind">Venue</div><h2 id="sheetTitle">${esc(v.name)}</h2>`;
+  if(v.type) head += `<div class="sub">${esc(v.type)}</div>`;
+  let body = `<div class="desc">${esc(addr)}</div>`;
+  if(v.about) body += `<div class="desc" style="font-size:15.5px;color:var(--mist)">${esc(v.about)}</div>`;
+  // The sheet stays — it answers "where is this" without leaving the calendar. The
+  // venue page is the shareable, indexable version, so it gets its own way in.
+  body += linkRow([
+    {label:'Directions',url:`https://www.google.com/maps/search/?api=1&query=${q}`,key:true},
+    {label:'Venue page',url:`/venue/${id}/`},
+    {label:'Website',url:v.website},{label:'Facebook',url:v.facebook},
+    {label:'Instagram',url:v.instagram},
+    {label:'Call',url:v.phone?`tel:${v.phone.replace(/[^0-9+]/g,'')}`:''}]);
+  if(v.phone) body += `<div class="sub" style="margin-top:12px">${esc(v.phone)}</div>`;
+  body += `<div class="subhead">Upcoming performances</div>` +
+    showsFor(e=>e.vid===id, `No further dates listed at ${esc(v.name)}.`);
+  openSheet(head+body);
+}
+
+/* ---------------- nav ---------------- */
+function go(v){
+  const h = v==='home';
+  document.getElementById('home').classList.toggle('hide',!h);
+  document.getElementById('cal').classList.toggle('hide',h);
+  tabHome.setAttribute('aria-selected',h); tabCal.setAttribute('aria-selected',!h);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function hydrate(){
+  EV = DB.events; AR = DB.artists; VE = DB.venues;
+  aById = Object.fromEntries(AR.map(a=>[a.id,a]));
+  vById = Object.fromEntries(VE.map(v=>[v.id,v]));
+  sorted = [...EV].sort(byTime);
+  const anchor = sorted.find(e=>e.date>=TKEY) || sorted[0];
+  if(anchor) cursor = new Date(d(anchor.date).getFullYear(), d(anchor.date).getMonth(), 1);
+  renderHome(); buildTownStrip(); buildFilters(); renderCal();
+}
+hydrate();
+
+// Background refresh from the published feed.
+// Failure is silent by design: the snapshot is already on screen, so a dead network,
+// a bad deploy or a slow connection means slightly stale data rather than a broken
+// page. This is the reason the snapshot is still inlined at all.
+(function refresh(){
+  if(!FEED_URL || FEED_URL.slice(0,2) === '__') return;
+  // Old or restricted browsers may lack either API. The snapshot is already rendered,
+  // so the correct behaviour is simply to stop, never to throw.
+  if(typeof fetch !== 'function') return;
+  let ctrl = null, bail = null;
+  try{ ctrl = new AbortController(); bail = setTimeout(()=>ctrl.abort(), 6000); }catch(e){ ctrl = null; }
+  const opts = {cache:'no-store'};
+  if(ctrl) opts.signal = ctrl.signal;
+  fetch(FEED_URL + (FEED_URL.indexOf('?')<0?'?':'&') + 't=' + Date.now(), opts)
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(fresh => {
+      if(bail) clearTimeout(bail);
+      if(!fresh || !Array.isArray(fresh.events) || !fresh.events.length) return;
+      // Compare EVERYTHING that renders, not just the events.
+      // An event id is derived from date + artist + venue, so a corrected time keeps the
+      // same id; and artist bios, genres and links live in a separate array entirely, so
+      // comparing events alone would leave an updated artist page invisible forever.
+      const sig = obj => JSON.stringify([obj.events, obj.artists, obj.venues]);
+      const same = sig(fresh) === sig(DB);
+      if(same){ stamp(fresh); return; }
+      const onCal = !document.getElementById('cal').classList.contains('hide');
+      const keepMode = mode, keepDay = selDay, keepF = {artist:F.artist,venue:F.venue,city:F.city};
+      DB = fresh;
+      hydrate();
+      F.artist=keepF.artist; F.venue=keepF.venue; F.city=keepF.city;
+      fArtist.value=F.artist; fVenue.value=F.venue; fCity.value=F.city;
+      selDay = keepDay;
+      setMode(keepMode);
+      if(onCal) go('cal');
+      stamp(fresh);
+    })
+    .catch(()=>{ if(bail) clearTimeout(bail); });
+
+  function stamp(fresh){
+    if(fresh && fresh.generated) stampFooter(fresh.generated);
+  }
+})();
 </script>
 </body>
 </html>

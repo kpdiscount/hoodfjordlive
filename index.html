@@ -58,20 +58,20 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--teal);outline-o
 .htitle{align-self:flex-start;display:flex;flex-direction:column}
 .hero:not(.slim)::after{background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 26%,rgba(6,18,34,0) 74%,rgba(6,18,34,.45) 90%,#0A1F38 100%)}
 .hero:not(.slim)>img{top:calc(var(--h0) * -.18);height:calc(var(--h0) * 1.18)}
-.hero:not(.slim) .wrap{min-height:calc(var(--h0) * .68 + 60px)}
+.hero:not(.slim) .wrap{min-height:calc(var(--h0) * .68 + 40px)}
 .hero.slim::after{background:linear-gradient(180deg,rgba(6,18,34,.45) 0%,rgba(6,18,34,0) 30%,rgba(6,18,34,0) 64%,rgba(6,18,34,.55) 82%,#0A1F38 100%)}
 .hero.slim h1{font-size:clamp(40px,6vw,72px)}
 .htowns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:14px;font-weight:600;font-size:clamp(18px,2.2vw,24px);letter-spacing:.02em;text-shadow:0 1px 10px rgba(5,15,30,.95)}
 .htowns a{text-decoration:none;padding:6px 0;min-height:44px;display:inline-flex;align-items:center}.htowns a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:6px}
 .htowns span{color:var(--teal);opacity:.8}.hero.slim .htowns{display:none}
-.lead-h{font-size:clamp(30px,4.2vw,44px);margin:8px 0 28px}
+.lead-h{font-size:clamp(30px,4.2vw,44px);margin:-28px 0 28px;position:relative}
 </style>
 <section class="hero" id="hero">
 <img src="aurora.webp" alt="Northern lights over the snowy Olympic Mountains and the still water of the Hood Canal at night">
 <div class="wrap">
 <div class="htitle">
 <h1 id="heroTitle">Hood Fjord Live</h1>
-<nav class="htowns" id="heroTowns" aria-label="Shows by town"><a href="#calendar" data-town="Union">Union</a><span aria-hidden="true">|</span><a href="#calendar" data-town="Shelton">Shelton</a><span aria-hidden="true">|</span><a href="#calendar" data-town="Belfair">Belfair</a></nav>
+<nav class="htowns" id="heroTowns" aria-label="Shows by town"><a href="#calendar" data-town="Union">Union</a><span aria-hidden="true">|</span><a href="#calendar" data-town="Shelton">Shelton</a><span aria-hidden="true">|</span><a href="#calendar" data-town="Allyn">Allyn</a></nav>
 </div>
 <p id="heroSub"></p>
 </div>

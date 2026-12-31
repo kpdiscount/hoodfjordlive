@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 16:29",
+ "generated": "2026-12-30 18:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -4695,6 +4695,18 @@
    "notes": ""
   },
   {
+   "id": "evt_eab01b0edc44",
+   "date": "2027-02-19",
+   "start": "18:00",
+   "end": "21:00",
+   "aid": "sammy-steele",
+   "artist": "Sammy Steele",
+   "vid": "el-sarape-shelton",
+   "venue": "El Sarape (Shelton)",
+   "city": "Shelton",
+   "notes": "Shelton"
+  },
+  {
    "id": "evt_7bc783716cac",
    "date": "2027-02-20",
    "start": "17:00",
@@ -4791,6 +4803,18 @@
    "notes": ""
   },
   {
+   "id": "evt_753aecdaee3d",
+   "date": "2027-03-05",
+   "start": "18:00",
+   "end": "21:00",
+   "aid": "katie-wade",
+   "artist": "Katie Wade",
+   "vid": "el-sarape-shelton",
+   "venue": "El Sarape (Shelton)",
+   "city": "Shelton",
+   "notes": "Shelton"
+  },
+  {
    "id": "evt_2ce16d2580db",
    "date": "2027-03-11",
    "start": "18:00",
@@ -4833,6 +4857,18 @@
    "end": "21:00",
    "aid": "joel-gibson-jr",
    "artist": "Joel Gibson Jr.",
+   "vid": "el-sarape-shelton",
+   "venue": "El Sarape (Shelton)",
+   "city": "Shelton",
+   "notes": "Shelton"
+  },
+  {
+   "id": "evt_f3744749568d",
+   "date": "2027-04-09",
+   "start": "18:00",
+   "end": "21:00",
+   "aid": "joel-underwood",
+   "artist": "Joel Underwood",
    "vid": "el-sarape-shelton",
    "venue": "El Sarape (Shelton)",
    "city": "Shelton",
@@ -7903,6 +7939,23 @@
   {
    "id": "karl-penn",
    "name": "Karl Penn",
+   "genre": "",
+   "home": "",
+   "desc": "",
+   "website": "",
+   "facebook": "",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": "",
+   "spotify": "",
+   "other": "",
+   "conf": "Unverified",
+   "photo": "",
+   "isEvent": false
+  },
+  {
+   "id": "joel-underwood",
+   "name": "Joel Underwood",
    "genre": "",
    "home": "",
    "desc": "",

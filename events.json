@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 23:29",
+ "generated": "2027-01-01 11:29",
  "source": "Tidewater master sheet",
  "events": [
   {
@@ -4371,6 +4371,18 @@
    "notes": "Venue not listed in source"
   },
   {
+   "id": "evt_dcb0f1ea6057",
+   "date": "2027-01-17",
+   "start": "14:00",
+   "end": "17:00",
+   "aid": "open-mic",
+   "artist": "Open Mic",
+   "vid": "union-square-deli",
+   "venue": "Union Square Deli",
+   "city": "Union",
+   "notes": ""
+  },
+  {
    "id": "evt_64bc004fd4fc",
    "date": "2027-01-18",
    "start": "18:00",
@@ -4647,6 +4659,18 @@
    "notes": "Shelton"
   },
   {
+   "id": "evt_4974d44f1ffc",
+   "date": "2027-02-07",
+   "start": "14:00",
+   "end": "17:00",
+   "aid": "open-mic",
+   "artist": "Open Mic",
+   "vid": "union-square-deli",
+   "venue": "Union Square Deli",
+   "city": "Union",
+   "notes": ""
+  },
+  {
    "id": "evt_a73dbeecbf40",
    "date": "2027-02-08",
    "start": "18:00",
@@ -4755,6 +4779,18 @@
    "notes": ""
   },
   {
+   "id": "evt_fb7628b2b819",
+   "date": "2027-02-21",
+   "start": "14:00",
+   "end": "17:00",
+   "aid": "open-mic",
+   "artist": "Open Mic",
+   "vid": "union-square-deli",
+   "venue": "Union Square Deli",
+   "city": "Union",
+   "notes": ""
+  },
+  {
    "id": "evt_2b49334e7e39",
    "date": "2027-02-22",
    "start": "18:00",
@@ -4851,6 +4887,18 @@
    "notes": "Shelton"
   },
   {
+   "id": "evt_babb0d9f647b",
+   "date": "2027-03-07",
+   "start": "14:00",
+   "end": "17:00",
+   "aid": "open-mic",
+   "artist": "Open Mic",
+   "vid": "union-square-deli",
+   "venue": "Union Square Deli",
+   "city": "Union",
+   "notes": ""
+  },
+  {
    "id": "evt_2ce16d2580db",
    "date": "2027-03-11",
    "start": "18:00",
@@ -4871,6 +4919,18 @@
    "artist": "Open Mic",
    "vid": "hood-canale",
    "venue": "Hood Canalé",
+   "city": "Union",
+   "notes": ""
+  },
+  {
+   "id": "evt_457ba12a19c4",
+   "date": "2027-03-21",
+   "start": "14:00",
+   "end": "17:00",
+   "aid": "open-mic",
+   "artist": "Open Mic",
+   "vid": "union-square-deli",
+   "venue": "Union Square Deli",
    "city": "Union",
    "notes": ""
   },
